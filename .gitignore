@@ -1,0 +1,9 @@
+node_modules/
+ui/engine.js
+ui/assets_data.js
+ui/pdfs_data.js
+ui/pdf_worker_data.js
+ui/weights_data.js
+dist/
+assets/
+pdf_src/
