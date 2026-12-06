@@ -91,3 +91,8 @@ T([223,224,266,293],'Artillería capturada tras ganar insurgentes; reposición; 
   await g.combat('z20',I);const art=g.blocksIn('z20',I).filter(b=>b.type==='art');eq(art.length,1,'Artillería capturada');eq(art[0].orient,'dis');eq(g.blocksIn('z20',I).filter(b=>b.type==='lash').length,1,'un Lashkar sustituido');
   eq(g.cdisc.I.length,0,'cartas pasadas al descarte');eq(g.disc.I.filter(c=>c.k==='LASH').length,1,'carta jugada en el descarte');
 });
+T([1587],'Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4',async()=>{
+  const g=scene({});const m=put(g,'sun','z20','amb'),l=put(g,'lash','z20','amb'),sp=put(g,'spz','z20','amb');
+  eq(g.casValue({how:{[m.id]:{diff:true}}},m),3,'Muyahidín desde frontera difícil');eq(g.casValue({how:{[m.id]:{}}},m),2);eq(g.casValue({how:{}},m),2);
+  eq(g.casValue({how:{}},l),1);eq(g.casValue({how:{}},sp),4);
+});

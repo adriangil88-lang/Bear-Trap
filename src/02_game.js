@@ -17,7 +17,7 @@ class Game{
     this.rsUsed={S:false,I:false};    // ficha de Reabastecimiento "usada"
     this.noResupply={S:false,I:false};// no puede reabastecer en su próximo turno
     this.noEnterSov=false;            // PNR (2.2.2): insurgentes no pueden mover ni colocar en áreas controladas por soviéticos
-    this.russianOnTable=false;
+    this.russianOnTable=false;this.russianExtra=[];
     this.turnNo=0;this.active=S;this.over=null;
     this.pending=new Map();           // áreas con combate sin resolver -> defensor
     this.crossed=new Set();           // fronteras cruzadas en este turno

@@ -206,7 +206,7 @@ Game.prototype.genevaTalks=async function(side){
   const introForced=this.scenario==='intro'&&this.gcount[side]===1;
   if(introForced){
     const ks=side===S?['spetsnaz','spetsnaz']:['cia','pakistan'];
-    for(const k of ks){const ix=this.spool[side].indexOf(k);if(ix>=0)this.spool[side].splice(ix,1);add.push(this.mkCard(k))}
+    for(const k of ks){const ix=this.spool[side].indexOf(k);if(ix<0)continue; /* sólo existen las copias físicas que quedan disponibles */ this.spool[side].splice(ix,1);add.push(this.mkCard(k))}
     await this.notify([S,I],{kind:'info',title:'Escenario introductorio',text:side==='S'?'Los soviéticos añaden Spetsnaz como su par de cartas estratégicas.':'Los insurgentes añaden Intervención de la CIA y Campos de entrenamiento paquistaníes.'});
   }else if(side===S){
     const ks=[...new Set(this.spool.S)].filter(k=>this.spool.S.filter(x=>x===k).length>=2);
@@ -228,7 +228,7 @@ Game.prototype.genevaTalks=async function(side){
   const dk=[...this.deck[side],...this.disc[side],...this.cdisc[side],...add];
   this.disc[side]=[];this.cdisc[side]=[];this.deck[side]=shuffle(dk,this.rng);
   this.say('Mazo barajado');
-  if(this.russianCard){this.disc.S.push(this.russianCard);this.russianCard=null;this.russianOnTable=false}
+  if(this.russianCard){this.disc.S.push(this.russianCard,...this.russianExtra);this.russianCard=null;this.russianExtra=[];this.russianOnTable=false}
   if(this.scenario==='intro'&&this.geneva>=2){
     const w=this.control>this.fatigue?S:I;
     this.end(w,`Escenario introductorio: segunda Conversación de Ginebra (Control ${this.control} / Fatiga ${this.fatigue})`);

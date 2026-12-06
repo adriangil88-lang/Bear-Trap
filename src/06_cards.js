@@ -106,7 +106,7 @@ Game.prototype.sa_russian=async function(){
     await this.resupplyTurn(S);
   }else{
     // la carta ya está en el descarte: sacarla y ponerla sobre la mesa
-    const c=this.disc.S.pop();this.russianCard=c;this.russianOnTable=true;
+    const c=this.disc.S.pop();if(this.russianCard)this.russianExtra.push(c);else this.russianCard=c;this.russianOnTable=true;
     await this.notify([S,I],{kind:'info',title:'Determinación rusa',text:'La carta queda sobre la mesa hasta las próximas Conversaciones de Ginebra.'});
   }
 };

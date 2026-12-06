@@ -93,3 +93,17 @@ T([71,72,73,74,75,76,77,78,79,80],'Marcadores: límites 0–?; Control/Fatiga',a
 T([81,82,83,84,85,86,87,88,89,90,91],'Muerte súbita: Kabul insurgente o Afganistán sin insurgentes',async()=>{
   const g=scene({instant:true});put(g,'lash','kabul');try{g.checkInstant()}catch(e){}A(g.over&&g.over.winner==='I','Kabul insurgente');
 });
+T([353],'Determinación rusa: una segunda copia jugada con otra en la mesa no se pierde',async()=>{
+  const g=scene({});g.russianCard=g.mkCard('russian');g.russianOnTable=true;
+  g.disc.S.push(g.mkCard('russian'));const before=g.disc.S.length+1;
+  g.agents.S=mkAgent({russian_opt:byK('table')});g.notify=async()=>{};
+  await g.sa_russian();eq(g.russianExtra.length,1,'segunda copia conservada');eq(g.disc.S.length,before-2);
+  deckN(g,'S',3,'INF');deckN(g,'I',3,'SUN');g.highwayConnected=()=>false;
+  await gv(g,'S');eq(g.russianCard,null);eq(g.russianExtra.length,0);eq(g.disc.S.length+g.deck.S.length>=2,true);
+});
+T([1742],'Escenario introductorio: el par forzado de Ginebra no crea cartas que ya no existen',async()=>{
+  const g=scene({});g.scenario='intro';g.gcount={S:0,I:0};g.spool.S=['spetsnaz','pnr'];g.spool.I=['cia','pakistan'];
+  deckN(g,'S',3,'INF');deckN(g,'I',3,'SUN');g.highwayConnected=()=>false;
+  const tot=()=>g.hand.S.length+g.deck.S.length+g.disc.S.length+g.cdisc.S.length+g.box.S.length+g.spool.S.length;const t0=tot();
+  await gv(g,'S');eq(tot(),t0,'cartas conservadas con una sola copia disponible');eq(g.deck.S.filter(c=>c.k==='spetsnaz').length,1);
+});

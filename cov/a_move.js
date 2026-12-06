@@ -134,3 +134,28 @@ T([200,199],'Combate tras Reabastecimiento / movimiento: áreas con ambos bandos
   const g=scene({});put(g,'inf','kandahar');put(g,'lash','kandahar');put(g,'sun','z01');
   eq(g.combatAreas().join(),'kandahar');
 });
+T([1057],'Insurgentes que arrollan al cruzar una frontera internacional deben detenerse',async()=>{
+  const log=[];const g=scene({ri:{move_step:r=>{const i=r.options.findIndex(o=>o.to==='z25'&&o.mode==='overrun');return i<0?r.options.findIndex(o=>o.k==='stop'):i}},logI:log});
+  g.notify=async()=>{};g.handled=new Set();cards(g,'I',['SUN']);
+  const grp=[1,2,3,4,5].map(()=>put(g,'lash','balochistan'));put(g,'draf','z25');
+  const n0=g.find('draf').filter(b=>b.loc==='z25').length;eq(n0,1);
+  await g.moveGroup(I,grp,'balochistan');
+  eq(g.blocksIn('z25',S).length,0,'arrollado');
+  eq(log.filter(x=>x.kind==='move_step').length,1,'sin segundo paso tras cruzar frontera internacional');
+  A(grp.every(b=>b.loc==='z25'));
+});
+T([1368],'Medios occidentales en respuesta a un arrollamiento soviético: +1 Fatiga y se descarta',async()=>{
+  const g=scene({ri:{react_media:byK('play')}});g.notify=async()=>{};g.handled=new Set();
+  put(g,'lash','z15');cards(g,'I',['media']);const grp=mk(g,S,'inf',4,'kabul');grp.forEach(b=>g.moveBlock(b.id,'z15'));
+  await g.doOverrun(S,grp,'z15',{need:4});
+  eq(g.fatigue,1,'+1 Fatiga');eq(g.hand.I.length,0,'carta jugada');eq(g.disc.I.length,1,'al descarte insurgente');
+  const h=scene({ri:{react_media:byK('no')}});h.notify=async()=>{};h.handled=new Set();put(h,'lash','z15');cards(h,'I',['media']);
+  const g2=mk(h,S,'inf',4,'kabul');g2.forEach(b=>h.moveBlock(b.id,'z15'));await h.doOverrun(S,g2,'z15',{need:4});eq(h.fatigue,0);eq(h.hand.I.length,1,'si no juega la conserva');
+});
+T([1972],'CIA tras Puente aéreo de 2 bloques: el soviético elige cuál se elimina y el otro queda desordenado',async()=>{
+  const g=scene({ri:{react_cia_air:byK('play')},rs:{cia_elim:r=>r.options.length-1}});g.notify=async()=>{};
+  cards(g,'I',['cia']);const a=put(g,'inf','hq'),b=put(g,'arm','hq');
+  await g.doSpecial(S,[a,b],'hq',{to:'kabul',sp:'airbridge'});
+  eq(g.find('arm','elim').length,1,'eliminado el elegido (último)');eq(g.fatigue,2,'+1 Fatiga por Medios… no: CIA +1 y bloque eliminado +1');
+  eq(a.orient,'dis','el otro queda desordenado');eq(g.hand.I.length,0);
+});

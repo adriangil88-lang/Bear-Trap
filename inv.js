@@ -17,7 +17,7 @@ function check(g,tag){
   }
   for(const a of AREAS){const s=g.at[a].map(i=>g.blocks[i].side);if(s.includes(S)&&s.includes(I)&&tag==='end')err.push('mixed '+a)}
   // cartas
-  const tot=(s)=>g.hand[s].length+g.deck[s].length+g.disc[s].length+g.cdisc[s].length+g.box[s].length+g.spool[s].length+(s==='S'&&g.russianCard?1:0);
+  const tot=(s)=>g.hand[s].length+g.deck[s].length+g.disc[s].length+g.cdisc[s].length+g.box[s].length+g.spool[s].length+(s==='S'&&g.russianCard?1+g.russianExtra.length:0);
   if(g.dbgcards===undefined)g.dbgcards={};
   return err;
 }

@@ -271,8 +271,8 @@ Game.prototype.resolveCombat=async function(C){
   const used={};
   const retreating=[];
   for(const b of this.blocksIn(area,loser)){retreating.push(b)}
-  for(const id of C.committed){const b=this.blocks[id];if(b&&b.side===loser&&b.loc!==area&&AREA[b.loc])b.orient='dis'}
-  for(const b of retreating){if(b.loc===area){b.orient='dis'}}
+  for(const id of C.committed){const b=this.blocks[id];if(b&&b.side===loser&&b.loc!==area&&AREA[b.loc]&&b.type!=='war')b.orient='dis'}
+  for(const b of retreating){if(b.loc===area&&b.type!=='war'){b.orient='dis'}}
   for(const b of retreating.slice()){
     if(b.loc!==area)continue;
     if(b.type==='war'){await this.eliminateCombat(C,b);continue}

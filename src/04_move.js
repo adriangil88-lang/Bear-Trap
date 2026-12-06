@@ -217,7 +217,8 @@ Game.prototype.doSpecial=async function(side,grp,origin,o){
     const j=await this.ask(I,'react_cia_air',oo,{grp:grp.map(b=>b.id),force:1});
     if(oo[j].k==='play'){
       this.discardCard(I,c,false);
-      await this.notify([S,I],{kind:'card',title:STRAT_NAME.cia,text:'Los insurgentes juegan «Intervención de la CIA» tras el movimiento aéreo: los soviéticos deben eliminar 1 bloque del grupo y, si eran 2, el otro queda Desordenado.',card:'cia'});
+      await this.notify([S,I],{kind:'card',title:STRAT_NAME.cia,text:'Los insurgentes juegan «Intervención de la CIA» tras el movimiento aéreo: los soviéticos deben eliminar 1 bloque del grupo y, si eran 2, el otro queda Desordenado. Fatiga soviética +1 por jugar la carta (4.0).',card:'cia'});
+      this.adjFatigue(1,'Intervención de la CIA');
       const alive=grp.filter(b=>b.loc===to);
       let ek=alive[0];
       if(alive.length>1){const oe=alive.map(b=>({k:b.id,block:b.id,label:BTYPE[b.type].name}));const q=await this.ask(S,'cia_elim',oe,{force:1});ek=this.blocks[oe[q].block]}
