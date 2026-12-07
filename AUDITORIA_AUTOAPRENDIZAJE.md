@@ -38,8 +38,20 @@ En cada decisión y cada turno comprueba, con un cálculo independiente sacado d
   CIA aérea con 2 bloques y parada del insurgente tras cruzar frontera internacional **no estaban probadas** y ahora lo están.
 - La IA (07_ai) y deshacer/guardar (08_undo) se prueban por separado (undo_test, save_test).
 
+## Oráculo independiente de combate (8.5 y 8.6) — añadido después
+`COMBAT=N node audit_play.js 1 1 salida.json` genera N combates sintéticos con tableros aleatorios (bloques de ambos bandos en el área y en las adyacentes,
+orientaciones, manos con cartas estratégicas, agentes aleatorios) y comprueba cada resolución con un cálculo propio:
+ganador y desempate (Fortaleza del señor de la guerra), orden de bajas por las 5 categorías, parada exacta al alcanzar la diferencia,
+si no se alcanza caen todos los elegibles, ningún comprometido adyacente cae de más, retirada (no a Irán/Pakistán, no a la URSS el insurgente,
+no a áreas con enemigos ni a los orígenes del ataque, topes por frontera 1/2/3 y 3/2/1, bloque eliminado sólo si no tenía destino libre),
+estado de los ganadores (Mobilized o Disordered), Fatiga exacta por bajas soviéticas y Control por la Fortaleza.
+- **Validación del propio oráculo (pruebas de mutación):** se introdujeron 5 fallos deliberados en el motor (orden de categorías, tope de autopista,
+  valor de la Fortaleza, valor de Emboscada Muyahidín sobre frontera difícil, desempate, retirada a área enemiga) y el oráculo detectó 4 de 4 no equivalentes
+  (el quinto, `rem<0`, es equivalente al original). Sin esta prueba el oráculo no valdría nada: el autojuego normal apenas llega a combatir
+  (≈6 combates por 100 partidas con agentes aleatorios), por eso hace falta el generador de combates.
+- Resultado en el motor real: **≈500.000 combates sintéticos + ≈2.000 de partidas reales, 0 incidencias.** Motor sin cambios en esta fase.
+
 ## Límites (honestos)
-- Los oráculos verifican reglas de nivel de partida (control, marcadores, Ginebra, victoria, conservación, legalidad). La mecánica fina de combate
-  (impactos, casualidades, retiradas) sigue verificándose con las pruebas por frase, no con un oráculo independiente de combate completo.
+- Sin oráculo propio: el Impacto por orientación y compromiso (8.3, cubierto por pruebas por frase), los Desafíos de lealtad (8.4), la reposición de manos (8.6.5) y la elección de Artillería capturada (8.6.4).
 - Un oráculo escrito por la misma persona que el motor puede compartir malentendidos: por eso se contrastó cada discrepancia con el texto del reglamento.
 - No hay erratas/FAQ de la editorial que contrastar (no existe FAQ); el Playbook se usó para los escenarios.
