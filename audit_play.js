@@ -35,7 +35,7 @@ function instrument(g,seed){
   // 2) Ginebra: recálculo independiente de deltas
   const og=g.genevaTalks.bind(g);
   g.genevaTalks=async function(side){
-    const f0=g.fatigue,c0=g.control,n0=g.geneva;
+    const f0=g.fatigue,c0=g.control,n0=g.geneva;const rus0=g.russianCard?(1+g.russianExtra.length)*((CIT.every(c=>ctl(g,c)!==I)&&SSR.every(a=>ctl(g,a)!==I))?1:0):0;
     // lo que hace el paso 1 (rumores) afecta a hw? no (rumores no son bloques de combate para control de SSR salvo irum). Calculamos tras el paso 1 con el estado vivo
     const exp={};
     const og1=g.adjControl.bind(g),og2=g.adjFatigue.bind(g);let dc=0,df=0,first=true;
@@ -52,11 +52,10 @@ function instrument(g,seed){
       g.adjControl=og1;g.adjFatigue=og2;g.highwayConnected=oh;
       if(oracle!==null){
         let expC=oracle?4:-1;
-        const rus=snap.rus;
-        if(rus)expC+=1;
+        const rus=rus0;
         const fi=snap.fi;
         // Fatiga/Control no bajan de 0 y el juego acaba al llegar a 9
-        const cEsp=Math.max(0,c0+(oracle?4:-1)),cEsp2=Math.max(0,cEsp+(rus?1:0));
+        const cEsp2=Math.max(0,Math.min(9,c0+rus0)+(oracle?4:-1));
         if(!g.over||!/Control soviético 9/.test(g.over.reason)){
           if(g.control!==cEsp2&&!(g.over&&g.over.reason.includes('Fatiga')))issue(seed,'geneva',`Control ${c0}→${g.control}, esperado ${cEsp2} (autopista=${oracle}, rusa=${rus})`);}
         if(!g.over||!/Fatiga soviética 9/.test(g.over.reason)){
@@ -218,6 +217,7 @@ g._lp=(g._lp||0)+1;const succ=!cancel&&!capBefore;
     // artillería: efecto de la sustitución
     const oas=g.combatEnd;}
   }
+  require('./audit_oracles2.js')(g,seed,F,issue,ctl);
   // 3) fin de turno: invariantes de bloques/cartas/marcadores
   const oe=g.endOfTurn.bind(g);
   g.endOfTurn=async function(side){await oe(side);F.turns++;if(g.over)return;
@@ -226,8 +226,8 @@ g._lp=(g._lp||0)+1;const succ=!cancel&&!capBefore;
     if(g.control<0||g.control>8)issue(seed,'marcador','Control '+g.control);
     if(g.geneva<0||g.geneva>6)issue(seed,'marcador','Ginebra '+g.geneva);
     // victoria instantánea: debería haber terminado
-    if(ctl(g,'kabul')===I&&g.at.kabul.some(i=>g.blocks[i].side===I))issue(seed,'victoria','Kabul insurgente y la partida sigue');
-    if(!AREAS.some(a=>afg(a)&&g.at[a].some(i=>g.blocks[i].side===I)))issue(seed,'victoria','sin insurgentes en Afganistán y sigue');
+    if(!g._fuzz&&ctl(g,'kabul')===I&&g.at.kabul.some(i=>g.blocks[i].side===I))issue(seed,'victoria','Kabul insurgente y la partida sigue');
+    if(!g._fuzz&&!AREAS.some(a=>afg(a)&&g.at[a].some(i=>g.blocks[i].side===I)))issue(seed,'victoria','sin insurgentes en Afganistán y sigue');
     // control: ninguna zona con bloques de ambos bandos tras el turno
     for(const a of AREAS)if(g.controlOf(a)!==ctl(g,a))issue(seed,'control','controlOf difiere en '+a);
     // conservación de cartas por bando
@@ -236,6 +236,50 @@ g._lp=(g._lp||0)+1;const succ=!cancel&&!capBefore;
   };
 }
 
+
+// ---- fuzzers de escena: FUZZ=geneva|cards|move FN=N  (tablero aleatorio + agentes aleatorios + los mismos oráculos)
+if(process.env.FUZZ){(async()=>{
+  const H=require('./cov/h.js');const {scene,put}=H;const NC=+process.env.FN||1000,mode=process.env.FUZZ;
+  const afAreas=AREAS.filter(a=>AREA[a].country==='AF');
+  const STR_S=['landmines','airstrikes','spetsnaz','pnr','russian','hearts','normative','ebp'],STR_I=['cia','media','iran','pakistan','warlords','warriors','lion','identity'];
+  const SB=['inf','arm','draf','draf','draf','spz','srum'],IB=['lash','lash','sun','shi','art','war','irum'];
+  for(let n=0;n<NC;n++){const seed=900000+n;let a=seed*7919+3;const r=()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296};const pk=l=>l[Math.floor(r()*l.length)];
+    const ag=()=>({async ask(g,q){if(q.kind==='move_step'&&r()<.75){const i=q.options.findIndex(o=>o.mode==='overrun');if(i>=0)return i}return Math.floor(r()*q.options.length)},async multi(g,q){if(q.kind==='act_group'&&r()<.7)return q.items.slice(0,q.max);const k=q.min+Math.floor(r()*(Math.min(q.max,q.items.length)-q.min+1));return q.items.slice().sort(()=>r()-.5).slice(0,k)},async notify(){}});
+    const g=scene({seed});g._fuzz=true;g.agents.S=ag();g.agents.I=ag();g.notify=async()=>{};instrument(g,seed);
+    const ors=['mob','mob','fort','amb','dis','fire'];
+    const place=(t,loc)=>{try{const b=put(g,t,loc,pk(ors));if(!BTYPE[t].or||(BTYPE[t].or[b.orient]===undefined&&b.orient!=='amb'))b.orient='mob';
+        if(b.orient==='amb'&&!(BTYPE[t].or&&BTYPE[t].or.amb!==undefined)&&t!=='lash'&&!BTYPE[t].muj)b.orient='mob';if(BTYPE[t].rumor)b.orient='mob';return b}catch(e){}};
+    const nS=Math.floor(r()*14),nI=Math.floor(r()*14);
+    for(let i=0;i<nS;i++){const t=pk(SB);const loc=r()<.12?pk(['hq','ssr_west','ssr_east','ssr_uzbek','ssr_tajik']):(r()<.3?pk(['herat','kandahar','kabul']):pk(afAreas));if(t==='draf'&&(loc==='hq'||AREA[loc].kind==='ssr'))continue;place(t,loc)}
+    for(let i=0;i<nI;i++){const t=pk(IB);const loc=r()<.1?pk(['iran','balochistan','waziristan','ssr_west','ssr_east']):pk(afAreas);if(AREA[loc].kind==='city'&&r()<.6)continue;place(t,loc)}
+    for(const b of Object.values(g.blocks)){if(b.side===S&&b.loc==='pool'&&(b.type==='inf'||b.type==='arm'))g.moveBlock(b.id,'elim');if(b.type==='srum'&&b.loc==='pool')g.moveBlock(b.id,'hq')}
+    for(const t of ['town']){for(const a of AREAS)if(AREA[a].kind==='town'&&r()<.25)g.dev[a]=true}
+    const mk=(l,k)=>Array.from({length:k},()=>g.mkCard(pk(l)));
+    const CS=['INF','ARM','DRAF','KHAD'],CI=['LASH','SUN','SHI','DEFECT'];
+    g.hand.S=[...mk(CS,Math.floor(r()*5)),...mk(STR_S,Math.floor(r()*4))];g.hand.I=[...mk(CI,Math.floor(r()*5)),...mk(STR_I,Math.floor(r()*4))];
+    const dn=()=>Math.floor(r()*12);g.deck.S=Array.from({length:dn()},()=>g.mkCard('INF'));g.deck.I=Array.from({length:dn()},()=>g.mkCard('SUN'));
+    g.disc.S=mk(CS.concat(STR_S),Math.floor(r()*8));g.disc.I=mk(CI.concat(STR_I),Math.floor(r()*8));
+    g.spool.S=[];for(const k of STR_S)if(r()<.6)g.spool.S.push(k,k);g.spool.I=STR_I.filter(()=>r()<.7);
+    g.fatigue=Math.floor(r()*8);g.control=Math.floor(r()*8);g.geneva=Math.floor(r()*5);g.gcount={S:2,I:2};
+    if(r()<.4){g.russianCard=g.mkCard('russian');g.russianOnTable=true;if(r()<.2)g.russianExtra=[g.mkCard('russian')]}
+    let side=r()<.5?S:I;
+    if(mode==='move'&&r()<.7){ // montaje de arrollamiento: grupo grande junto a 1-2 enemigos
+      side=r()<.5?S:I;const A=pk(afAreas);const nbs=Object.keys(ADJ[A]).filter(x=>ADJ[A][x]!=='impassable'&&AREA[x].kind!=='hq'&&(side===I?(AREA[x].kind!=='iran'&&AREA[x].kind!=='pak'):true));
+      if(nbs.length){const B=pk(nbs);const mine=side===S?(r()<.4?['arm']:['inf','arm','draf','srum']):(r()<.4?['lash','irum']:['lash','sun','shi','irum']);const theirs=side===S?['lash','sun','shi','irum']:['inf','arm','draf','srum'];
+        const k=3+Math.floor(r()*7);for(let i=0;i<k;i++){const t=pk(mine);if(t==='draf'&&AREA[A].kind==='ssr')continue;place(t,A);}
+        const e=1+Math.floor(r()*2);for(let i=0;i<e;i++){const t=pk(theirs);if(t==='draf'&&AREA[B].kind==='ssr')continue;place(t,B)}
+        for(const b of g.blocksIn(A,side))if(b.orient==='dis'&&r()<.8)b.orient='mob'}}
+    try{
+      if(mode==='geneva')await g.genevaTalks(side);
+      else if(mode==='cards'){const ks=side===S?STR_S:STR_I;const k=pk(ks.filter(x=>!['landmines','cia','media','identity'].includes(x)));
+        {const cd=g.mkCard(k);g.hand[side].push(cd);g.hand[side].splice(g.hand[side].indexOf(cd),1);g.disc[side].push(cd)}if(k==='pnr'&&!g.stratPlayable(side,'pnr'))continue;await g.stratAction(side,k);await g.endOfTurn(side)}
+      else{g.rsUsed={S:false,I:false};g.noResupply={S:false,I:false};g.activeTurn=side;g.resetTurnState();g.noEnterSov=r()<.15;
+        await g.activationTurn(side,{type:pk(['urgent','essential','restricted','major'])});await g.endOfTurn(side)}
+    }catch(e){if(e.constructor.name!=='GameEnd')issue(seed,'excepción',(e.stack||e.message).split('\n').slice(0,4).join(' | '))}
+    F.games++;
+  }
+  fs.writeFileSync(OUT,JSON.stringify(F,null,1));console.log(JSON.stringify({fuzz:mode,runs:F.games,issues:F.issues.length}));console.log(F.issues.slice(0,15).map(x=>JSON.stringify(x)).join('\n'));
+})();return}
 if(process.env.COMBAT){(async()=>{
   const H=require('./cov/h.js');const {scene,put}=H;const NC=+process.env.COMBAT;
   const afAreas=AREAS.filter(a=>AREA[a].country==='AF'&&AREA[a].kind!=='hq');

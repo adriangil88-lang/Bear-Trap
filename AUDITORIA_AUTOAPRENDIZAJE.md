@@ -75,3 +75,27 @@ Añadidos a `audit_play.js` (activos en partidas completas y en el fuzz `COMBAT=
 **Resultados**: 20 000 combates sintéticos y 300 partidas aleatorias + 60 de IA: 0 discrepancias. Regresión: cov 113/113, test, rules_test, undo, save, determinismo OK.
 
 **Límites**: el fuzz usa agentes aleatorios; el oráculo de lealtad anidada (un desafío dentro de otro) se omite en el resultado exterior para evitar falsos positivos; el reglamento no define el orden del Muyahidín «aleatorio» (se acepta cualquiera del depósito).
+
+
+## Oráculos independientes de movimiento, Reabastecimiento, cartas estratégicas y Ginebra (6.1.1–6.1.3, 7.0–7.2, 9.0, 10.0)
+
+Nuevo módulo `audit_oracles2.js` (engancha en `instrument()`; escrito desde el reglamento y las notas del playbook, sin llamar a la lógica del motor) y tres fuzzers de escena (`FUZZ=geneva|cards|move FN=N node audit_play.js 1 1 salida.json`) que montan tableros, manos y mazos aleatorios (incluidos montajes de arrollamiento).
+
+- **Activación (6.1.3)**: tipos ofrecidos según la mano (0/1/1/2 cartas), máximo de áreas (1/3/6), áreas y bloques activables (no Desordenados, no Fortaleza, no movidos), «Hecho», «Mover el grupo» sólo si hay movimiento posible, orientaciones.
+- **Movimiento (7.0, 7.1)**: recalcula la asignación de movimiento (autopista +1/+2, Marcha forzada, Sólo Blindados, frontera difícil, 4-6 y 7-9 bloques), tamaño de grupo ≤ 9, una vez por frontera y turno, un bloque en un solo grupo, DRAF a la URSS, soviéticos a Irán/Pakistán, insurgentes a la sede, PNR, paradas obligatorias (frontera internacional, SSR→SSR, área con enemigos), Puente aéreo y Transporte aéreo.
+- **Arrollamientos (7.2)**: umbral 4×/3×(Blindados)/5×(Lashkar), nunca en Ciudades, soviéticos no arrollables en SSR, soviéticos sólo por autopista, Fatiga por Infantería/Blindados/Spetsnaz eliminados, Medios occidentales.
+- **Reabastecimiento (6.1.1)**: descartes (mitad hacia arriba), bloques Desordenados→Movilizados, DRAF (1 por Ciudad, descarte por cada uno), Muyahidín (3 cartas, desordenado, área con insurgentes), Lashkar/Rumores (1 carta, ≤ mitad redondeada hacia arriba, 1 por Pueblo, sin Pueblos devastados).
+- **Cartas de acción (9.0)**: Ataques aéreos, Fuego normativo, Spetsnaz, Corazones y mentes, Determinación rusa, PNR, Patrullas fronterizas (acción y reacción), Guerreros de Dios, Señores de la guerra, León del Panjshir, Campos iraníes y paquistaníes, y la reacción de la CIA tras puente/transporte aéreo: opciones ofrecidas, efecto sobre bloques/marcadores/manos y cancelaciones.
+- **Ginebra (10.0)**: pasos 1 (Rumores en SSR), 5 (un bloque por Ciudad a la sede, Movilizado; si no hay, mitad de DRAF a Desordenado), 6 (Fortaleza y Rumores sólo en áreas válidas), 7 (≤ 2 cartas; soviéticas idénticas, insurgentes distintas; descarte barajado) y Determinación rusa.
+
+**Fallos reales del motor hallados y corregidos**
+1. **Patrullas fronterizas (reacción)** sólo eliminaba el primer bloque de un grupo de varios (la comparación de área se evaluaba después de mover el primero).
+2. **Determinación rusa (Acción)**: la Infantería recuperada entraba siempre Movilizada; la carta dice «set to any orientation» → ahora elige el jugador.
+3. **Corazones y mentes**: colocar DRAF era opcional; el texto es obligatorio («Place 1 Disordered DRAF in each Soviet-controlled City»). Sólo elige el jugador en qué Ciudades si faltan DRAF.
+4. **Determinación rusa en la mesa**: la carta dice «al inicio de las próximas Conversaciones de Ginebra… luego descarta». El motor comprobaba el +1 tras retirar los Rumores de las SSR y descartaba la carta *después* de barajar (se perdía un ciclo de mazo). Ahora el +1 se comprueba al inicio (un Rumor en una SSR lo impide) y la carta se baraja con el resto; por cada copia en la mesa, +1. *(Lectura de la carta; el apartado 4.0 dice sólo «durante las Conversaciones».)*
+
+**Validación por mutación**: 31 mutantes en movimiento, Reabastecimiento, Ginebra y cartas (más la reversión de los 4 arreglos): 31/31 detectados tras reforzar el oráculo (los 3 primeros intentos no detectaban la Fortaleza en Ciudad, DRAF de Ginebra por exceso y la bajada de Fatiga de PNR; se corrigieron los oráculos).
+
+**Resultados**: 20 000 combates + 4 000 Ginebras + 6 000 cartas + 10 000 movimientos sintéticos, 300 partidas aleatorias y 90 de IA: 0 discrepancias. Regresión: cov 118/118, test, rules_test, undo, guardado, determinismo.
+
+**Límites**: los datos del mapa (adyacencias, tipos de frontera) son compartidos con el motor y no se verifican contra el tablero impreso; «Sólo Blindados» y el umbral de arrollamiento tratan el bloque de Rumores como neutro (lectura del ejemplo de 7.2); la CIA que elimina Rumores soviéticos en la sede no se comprueba; Landmines/Warriors-en-combate/Identidad tras combate sólo tienen las comprobaciones del oráculo de combate (8.x). Puntuación: Fatiga/Control se verifican por causa (libro de cuentas), por evento (arrollamiento, combate, cartas, CIA) y en cada Ginebra; el desempate final y las victorias instantáneas se recalculan al final de cada partida.

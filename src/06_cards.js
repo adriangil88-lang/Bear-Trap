@@ -84,15 +84,15 @@ Game.prototype.sa_hearts=async function(){
       return;
     }
   }
-  for(const c of CITIES){
-    if(this.controlOf(c)!==S)continue;
-    const d=this.pool(S,['draf'])[0];if(!d)break;
-    const oh=[{k:'yes',label:'Colocar un DRAF desordenado en '+AREA[c].name},{k:'no',label:'No colocar'}];
-    const jh=await this.ask(S,'hearts_draf',oh,{area:c,force:1});
-    if(oh[jh].k==='no')continue;
-    await this.notify([S,I],{kind:'info',title:'Corazones y mentes',text:'Se coloca un DRAF desordenado en '+AREA[c].name+'.',area:c});
-    this.moveBlock(d.id,c);d.orient='dis';
-  }
+  // «Place 1 Disordered DRAF in each Soviet-controlled City»: obligatorio; sólo si faltan DRAF el soviético elige en qué Ciudades
+  {const cs=CITIES.filter(c=>this.controlOf(c)===S);const placed=[];
+   while(cs.length&&this.pool(S,['draf']).length){
+     let c;
+     if(this.pool(S,['draf']).length>=cs.length)c=cs[0];
+     else{const oh=cs.map(x=>({k:x,area:x,label:'Colocar un DRAF desordenado en '+AREA[x].name}));const jh=await this.ask(S,'hearts_draf',oh,{left:this.pool(S,['draf']).length,force:1});c=oh[jh].area}
+     cs.splice(cs.indexOf(c),1);const d=this.pool(S,['draf'])[0];this.moveBlock(d.id,c);d.orient='dis';placed.push(c)}
+   if(placed.length)await this.notify([S,I],{kind:'info',title:'Corazones y mentes',text:'Se coloca un DRAF desordenado en: '+placed.map(c=>AREA[c].name).join(', ')+'.',area:placed[0]});
+   else await this.notify([S,I],{kind:'info',title:'Corazones y mentes',text:'No hay Ciudades soviéticas o DRAF disponibles: no se coloca ningún DRAF.'})}
   const rs=this.onMap(I).filter(b=>b.type==='irum');
   for(const b of rs)this.moveBlock(b.id,'pool');
   this.noResupply[I]=true;
@@ -102,7 +102,13 @@ Game.prototype.sa_russian=async function(){
   const o=[{k:'resup',label:'Colocar una infantería eliminada en la sede y tomar un turno de Reabastecimiento'},{k:'table',label:'Dejar la carta en la mesa hasta las próximas Conversaciones de Ginebra (+1 Control)'}];
   const j=await this.ask(S,'russian_opt',o,{force:1});
   if(o[j].k==='resup'){
-    const inf=this.find('inf','elim')[0];if(inf){this.moveBlock(inf.id,'hq');inf.orient='mob';this.say('Infantería soviética recuperada en la sede')}
+    const inf=this.find('inf','elim')[0];
+    if(inf){
+      // «set to any orientation»: elige el jugador
+      const ors=Object.keys(BTYPE.inf.or);const oo=ors.map(x=>({k:x,label:ORI_NAME[x]}));
+      const q=await this.ask(S,'russian_orient',oo,{block:inf.id,force:1});
+      this.moveBlock(inf.id,'hq');inf.orient=oo[q].k;this.say('Infantería soviética recuperada en la sede ('+ORI_NAME[inf.orient]+')');
+    }
     await this.resupplyTurn(S);
   }else{
     // la carta ya está en el descarte: sacarla y ponerla sobre la mesa
@@ -162,7 +168,7 @@ Game.prototype.ebpReaction=async function(){ // tras el movimiento insurgente, a
   await this.notify([S,I],{kind:'card',title:STRAT_NAME.ebp,text:'Los soviéticos juegan «Patrullas fronterizas reforzadas» contra un grupo que cruzó una frontera internacional.',card:'ebp'});
   if(await this.ciaVs('ebp'))return;
   const g=o[j].g;
-  for(const id of g.ids){const b=this.blocks[id];if(AREA[b.loc]&&b.loc===this.blocks[g.ids[0]].loc){this.moveBlock(id,'pool');b.orient='mob'}}
+  for(const id of g.ids){const b=this.blocks[id];if(AREA[b.loc]&&b.loc===g.area){this.moveBlock(id,'pool');b.orient='mob'}}
   this.say('El grupo es revelado y retirado');
 };
 // ----- Insurgentes -----

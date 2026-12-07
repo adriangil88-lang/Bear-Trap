@@ -147,14 +147,17 @@ Game.prototype.highwayConnected=function(){
 Game.prototype.genevaTalks=async function(side){
   await this.notify([S,I],{kind:'geneva',title:'Conversaciones de Ginebra',text:`${side==='S'?'Los soviéticos agotan':'Los insurgentes agotan'} su mazo: se inician las Conversaciones de Ginebra (${this.geneva+1}ª).`});
   this.gcount[side]++;
+  // Determinación rusa (carta en la mesa): «al inicio de las próximas Conversaciones de Ginebra, +1 Control por cada carta si ninguna Ciudad ni SSR es insurgente; luego se descarta»
+  if(this.russianCard){
+    const nr=1+this.russianExtra.length;
+    if(CITIES.every(c=>this.controlOf(c)!==I)&&SSRS.every(a=>this.controlOf(a)!==I))for(let r=0;r<nr;r++)this.adjControl(1,'Determinación rusa');
+    this.disc.S.push(this.russianCard,...this.russianExtra);this.russianCard=null;this.russianExtra=[];this.russianOnTable=false;
+  }
   // 1
   for(const a of SSRS)for(const b of this.blocksIn(a,I)){if(b.type==='irum'){this.moveBlock(b.id,'pool');this.say('Rumores insurgentes eliminados de un área de la URSS')}}
   // 2
   if(this.highwayConnected()){this.adjControl(4,'Ginebra: ciudades conectadas por la autopista')}
   else this.adjControl(-1,'Ginebra: autopista/ciudades no controladas');
-  if(this.russianOnTable){
-    if(CITIES.every(c=>this.controlOf(c)!==I)&&SSRS.every(a=>this.controlOf(a)!==I))this.adjControl(1,'Determinación rusa');
-  }
   // 3
   let f=0;for(const c of CITIES)if(this.controlOf(c)===I)f++;
   if(SSRS.some(a=>this.controlOf(a)===I))f++;
@@ -228,7 +231,6 @@ Game.prototype.genevaTalks=async function(side){
   const dk=[...this.deck[side],...this.disc[side],...this.cdisc[side],...add];
   this.disc[side]=[];this.cdisc[side]=[];this.deck[side]=shuffle(dk,this.rng);
   this.say('Mazo barajado');
-  if(this.russianCard){this.disc.S.push(this.russianCard,...this.russianExtra);this.russianCard=null;this.russianExtra=[];this.russianOnTable=false}
   if(this.scenario==='intro'&&this.geneva>=2){
     const w=this.control>this.fatigue?S:I;
     this.end(w,`Escenario introductorio: segunda Conversación de Ginebra (Control ${this.control} / Fatiga ${this.fatigue})`);

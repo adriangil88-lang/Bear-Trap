@@ -174,7 +174,8 @@ function priors(g,side,req){
     case 'spetsnaz_orient':O.forEach((o,i)=>{r[i]=o.k==='amb'?0.3:o.k==='fire'?0.4:0});break;
     case 'identity_amb':O.forEach((o,i)=>{if(o.k==='done'){r[i]=-0.3;return}r[i]=threat(g,I,o.item.loc)*0.3+0.3});break;
     case 'identity_orient':O.forEach((o,i)=>{r[i]=o.k==='amb'?0.7:o.k==='fort'?0.3:o.k==='mob'?0.2:0});break;
-    case 'hearts_draf':O.forEach((o,i)=>{r[i]=o.k==='yes'?0.8:0});break;
+    case 'hearts_draf':O.forEach((o,i)=>{const c=o.area;r[i]=(g.blocksIn(c,S).length<3?0.5:0)});break;
+    case 'russian_orient':O.forEach((o,i)=>{r[i]=o.k==='fort'?0.5:o.k==='mob'?0.3:o.k==='fire'?0.2:0});break;
     case 'russian_opt':O.forEach((o,i)=>{r[i]=o.k==='resup'?(hs<=3?0.8:0.2):(g.highwayConnected()?0.6:0.0)});break;
     case 'pnr_arm':O.forEach((o,i)=>{r[i]=-areaValue(g,S,g.blocks[o.block].loc)*0.2});break;
     case 'pnr_area':O.forEach((o,i)=>{const bs=g.blocksIn(o.area,I);r[i]=(bs.some(b=>b.type==='sun')&&bs.some(b=>b.type==='shi'))?1:0});break;
