@@ -94,7 +94,7 @@ Nuevo módulo `audit_oracles2.js` (engancha en `instrument()`; escrito desde el 
 3. **Corazones y mentes**: colocar DRAF era opcional; el texto es obligatorio («Place 1 Disordered DRAF in each Soviet-controlled City»). Sólo elige el jugador en qué Ciudades si faltan DRAF.
 4. **Determinación rusa en la mesa**: la carta dice «al inicio de las próximas Conversaciones de Ginebra… luego descarta». El motor comprobaba el +1 tras retirar los Rumores de las SSR y descartaba la carta *después* de barajar (se perdía un ciclo de mazo). Ahora el +1 se comprueba al inicio (un Rumor en una SSR lo impide) y la carta se baraja con el resto; por cada copia en la mesa, +1. *(Lectura de la carta; el apartado 4.0 dice sólo «durante las Conversaciones».)*
 
-**Validación por mutación**: 31 mutantes en movimiento, Reabastecimiento, Ginebra y cartas (más la reversión de los 4 arreglos): 31/31 detectados tras reforzar el oráculo (los 3 primeros intentos no detectaban la Fortaleza en Ciudad, DRAF de Ginebra por exceso y la bajada de Fatiga de PNR; se corrigieron los oráculos).
+**Validación por mutación**: 30 mutantes en movimiento, Reabastecimiento, Ginebra y cartas, más la reversión de los 4 arreglos: todos detectados tras reforzar el oráculo (los 3 primeros intentos no detectaban la Fortaleza en Ciudad, DRAF de Ginebra por exceso y la bajada de Fatiga de PNR; se corrigieron los oráculos).
 
 **Resultados**: 20 000 combates + 4 000 Ginebras + 6 000 cartas + 10 000 movimientos sintéticos, 300 partidas aleatorias y 90 de IA: 0 discrepancias. Regresión: cov 118/118, test, rules_test, undo, guardado, determinismo.
 
