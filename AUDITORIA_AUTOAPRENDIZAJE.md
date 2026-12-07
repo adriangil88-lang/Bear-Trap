@@ -55,3 +55,23 @@ estado de los ganadores (Mobilized o Disordered), Fatiga exacta por bajas sovié
 - Sin oráculo propio: el Impacto por orientación y compromiso (8.3, cubierto por pruebas por frase), los Desafíos de lealtad (8.4), la reposición de manos (8.6.5) y la elección de Artillería capturada (8.6.4).
 - Un oráculo escrito por la misma persona que el motor puede compartir malentendidos: por eso se contrastó cada discrepancia con el texto del reglamento.
 - No hay erratas/FAQ de la editorial que contrastar (no existe FAQ); el Playbook se usó para los escenarios.
+
+
+## Oráculos independientes de compromiso, impacto, lealtad, artillería y reposición (8.3–8.6.5)
+
+Añadidos a `audit_play.js` (activos en partidas completas y en el fuzz `COMBAT=N`):
+- **8.3 compromiso**: recalcula qué bloques pueden comprometerse (gratis: Señor de la guerra, Emboscada defensora, DRAF en ciudad; por carta: tipo de carta; Emboscada defensora adyacente en Afganistán; Apoyo de fuego atacante no por frontera difícil) y compara con `commitOptions`. También la iniciativa (menor impacto; empate → insurgente salvo Señor de la guerra).
+- **8.5 impacto**: recalcula el total de cada bando desde los bloques comprometidos (valores por orientación, pareja de Lashkar en Emboscada 1+2, Muyahidín en Emboscada 2/3 por frontera difícil, Guerreros de Dios).
+- **8.4 lealtad**: se ofrece sólo con carta y blanco válido; éxito/fallo según carta revelable y Determinación rusa (que se ofrece sólo si se tiene y cuyo efecto coincide con la elección); estado posterior (DRAF eliminado / Infantería desordenada, bloque de sustitución).
+- **8.6.4 / 8.6.5**: la Artillería capturada se ofrece sólo con Lashkar en el área y Artillería disponible; el máximo de reposición = cartas jugadas + bloques eliminados; retirada de Desertores por Infantería eliminada.
+
+**Bugs reales de motor hallados y corregidos con ellos**
+1. Pareja de Lashkar en Emboscada: si un Lashkar era eliminado por un desafío de lealtad, el contador de pareja no bajaba (el bloque cambiaba de orientación antes de comprobarlo) y el siguiente Lashkar valía 2 en vez de 1.
+2. El bloque Spetsnaz ya comprometido podía ser recolocado por una nueva carta Spetsnaz en el mismo combate (cambiando su orientación y su impacto).
+3. (Antes de esto) Artillería capturada: el jugador ahora elige qué Lashkar se sustituye (carta `art_lash`; la IA aprende esa decisión).
+
+**Validación por mutación** (cada mutante debe ser detectado): pareja de Lashkar, DRAF que no se une, carta reveladora que no cancela, Determinación rusa sin efecto, Emboscada defensora adyacente, Apoyo de fuego por frontera difícil, Desertores sin retirada, máximo de reposición, Guerreros de Dios sin sumar: **9/9 detectados**.
+
+**Resultados**: 20 000 combates sintéticos y 300 partidas aleatorias + 60 de IA: 0 discrepancias. Regresión: cov 113/113, test, rules_test, undo, save, determinismo OK.
+
+**Límites**: el fuzz usa agentes aleatorios; el oráculo de lealtad anidada (un desafío dentro de otro) se omite en el resultado exterior para evitar falsos positivos; el reglamento no define el orden del Muyahidín «aleatorio» (se acepta cualquiera del depósito).

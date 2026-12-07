@@ -96,3 +96,9 @@ T([1587],'Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera
   eq(g.casValue({how:{[m.id]:{diff:true}}},m),3,'Muyahidín desde frontera difícil');eq(g.casValue({how:{[m.id]:{}}},m),2);eq(g.casValue({how:{}},m),2);
   eq(g.casValue({how:{}},l),1);eq(g.casValue({how:{}},sp),4);
 });
+T([223,224],'Artillería capturada: el insurgente elige qué Lashkar sustituir (orientaciones distintas)',async()=>{
+  const g=scene({});D(g);put(g,'draf','z20');const l1=put(g,'lash','z20','mob'),l2=put(g,'lash','z20','fort');cards(g,'S',[]);cards(g,'I',['LASH']);
+  let seen=null;g.agents.S=mkAgent({combat_commit:plan(['pass'])});
+  g.agents.I=mkAgent({combat_commit:plan(['lash','pass']),art_swap:byK('yes'),art_lash:r=>{seen=r.options.length;return r.options.findIndex(o=>o.block===l2.id)}});g.notify=async()=>{};
+  await g.combat('z20',I);eq(seen,2,'se ofrecen los dos Lashkar distintos');eq(l2.loc,'pool','el elegido sale');A(AREA[l1.loc],'el otro permanece');
+});

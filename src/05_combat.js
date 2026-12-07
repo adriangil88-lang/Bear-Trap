@@ -142,9 +142,10 @@ Game.prototype.commitBlock=async function(C,side,o){
   C.cimp[b.id]=val;C.how[b.id]=o;
   await this.reveal(side,b,`${side==='S'?'Soviéticos':'Insurgentes'} comprometen ${BTYPE[b.type].name} (${ORI_NAME[b.orient]}) → Impacto ${val}${o.adj?' desde '+AREA[o.from].name:''}`);
   // Desafío de lealtad
+  const wasAmbL=b.type==='lash'&&b.orient==='amb';
   let ok=await this.loyalty(C,side,b);
   if(ok)C.imp[side]+=val;
-  else if(b.type==='lash'&&b.orient==='amb')C.ambL[side]--;
+  else if(wasAmbL)C.ambL[side]--;
   this.say(`Impacto: soviético ${C.imp.S} / insurgente ${C.imp.I}`);
 };
 Game.prototype.loyalty=async function(C,side,b){
@@ -202,7 +203,7 @@ Game.prototype.playWarriors=async function(C){
   this.say(`Impacto insurgente ${C.imp.I}`);
 };
 Game.prototype.spetsnazDestinations=function(C){
-  const z=this.find('spz').find(b=>b.loc==='aside'||AREA[b.loc]);if(!z)return [];
+  const z=this.find('spz').find(b=>(b.loc==='aside'||AREA[b.loc])&&!C.committed.has(b.id));if(!z)return [];
   return Object.entries(ADJ[C.area]).filter(([nb,t])=>t!=='impassable'&&canHold(S,nb)&&this.blocksIn(nb,I).length===0).map(([nb])=>nb);
 };
 Game.prototype.playSpetsnazCombat=async function(C){
@@ -210,7 +211,7 @@ Game.prototype.playSpetsnazCombat=async function(C){
   const o=ds.map(a=>({k:a,area:a,label:AREA[a].name}));
   const j=await this.ask(S,'spetsnaz_dest',o,{force:1});
   this.discardCard(S,c,true);
-  const z=this.find('spz').find(b=>b.loc==='aside'||AREA[b.loc]);this.moveBlock(z.id,o[j].area);z.orient='amb';
+  const z=this.find('spz').find(b=>(b.loc==='aside'||AREA[b.loc])&&!C.committed.has(b.id));this.moveBlock(z.id,o[j].area);z.orient='amb';
   await this.notify([S,I],{kind:'card',title:STRAT_NAME.spetsnaz,text:`Los soviéticos colocan el Spetsnaz (Emboscada) en ${AREA[o[j].area].name}.`,card:'spetsnaz'});
 };
 // --- resolución ---
@@ -296,7 +297,11 @@ Game.prototype.resolveCombat=async function(C){
     if(las.length&&art.length){
       const o=[{k:'yes',label:'Sustituir 1 Lashkar por Artillería capturada (desordenada)'},{k:'no',label:'No sustituir'}];
       const j=await this.ask(I,'art_swap',o,{area,force:1});
-      if(o[j].k==='yes'){this.moveBlock(las[0].id,'pool');las[0].orient='mob';this.moveBlock(art[0].id,area);art[0].orient='dis';this.say('Artillería capturada sustituye a un Lashkar')}
+      if(o[j].k==='yes'){
+        // el jugador elige qué Lashkar sustituye (distinta orientación = distinta elección)
+        let tgt=las[0];const gr=this.dedupe(las);
+        if(gr.length>1){const lo=gr.map(g=>({k:g.blocks[0].id,block:g.blocks[0].id,label:BTYPE.lash.name+' ('+ORI_NAME[g.blocks[0].orient]+')'}));const q=await this.ask(I,'art_lash',lo,{area,force:1});tgt=this.blocks[lo[q].block]}
+        this.moveBlock(tgt.id,'pool');tgt.orient='mob';this.moveBlock(art[0].id,area);art[0].orient='dis';this.say('Artillería capturada sustituye a un Lashkar')}
     }
   }
 };

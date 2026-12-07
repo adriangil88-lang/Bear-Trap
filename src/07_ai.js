@@ -161,6 +161,7 @@ function priors(g,side,req){
     case 'loyalty':O.forEach((o,i)=>{r[i]=o.k==='play'?(g.hasCardFor(other(side),g.blocks[ctx.block])?0.1:0.9):-0.2});break;
     case 'casualty':O.forEach((o,i)=>{const b=g.blocks[o.block];const v=g.casValue(g.C,b);r[i]=-(BTYPE[b.type].or.mob||1)*0.2-v*0.1+(b.type==='war'?-1.5:0)+(side===S&&(b.type==='arm'||b.type==='inf')?-0.8:0)+(side===I&&b.type==='lash'?0.8:0)});break;
     case 'retreat':O.forEach((o,i)=>{const a=o.area;r[i]=-threat(g,side,a)*0.25+areaValue(g,side,a)*0.2+myCount(g,side,a)*0.2+(side===I&&isTownKind(a)?0.2:0)});break;
+    case 'art_lash':O.forEach((o,i)=>{const b=g.blocks[o.block];r[i]=-(BTYPE.lash.or[b.orient]||0)*0.3+(b.orient==='dis'?0.4:0)});break;
     case 'art_swap':O.forEach((o,i)=>{r[i]=o.k==='yes'?1.0:0});break;
     case 'warriors_target':O.forEach((o,i)=>{r[i]=ctx.C?0:0;const b=g.blocks[o.block];r[i]=(g.C?g.C.cimp[o.block]:0)*0.5});break;
     case 'spetsnaz_dest':O.forEach((o,i)=>{r[i]=areaValue(g,S,o.area)*0.2-threat(g,S,o.area)*0.1});break;

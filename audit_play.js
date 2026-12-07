@@ -130,6 +130,94 @@ function instrument(g,seed){
     const dF=g.fatigue-f0;if(!g.over&&dF!==sovLost)issue(seed,'combate',`Fatiga ${dF} por bajas, esperado ${sovLost}; seq=${JSON.stringify(seq.map(i=>[i,typeof i,g.blocks[i]&&g.blocks[i].type,g.blocks[i]&&g.blocks[i].loc,pre[i]?1:0]))} A=${A} imp=${iS}-${iI} winner=${C.winner}`);
     if(seq.some(i=>pre[i]&&pre[i].type==='war')&&!g.over){const dC=g.control-ctl0;if(dC!==1&&dC!==0)issue(seed,'combate','Control tras perder la Fortaleza '+dC)}
    };}
+
+  // 5) oráculos de 8.3 (compromiso), 8.5 (impacto), 8.4 (lealtad), 8.6.4 (artillería), 8.6.5 (reposición)
+  {const KIND={draf:['DRAF'],inf:['INF'],arm:['ARM'],spz:['INF','ARM'],lash:['LASH'],sun:['SUN'],shi:['SHI'],art:['SUN','SHI'],war:[]};
+   const HAS=(side,ks)=>g.hand[side].some(c=>ks.includes(c.k));
+   const isCity_=a=>AREA[a].kind==='city';
+   // 5a) opciones de compromiso
+   const oco=g.commitOptions.bind(g);
+   g.commitOptions=function(C,side){const res=oco(C,side);F.commitChecks=(F.commitChecks||0)+1;
+     const A=C.area,def=side===C.def,exp=new Map();const add=(id,tag)=>{if(!exp.has(id))exp.set(id,new Set());exp.get(id).add(tag)};
+     for(const i of g.at[A]){const b=g.blocks[i];if(b.side!==side||BTYPE[b.type].rumor||C.committed.has(i))continue;
+       if(b.type==='war'){add(i,'free');continue}
+       if(def&&b.orient==='amb'){add(i,'free');continue}
+       if(def&&side===S&&isCity_(A)&&b.type==='draf'&&!C.drafCity)add(i,'free');
+       for(const k of KIND[b.type])if(HAS(side,[k]))add(i,'card:'+k)}
+     for(const [nb,t] of Object.entries(ADJ[A])){if(t==='impassable')continue;
+       for(const i of g.at[nb]){const b=g.blocks[i];if(b.side!==side||C.committed.has(i)||BTYPE[b.type].rumor)continue;
+         if(def&&b.orient==='amb'&&AREA[nb].country==='AF'){for(const k of KIND[b.type])if(HAS(side,[k]))add(i,'card:'+k+'@'+nb)}
+         if(!def&&b.orient==='fire'&&t!=='difficult')add(i,'free@'+nb)}}
+     const got=new Map();for(const o of res)for(const i of o.blocks){if(!got.has(i))got.set(i,new Set());got.get(i).add((o.how==='free'?'free':'card:'+o.card)+(o.adj?'@'+o.from:''))}
+     // un bloque con opción gratuita en el área no necesita además opción por carta
+     for(const [i,set] of exp){const b=g.blocks[i];if(set.has('free')&&(b.type==='war'||(def&&b.orient==='amb'))){for(const x of [...set])if(x.startsWith('card:')&&!x.includes('@'))set.delete(x)}}
+     const ids=new Set([...exp.keys(),...got.keys()]);
+     for(const i of ids){const a=[...(exp.get(i)||[])].sort().join(','),b=[...(got.get(i)||[])].sort().join(',');
+       if(a!==b)issue(seed,'compromiso',`bloque ${g.blocks[i].type}/${g.blocks[i].orient} en ${g.blocks[i].loc}: esperado [${a}] motor [${b}]`)}
+     return res};
+   if(process.env.DBGSEED&&+process.env.DBGSEED===seed){const ocb=g.commitBlock.bind(g);g.commitBlock=async function(C,side,o){const b=g.blocks[o.block];console.log('COMMIT',b.type,b.orient,o.how,'ambL',JSON.stringify(C.ambL),'imp',JSON.stringify(C.imp));await ocb(C,side,o);console.log(' ->','ambL',JSON.stringify(C.ambL),'imp',JSON.stringify(C.imp),'cm',C.committed.has(b.id))}}
+   // 5b) iniciativa
+   const oin=g.initiative.bind(g);g.initiative=function(C){const r=oin(C);const e=C.imp.S<C.imp.I?S:C.imp.I<C.imp.S?I:(C.warlord?S:I);if(r!==e)issue(seed,'iniciativa',`motor ${r} esperado ${e} (${C.imp.S}-${C.imp.I})`);return r};
+   // 5c) valor de impacto independiente
+   const val=(C,b)=>{const T=BTYPE[b.type].or;if(b.loc!==C.area&&b.orient==='amb'&&BTYPE[b.type].muj)return ADJ[b.loc][C.area]==='difficult'?3:2;
+     if(b.type==='war')return 1;return T[b.orient]};
+   const oca=g.resolveCombat.bind(g);
+   const orc2=g.resolveCombat;
+   g.resolveCombat=async function(C){
+     for(const sd of [S,I]){let tot=0,la=0;for(const id of C.committed){const b=g.blocks[id];if(!b||b.side!==sd)continue;if(b.type==='lash'&&b.orient==='amb'){la++;continue}tot+=val(C,b)}
+       if(process.env.DBG&&tot!==C.imp[sd])console.log('DBG',seed,[...C.committed].map(i=>g.blocks[i].type+'/'+g.blocks[i].orient+'@'+g.blocks[i].loc+' cimp='+C.cimp[i]+' how='+(C.how[i]&&C.how[i].how)));
+       tot+=Math.floor(la/2)*3+(la%2)+(C.extraWar&&C.extraWar[sd]||0);
+       if(tot!==C.imp[sd])issue(seed,'impacto',`${sd}: motor ${C.imp[sd]} esperado ${tot} (comprometidos ${[...C.committed].filter(i=>g.blocks[i]&&g.blocks[i].side===sd).map(i=>g.blocks[i].type+'/'+g.blocks[i].orient+'@'+g.blocks[i].loc).join(' ')})`)}
+     return orc2(C)};
+   // Guerreros de Dios: guarda el impacto que se suma al quitar el muyahidín
+   const opw=g.playWarriors.bind(g);g.playWarriors=async function(C){const before=new Set(C.committed);const vals={};for(const id of before){const b=g.blocks[id];if(b&&b.side===I&&BTYPE[b.type].muj)vals[id]=val(C,b)}
+     await opw(C);for(const id of before)if(!C.committed.has(id)&&vals[id]!==undefined){C.extraWar=C.extraWar||{S:0,I:0};C.extraWar.I+=2*vals[id]}};
+   // 5d) desafío de lealtad
+   const olo=g.loyalty.bind(g);
+   g.loyalty=async function(C,side,b){const opp=side===S?I:S;F.loyalty=F.loyalty||{asked:0,succ:0,fail:0,cancel:0};
+     const lcK=opp===S?'KHAD':'DEFECT';const had=g.hand[opp].some(c=>c.k===lcK);
+     const target=opp===S?['lash','sun','shi'].includes(b.type):['draf','inf'].includes(b.type);
+     const capBefore=KIND[b.type].length&&g.hand[side].some(c=>KIND[b.type].includes(c.k));
+     const russ0=g.cdisc.S.filter(c=>c.k==='russian').length,def0=g.cdisc.I.filter(c=>c.k==='DEFECT').length,kh0=g.cdisc.S.filter(c=>c.k==='KHAD').length;
+     const btype=b.type,borient=b.orient,poolDraf=g.pool(S,['draf']).length,poolMuj=g.pool(I,['sun','shi']).length;
+     const nCommit0=C.committed.size;const lp0=g._lp||0;const russHad=opp===I&&g.hand.S.some(c=>c.k==='russian');g._rqs=g._rqs||[];const rl0=g._rqs.length;
+     const ret=await olo(C,side,b);
+     const played=(opp===S?g.cdisc.S.filter(c=>c.k==='KHAD').length-kh0:g.cdisc.I.filter(c=>c.k==='DEFECT').length-def0)>0;
+     if(!had||!target){if(!ret)issue(seed,'lealtad','desafío sin carta o contra blanco no válido ('+btype+')');return ret}
+     if(!played){if(!ret)issue(seed,'lealtad','falló sin jugarse la carta');return ret}
+     F.loyalty.asked++;
+     const cancel=opp===I&&g.cdisc.S.filter(c=>c.k==='russian').length>russ0;
+     const nestedNow=(g._lp||0)>lp0;
+     if(!nestedNow&&opp===I){const rq=g._rqs[rl0];if(russHad&&!rq)issue(seed,'lealtad','no se ofrece Determinación rusa teniéndola');if(!russHad&&rq)issue(seed,'lealtad','se ofrece Determinación rusa sin tenerla');if(rq&&(rq.play!==cancel))issue(seed,'lealtad','Determinación rusa: elegido '+rq.play+' efecto '+cancel)}
+g._lp=(g._lp||0)+1;const succ=!cancel&&!capBefore;
+     if(cancel)F.loyalty.cancel++;
+     if(!nestedNow&&ret===succ)issue(seed,'lealtad',`resultado motor=${ret?'falla':'éxito'} esperado=${succ?'éxito':'falla'} (${btype}, cancela=${cancel}, puede revelar=${!!capBefore})`);
+     const nested=nestedNow;if(succ){F.loyalty.succ++;
+       if(C.committed.has(b.id)&&!(g.blocks[b.id].orient==='dis'&&C.how[b.id]&&C.how[b.id].how==='free'&&C.how[b.id].from===C.area&&nested))issue(seed,'lealtad',`bloque desafiado sigue comprometido (${btype}/${borient}, ret=${ret}, cancel=${cancel}, cap=${!!capBefore}, opp=${opp}, nivel=${C.lvl||0}, loc=${g.blocks[b.id].loc})`);
+       const nb=b; if(opp===S){if(!nested&&g.blocks[b.id]&&AREA[g.blocks[b.id].loc])issue(seed,'lealtad','bloque insurgente desafiado no eliminado '+btype+'/'+borient+' loc='+g.blocks[b.id].loc+' area='+C.area);
+         const dr=[...C.committed].filter(i=>g.blocks[i].type==='draf'&&g.blocks[i].orient==='dis'&&g.blocks[i].side===S);
+         const want=poolDraf>0&&!(AREA[C.area].kind==='ssr');if(want&&!dr.length&&!nested)issue(seed,'lealtad','falta DRAF desordenado comprometido');if(!want&&dr.some(i=>g.blocks[i].loc===C.area&&!C.how[i]))0}
+       else{if(btype==='draf'&&g.blocks[b.id]&&AREA[g.blocks[b.id].loc]&&!nested)issue(seed,'lealtad','DRAF desafiado no eliminado');
+         if(btype==='inf'&&!nested&&(g.blocks[b.id].orient!=='dis'||g.blocks[b.id].loc==='pool'))issue(seed,'lealtad','infantería desafiada no queda desordenada');
+         if(poolMuj>0&&!nested&&![...C.committed].some(i=>BTYPE[g.blocks[i].type].muj&&g.blocks[i].orient==='dis'&&g.blocks[i].side===I))issue(seed,'lealtad','falta muyahidín desordenado comprometido')}
+     }else{F.loyalty.fail++;if(C.committed.size<nCommit0&&!cancel&&ret)issue(seed,'lealtad','falla pero se descomprometió')}
+     return ret};
+   // 5e) reposición (8.6.5) y desertores retirados
+   {const played={S:0,I:0},elim={S:0,I:0};let infE=0,def=0;
+    const odc=g.discardCard.bind(g);g.discardCard=function(side,card,temp){if(temp&&g.C)played[side]++;return odc(side,card,temp)};
+    const oel2=g.eliminate.bind(g);g.eliminate=function(id,why,o){const b=g.blocks[id];if(g.C&&b&&AREA[b.loc]&&!BTYPE[b.type].rumor){elim[b.side]++;if(b.side===S&&b.type==='inf')infE++}return oel2(id,why,o)};
+    const oc=g.combat.bind(g);g.combat=async function(area,att){played.S=played.I=elim.S=elim.I=0;infE=0;return oc(area,att)};
+    const oa2=g.ask.bind(g);g.ask=async function(side,kind,opts,info){
+      if(kind==='combat_draw'){const exp=played[side]+elim[side];if(info.max!==exp)issue(seed,'reposición',`${side}: máximo ${info.max} esperado ${exp} (cartas ${played[side]}+bajas ${elim[side]})`);
+        if(opts.length!==exp+1)issue(seed,'reposición','opciones '+opts.length)}
+      if(kind==='react_russian'){const _r=await oa2(side,kind,opts,info);(g._rqs=g._rqs||[]).push({play:opts[_r].k==='play'});return _r}
+      if(kind==='art_swap'){F.art=(F.art||0)+1;const lashN=g.blocksIn(info.area,I).filter(b=>b.type==='lash').length;if(!lashN||!g.pool(I,['art']).length)issue(seed,'artillería','se ofrece sin Lashkar o sin Artillería disponible')}
+      return oa2(side,kind,opts,info)};
+    const oce=g.combatEnd.bind(g);g.combatEnd=async function(C,o){const d0=g.cdisc.I.filter(c=>c.k==='DEFECT').length;const bx0=g.box.I.filter(k=>k==='DEFECT').length;const inf=infE;
+      await oce(C,o);const bx1=g.box.I.filter(k=>k==='DEFECT').length;const exp=Math.min(inf,d0);if(bx1-bx0!==exp)issue(seed,'desertores',`retiradas ${bx1-bx0} esperadas ${exp} (infantería eliminada ${inf}, jugadas ${d0})`)};
+    // artillería: efecto de la sustitución
+    const oas=g.combatEnd;}
+  }
   // 3) fin de turno: invariantes de bloques/cartas/marcadores
   const oe=g.endOfTurn.bind(g);
   g.endOfTurn=async function(side){await oe(side);F.turns++;if(g.over)return;
@@ -151,8 +239,8 @@ function instrument(g,seed){
 if(process.env.COMBAT){(async()=>{
   const H=require('./cov/h.js');const {scene,put}=H;const NC=+process.env.COMBAT;
   const afAreas=AREAS.filter(a=>AREA[a].country==='AF'&&AREA[a].kind!=='hq');
-  const SB=['inf','arm','draf','draf','draf','spz','srum'],IB=['lash','lash','sun','shi','art','war','irum'];
-  const STRATS=['airstrikes','spetsnaz','normative','hearts','landmines','media','cia','warlords','pnr','fire2'];
+  const SB=['inf','arm','draf','draf','draf','spz','srum'],IB=['lash','lash','lash','sun','shi','art','war','irum'];
+  const STRATS=['airstrikes','spetsnaz','normative','hearts','landmines','media','cia','warlords','pnr','russian','warriors'];
   for(let n=0;n<NC;n++){const seed=800000+n;let a=seed*7919+3;const r=()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296};const pk=l=>l[Math.floor(r()*l.length)];
     const ag=()=>({async ask(g,q){return Math.floor(r()*q.options.length)},async multi(g,q){const k=q.min+Math.floor(r()*(Math.min(q.max,q.items.length)-q.min+1));return q.items.slice().sort(()=>r()-.5).slice(0,k)},async notify(){}});
     const g=scene({seed});g.agents.S=ag();g.agents.I=ag();g.notify=async()=>{};instrument(g,seed);
@@ -164,7 +252,7 @@ if(process.env.COMBAT){(async()=>{
     for(let i=0;i<ns;i++)place(pk(SB),A);for(let i=0;i<ni;i++)place(pk(IB),A);
     for(const nb of nbs){if(r()<.5)for(let i=0;i<1+Math.floor(r()*3);i++)place(pk(SB),nb);if(r()<.5)for(let i=0;i<1+Math.floor(r()*3);i++)place(pk(IB),nb)}
     const mk=(l,k)=>Array.from({length:k},()=>g.mkCard(pk(l)));
-    g.hand.S=[...mk(['INF','ARM','DRAF','KHAD'],3),...mk(STRATS,3)];g.hand.I=[...mk(['LASH','SUN','SHI','DEFECT'],3),...mk(STRATS,3)];
+    g.hand.S=[...mk(['INF','ARM','DRAF','KHAD','KHAD'],3),...mk(STRATS,3)];g.hand.I=[...mk(['LASH','SUN','SHI','DEFECT','DEFECT','LASH'],4),...mk(STRATS,3)];
     g.deck.S=Array.from({length:40},()=>g.mkCard('INF'));g.deck.I=Array.from({length:40},()=>g.mkCard('SUN'));
     g.attackFrom={};if(nbs.length)g.attackFrom[A]=new Set([pk(nbs)]);
     const att=r()<.5?S:I;
