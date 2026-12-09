@@ -28,3 +28,16 @@ T([1905],'Ginebra: con un Rumor insurgente en una SSR al inicio, la Determinaci�
   g.russianCard=g.mkCard('russian');g.russianOnTable=true;g.agents.S=mkAgent({gen_cards:()=>0});g.agents.I=mkAgent({});
   await run(g,()=>g.genevaTalks(S));eq(g.control,1,'sólo −1 por la autopista');
 });
+T([1906],'Guerreros de Dios: el muyahidín se ELIMINA (cuenta como baja para la reposición) y su impacto se suma otra vez',async()=>{
+  const g=scene({});const m1=put(g,'sun','z10');g.hand.I=[g.mkCard('warriors')];const C={area:'z10',att:S,def:I,imp:{S:0,I:0},committed:new Set([m1.id]),how:{},cimp:{[m1.id]:2},elim:{S:0,I:0}};g.C=C;g.elimThisCombat=C.elim;
+  g.agents.I=mkAgent({warriors_target:()=>0});g.agents.S=mkAgent({});await run(g,()=>g.playWarriors(C));
+  eq(C.imp.I,2,'impacto sumado');eq(m1.loc,'pool');eq(C.committed.has(m1.id),false);eq(C.elim.I,1,'cuenta como baja en la reposición');
+});
+T([1907],'Artillería capturada: tiene orientación de Apoyo de fuego con 2 de Impacto (pegatina impresa)',async()=>{
+  A(BTYPE.art.or.fire===2,'Fire 2');const g=scene({});const a=put(g,'art','z10','fire');eq(g.impactOf(a),2);
+});
+T([1908],'Spetsnaz reactivo: un Pueblo vacío es de control insurgente y no es destino válido',async()=>{
+  const g=scene({});const area='z10';const nbs=Object.entries(ADJ[area]).filter(([n,t])=>t!=='impassable'&&AREA[n].kind==='town').map(x=>x[0]);
+  const t=nbs[0];if(!t)return;const C={area,committed:new Set()};
+  A(!g.spetsnazDestinations(C).includes(t),'pueblo vacío insurgente excluido');put(g,'inf',t);A(g.spetsnazDestinations(C).includes(t),'con un bloque soviético sí');
+});

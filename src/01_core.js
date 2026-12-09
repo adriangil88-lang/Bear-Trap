@@ -11,7 +11,7 @@ const BTYPE={
   lash:{side:I,name:'Lashkar',or:{mob:1,fort:2,amb:1,dis:1},n:11,card:'LASH',img:'lash'},
   sun:{side:I,name:'Muyahidín suníes',or:{mob:2,fort:4,amb:2,dis:1},n:7,card:'SUN',img:'sun',muj:true},
   shi:{side:I,name:'Muyahidín chiíes',or:{mob:2,fort:4,amb:2,dis:1},n:7,card:'SHI',img:'shi',muj:true},
-  art:{side:I,name:'Artillería capturada',or:{mob:3,dis:1},n:4,card:null,img:'art'},
+  art:{side:I,name:'Artillería capturada',or:{mob:3,fire:2,dis:1},n:4,card:null,img:'art'},
   war:{side:I,name:'Fortaleza del señor de la guerra',or:{mob:1},n:1,card:null,img:'war',fixed:true},
   irum:{side:I,name:'Rumores insurgentes',or:{mob:0},n:3,card:null,img:'irum',rumor:true},
 };

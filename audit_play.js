@@ -218,6 +218,7 @@ g._lp=(g._lp||0)+1;const succ=!cancel&&!capBefore;
     const oas=g.combatEnd;}
   }
   require('./audit_oracles2.js')(g,seed,F,issue,ctl);
+  require('./audit_oracles3.js')(g,seed,F,issue,ctl);
   // 3) fin de turno: invariantes de bloques/cartas/marcadores
   const oe=g.endOfTurn.bind(g);
   g.endOfTurn=async function(side){await oe(side);F.turns++;if(g.over)return;
@@ -284,11 +285,11 @@ if(process.env.COMBAT){(async()=>{
   const H=require('./cov/h.js');const {scene,put}=H;const NC=+process.env.COMBAT;
   const afAreas=AREAS.filter(a=>AREA[a].country==='AF'&&AREA[a].kind!=='hq');
   const SB=['inf','arm','draf','draf','draf','spz','srum'],IB=['lash','lash','lash','sun','shi','art','war','irum'];
-  const STRATS=['airstrikes','spetsnaz','normative','hearts','landmines','media','cia','warlords','pnr','russian','warriors'];
+  const STRATS=['airstrikes','spetsnaz','normative','hearts','landmines','media','cia','warlords','pnr','russian','warriors','identity','warriors','spetsnaz'];
   for(let n=0;n<NC;n++){const seed=800000+n;let a=seed*7919+3;const r=()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296};const pk=l=>l[Math.floor(r()*l.length)];
     const ag=()=>({async ask(g,q){return Math.floor(r()*q.options.length)},async multi(g,q){const k=q.min+Math.floor(r()*(Math.min(q.max,q.items.length)-q.min+1));return q.items.slice().sort(()=>r()-.5).slice(0,k)},async notify(){}});
     const g=scene({seed});g.agents.S=ag();g.agents.I=ag();g.notify=async()=>{};instrument(g,seed);
-    const A=pk(afAreas),nbs=Object.entries(ADJ[A]).filter(([b,t])=>t!=='impassable'&&AREA[b].kind!=='hq'&&AREA[b].country==='AF').map(x=>x[0]);
+    const A=process.env.CAREA||pk(afAreas),nbs=Object.entries(ADJ[A]).filter(([b,t])=>(process.env.CAREA?true:t!=='impassable')&&AREA[b].kind!=='hq'&&(process.env.CAREA?true:AREA[b].country==='AF')).map(x=>x[0]);
     const ors=['mob','mob','fort','amb','dis','fire'];
     const place=(t,loc)=>{try{const b=put(g,t,loc,pk(ors));if(!BTYPE[t].or||BTYPE[t].or[b.orient]===undefined&&b.orient!=='amb')b.orient='mob';if(t==='lash'&&false)b.orient='mob';
         if(b.orient==='amb'&&!(BTYPE[t].or&&BTYPE[t].or.amb!==undefined)&&t!=='lash'&&!BTYPE[t].muj)b.orient='mob';if(BTYPE[t].rumor)b.orient='mob';return b}catch(e){}};

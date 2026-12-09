@@ -96,6 +96,33 @@ Nuevo módulo `audit_oracles2.js` (engancha en `instrument()`; escrito desde el 
 
 **Validación por mutación**: 30 mutantes en movimiento, Reabastecimiento, Ginebra y cartas, más la reversión de los 4 arreglos: todos detectados tras reforzar el oráculo (los 3 primeros intentos no detectaban la Fortaleza en Ciudad, DRAF de Ginebra por exceso y la bajada de Fatiga de PNR; se corrigieron los oráculos).
 
-**Resultados**: 20 000 combates + 4 000 Ginebras + 6 000 cartas + 10 000 movimientos sintéticos, 300 partidas aleatorias y 90 de IA: 0 discrepancias. Regresión: cov 118/118, test, rules_test, undo, guardado, determinismo.
+**Resultados**: 20 000 combates + 4 000 Ginebras + 6 000 cartas + 10 000 movimientos sintéticos, 300 partidas aleatorias y 90 de IA: 0 discrepancias. Regresión: cov 121/121, test, rules_test, undo, guardado, determinismo.
 
 **Límites**: los datos del mapa (adyacencias, tipos de frontera) son compartidos con el motor y no se verifican contra el tablero impreso; «Sólo Blindados» y el umbral de arrollamiento tratan el bloque de Rumores como neutro (lectura del ejemplo de 7.2); la CIA que elimina Rumores soviéticos en la sede no se comprueba; Landmines/Warriors-en-combate/Identidad tras combate sólo tienen las comprobaciones del oráculo de combate (8.x). Puntuación: Fatiga/Control se verifican por causa (libro de cuentas), por evento (arrollamiento, combate, cartas, CIA) y en cada Ginebra; el desempate final y las victorias instantáneas se recalculan al final de cada partida.
+
+
+## Verificación sin límites: Minas, Guerreros de Dios, Identidad, Spetsnaz reactivo, libro global de Fatiga/Control, datos y mapa
+
+Nuevo `audit_oracles3.js` (engancha en `instrument()`), `audit_datos.js` (datos estáticos) y `audit_mapa.py` (mapa contra la imagen del tablero).
+
+- **Minas terrestres (8.1)**: se ofrece sólo al defensor soviético que la tiene; Medios occidentales sólo si el insurgente los tiene (+1 Fatiga); el insurgente elige entre todas las clases de bloque presentes (también Rumores y Fortaleza); exactamente una eliminación; sin Control por perder la Fortaleza con una carta; sin combate si no quedan insurgentes.
+- **Guerreros de Dios**: oferta sólo con la iniciativa, la carta y un muyahidín comprometido; blancos = muyahidines comprometidos; impacto sumado = valor recalculado (Emboscada adyacente 2/3); Determinación rusa ofrecida sólo si se tiene y, si se juega, cancela sin cambios.
+- **Spetsnaz reactivo**: oferta y destinos recalculados (adyacente, no infranqueable, no Irán/Pakistán, no controlado por insurgentes según 3.2).
+- **La identidad afgana tras el combate**: oferta, bloques afectados (en el área o adyacentes no infranqueables, sin Rumores ni Fortaleza), orientaciones ofrecidas = todas las del tipo, ningún otro bloque cambia.
+- **Libro global de Fatiga y Control**: un marcador paralelo recalculado desde hechos observables (bloque Infantería/Blindados/Spetsnaz que llega a eliminados, juego de Medios/CIA, PNR, Fortaleza eliminada en combate salvo Señores de la guerra), comparado en cada decisión (más de 560 000 comprobaciones por tanda). Ginebra se verifica con su oráculo propio y sirve de punto de resincronización. También comprueba el destino de cada bloque eliminado (Rumores soviéticos a la sede, DRAF a reserva, insurgentes a reserva).
+
+**Fallos reales hallados y corregidos**
+1. **Guerreros de Dios** retiraba el muyahidín sin eliminarlo; la carta dice «eliminate» y 8.6.5 da una carta extra por bloque eliminado → ahora es una eliminación.
+2. **Artillería capturada** carecía de la orientación **Apoyo de fuego (2 de Impacto)** impresa en su pegatina (confirmada por el ejemplo del playbook: «Captured Artillery… Fire Support… 2 Impact»). Afecta a la activación, al compromiso gratuito desde áreas adyacentes y a La identidad afgana.
+3. **Spetsnaz reactivo**: se aceptaban Pueblos vacíos como destino; 3.2 dice que un Pueblo es de control insurgente salvo que tenga bloques soviéticos. Ahora el destino se decide por el control del área.
+   (Un cuarto cambio propuesto por el oráculo —contar las áreas con frontera infranqueable como adyacentes para la Identidad— se descartó: 7.0 dice que Irán, Pakistán y las SSR no se consideran adyacentes entre sí.)
+
+**Datos y mapa**
+- `audit_datos.js`: cantidades de bloques (30 soviéticos / 33 insurgentes), valores de pegatina por orientación y composición de mazos coinciden con las págs. 2–3 del reglamento; 3 Ciudades, 10 Pueblos, adyacencias simétricas, 4 fronteras infranqueables, Irán/Pakistán/SSR no adyacentes.
+- `audit_mapa.py`: de las 146 aristas, los polígonos trazados sobre el tablero impreso se tocan exactamente en esos 146 pares (0 sobrantes, 0 faltantes). Tipo de borde medido en píxeles de la imagen: «difícil» (marrón grueso) y «local» (fino) se separan sin solapamiento salvo 1 caso límite (SSR Uzbek–z07, 0,091 frente a un umbral de 0,10, que queda como difícil); todas las 19 aristas de autopista (sin contar la sede) tienen píxeles de la ruta gris y ninguna arista no-autopista los tiene, salvo roces en vértices (Maymana–z01). Es una verificación visual/estadística, no una lectura humana del tablero.
+
+**Validación por mutación**: 11 mutantes del oráculo 3 (Guerreros, Minas, Identidad, Spetsnaz) y 8 del libro global (Fatiga por Blindados/Spetsnaz, CIA aérea, PNR, Medios con Minas, Control de la Fortaleza con y sin Señores de la guerra): todos detectados; uno requirió reforzar el oráculo (Guerreros sin respetar la elección de Determinación rusa).
+
+**Resultados**: 20 000 combates (+8 000 en un área SSR con insurgentes en Irán), 6 000 Ginebras, 5 800 cartas, 6 000 movimientos, 300 partidas aleatorias y 90 de IA: 0 discrepancias. Regresión: cov 121/121, test, rules_test, undo, save y determinismo OK.
+
+**Límites que siguen**: el mapa se verifica contra la imagen con una medida estadística, sin revisar cada borde a ojo; la lectura de «Determinación rusa al inicio de Ginebra» y la de que un combate abandonado no está «resuelto» para La identidad afgana son interpretaciones; Rumores se tratan como neutros en «Sólo Blindados»; el libro global usa Ginebra como punto de resincronización; no hay pruebas en un iPhone real.

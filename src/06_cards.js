@@ -242,7 +242,7 @@ Game.prototype.sa_pakistan=async function(){
 };
 Game.prototype.identityAfterCombat=async function(C){
   const c=this.handHas(I,'identity');if(!c)return;
-  const bl=[];for(const a of [C.area,...Object.keys(ADJ[C.area])])if(ADJ[C.area][a]!=='impassable'||a===C.area)for(const b of this.blocksIn(a,I))if(!BTYPE[b.type].rumor&&b.type!=='war')bl.push(b);
+  const bl=[];for(const a of [C.area,...Object.keys(ADJ[C.area])])if(a===C.area||ADJ[C.area][a]!=='impassable')for(const b of this.blocksIn(a,I))if(!BTYPE[b.type].rumor&&b.type!=='war')bl.push(b);
   if(!bl.length)return;
   const o=[{k:'play',label:'Jugar La identidad afgana: cambiar la orientación de bloques en y junto al área de combate'},{k:'no',label:'No jugar'}];
   const j=await this.ask(I,'react_identity_c',o,{C:this.cview(C),force:1});

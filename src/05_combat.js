@@ -192,19 +192,19 @@ Game.prototype.playWarriors=async function(C){
   const o=mj.map(b=>({k:b.id,block:b.id,label:BTYPE[b.type].name+' (impacto '+C.cimp[b.id]+')'}));
   const j=await this.ask(I,'warriors_target',o,{force:1});const b=this.blocks[o[j].block];
   this.discardCard(I,c,true);
-  await this.notify([S,I],{kind:'card',title:STRAT_NAME.warriors,text:'Guerreros de Dios: el insurgente suma otra vez el impacto de un muyahidín comprometido y lo retira.',card:'warriors'});
+  await this.notify([S,I],{kind:'card',title:STRAT_NAME.warriors,text:'Guerreros de Dios: el insurgente suma otra vez el impacto de un muyahidín comprometido y lo elimina.',card:'warriors'});
   const rd=this.handHas(S,'russian');
   if(rd){
     const o2=[{k:'play',label:'Jugar Determinación rusa (cancela Guerreros de Dios)'},{k:'no',label:'No jugar'}];
     const q=await this.ask(S,'react_russian',o2,{why:'warriors',force:1});
     if(o2[q].k==='play'){this.discardCard(S,rd,true);await this.notify([S,I],{kind:'card',title:STRAT_NAME.russian,text:'Determinación rusa: Guerreros de Dios se descarta sin efecto.',card:'russian'});return}
   }
-  C.imp.I+=C.cimp[b.id];C.committed.delete(b.id);this.removeBlock(b.id);
+  C.imp.I+=C.cimp[b.id];C.committed.delete(b.id);this.eliminate(b.id,'card');
   this.say(`Impacto insurgente ${C.imp.I}`);
 };
 Game.prototype.spetsnazDestinations=function(C){
   const z=this.find('spz').find(b=>(b.loc==='aside'||AREA[b.loc])&&!C.committed.has(b.id));if(!z)return [];
-  return Object.entries(ADJ[C.area]).filter(([nb,t])=>t!=='impassable'&&canHold(S,nb)&&this.blocksIn(nb,I).length===0).map(([nb])=>nb);
+  return Object.entries(ADJ[C.area]).filter(([nb,t])=>t!=='impassable'&&canHold(S,nb)&&this.controlOf(nb)!==I).map(([nb])=>nb);
 };
 Game.prototype.playSpetsnazCombat=async function(C){
   const c=this.handHas(S,'spetsnaz');const ds=this.spetsnazDestinations(C);
