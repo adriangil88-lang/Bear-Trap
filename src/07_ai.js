@@ -58,6 +58,18 @@ function commitCap(g,side,blocks){
 function groupPower(g,ids){return ids.reduce((s,i)=>{const b=g.blocks[i];return s+(BTYPE[b.type].or.mob||1)},0)}
 
 // ---------- conocimiento previo (heurísticas) ----------
+
+// Probabilidad de que el rival tenga en la mano una carta capaz de comprometer el bloque (8.4), usando SOLO información pública:
+// composición fija del mazo básico, cartas ya descartadas/jugadas/retiradas (públicas, 2.2) y tamaños de su mano y mazo.
+const BASIC_N={DRAF:15,INF:10,ARM:7,KHAD:1,LASH:12,SUN:8,SHI:8,DEFECT:3};
+function pOppHasCard(g,side,b){
+  const en=other(side),ks=g.cardKindsFor(b);
+  let m=0;for(const k of ks){let seen=0;for(const z of ['disc','cdisc'])for(const c of g[z][en])if(c.k===k)seen++;for(const c of g.box[en])if((typeof c==='string'?c:c.k)===k)seen++;m+=Math.max(0,BASIC_N[k]-seen)}
+  const h=g.hand[en].length,u=g.hand[en].length+g.deck[en].length;
+  if(h<=0||m<=0)return 0;if(u<=m||h>u-m)return 1;
+  let pn=1;for(let i=0;i<h;i++)pn*=(u-m-i)/(u-i);
+  return 1-pn;
+}
 function priors(g,side,req){
   const {kind,options:O,ctx}=req;const n=O.length;const r=new Array(n).fill(0);
   const hs=g.hand[side].length;
@@ -158,7 +170,7 @@ function priors(g,side,req){
         r[i]=imp*0.35+(o.how==='free'?0.8:-0.2)+(o.adj?0.2:0)-(b.type==='arm'||b.type==='sun'||b.type==='shi'?0.1:0);
         if(b.orient==='dis')r[i]-=0.2;
       })}break;
-    case 'loyalty':O.forEach((o,i)=>{r[i]=o.k==='play'?(g.hasCardFor(other(side),g.blocks[ctx.block])?0.1:0.9):-0.2});break;
+    case 'loyalty':O.forEach((o,i)=>{r[i]=o.k==='play'?0.9-0.8*pOppHasCard(g,side,g.blocks[ctx.block]):-0.2});break;
     case 'casualty':O.forEach((o,i)=>{const b=g.blocks[o.block];const v=g.casValue(g.C,b);r[i]=-(BTYPE[b.type].or.mob||1)*0.2-v*0.1+(b.type==='war'?-1.5:0)+(side===S&&(b.type==='arm'||b.type==='inf')?-0.8:0)+(side===I&&b.type==='lash'?0.8:0)});break;
     case 'retreat':O.forEach((o,i)=>{const a=o.area;r[i]=-threat(g,side,a)*0.25+areaValue(g,side,a)*0.2+myCount(g,side,a)*0.2+(side===I&&isTownKind(a)?0.2:0)});break;
     case 'art_lash':O.forEach((o,i)=>{const b=g.blocks[o.block];r[i]=-(BTYPE.lash.or[b.orient]||0)*0.3+(b.orient==='dis'?0.4:0)});break;
@@ -178,7 +190,7 @@ function priors(g,side,req){
     case 'russian_orient':O.forEach((o,i)=>{r[i]=o.k==='fort'?0.5:o.k==='mob'?0.3:o.k==='fire'?0.2:0});break;
     case 'russian_opt':O.forEach((o,i)=>{r[i]=o.k==='resup'?(hs<=3?0.8:0.2):(g.highwayConnected()?0.6:0.0)});break;
     case 'pnr_arm':O.forEach((o,i)=>{r[i]=-areaValue(g,S,g.blocks[o.block].loc)*0.2});break;
-    case 'pnr_area':O.forEach((o,i)=>{const bs=g.blocksIn(o.area,I);r[i]=(bs.some(b=>b.type==='sun')&&bs.some(b=>b.type==='shi'))?1:0});break;
+    case 'pnr_area':O.forEach((o,i)=>{const n=g.blocksIn(o.area,I).length;r[i]=n<2?0:Math.min(n,5)/5});break;  // solo el número de bloques es público: el tipo de cada uno está oculto (2.1)
     case 'pnr_elim':O.forEach((o,i)=>{r[i]=0});break;
     case 'warriors_act':O.forEach((o,i)=>{const b=g.blocks[o.block];r[i]=-(BTYPE[b.type].or.mob||0)*0.3+(g.blocksIn(b.loc,I).length>=3?0:0.2)});break;
     case 'warriors_draf':O.forEach((o,i)=>{r[i]=areaValue(g,S,g.blocks[o.block].loc)*-0.1});break;
