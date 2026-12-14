@@ -146,3 +146,6 @@ Las 146 aristas se superpusieron sobre el tablero impreso (colores por tipo, sol
 - **Resultado tras corregir**: 0 filtraciones en 40 + 30 partidas (≈80 000 decisiones comprobadas, alternando easy/medium/hard). Mutantes de validación (volver a mirar la mano, tipos en la reconciliación, tipos rivales adyacentes en retiradas, tope del mazo propio): los 4 detectados.
 - **Regresión**: 121/121 tests por frase, reglas, deshacer, guardar/cargar y 160 partidas de los oráculos de reglas con 0 avisos. Los pesos entrenados siguen valiendo (solo cambian dos a priori).
 - **Límite**: se prueban las puntuaciones de la IA, no la memoria (la IA no recuerda bloques revelados antes; eso la hace algo más débil que un humano atento, pero nunca tramposa).
+
+### Pasada completa del segundo oráculo (2026-12-14)
+Se amplió `audit_info.js` con la reserva del rival (qué bloques hay fuera del tablero) y se ejecutó con 340 partidas IA contra IA (≈395 000 decisiones, easy/medium/hard, semillas 1000, 5000 y 9000): 0 filtraciones de información oculta. Mutante de la reserva rival detectado (30 avisos).

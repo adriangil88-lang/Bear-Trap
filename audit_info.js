@@ -31,6 +31,10 @@ function perturb(g,side,rng){
   hid.forEach((b,i)=>{const p=hid[perm[i]];b._t=b.type;b._o=b.orient;
     if(p.type===b.type||(BTYPE[p.type].rumor===BTYPE[b.type].rumor&&(BTYPE[p.type].or[b.orient]!==undefined||BTYPE[p.type].rumor))){b.type=p.type}
     const ors=Object.keys(BTYPE[b.type].or||{});if(ors.length&&rng()<.7)b.orient=ors[Math.floor(rng()*ors.length)];});
+  // 3b) reserva del rival (fuera del tablero): qué bloques hay es oculto
+  const pool=Object.values(g.blocks).filter(b=>b.side===en&&b.loc==='pool'&&BTYPE[b.type].or&&!BTYPE[b.type].rumor);
+  const tys=[...new Set(Object.values(g.blocks).filter(b=>b.side===en&&!BTYPE[b.type].rumor).map(b=>b.type))];pool.forEach(b=>{b._pt=b.type;b.type=tys[Math.floor(rng()*tys.length)]});
+  undo.push(()=>{for(const b of pool){b.type=b._pt;delete b._pt}});
   undo.push(()=>{for(const b of hid){b.type=b._t;b.orient=b._o;delete b._t;delete b._o}});
   return ()=>{for(let i=undo.length-1;i>=0;i--)undo[i]()};
 }
