@@ -1,7 +1,7 @@
 // Service worker de Bear Trap. La versión (BUILD) la estampa release.js en cada publicación.
 // - Guarda el juego (y los PDF) en el dispositivo: tras la primera visita funciona sin conexión.
 // - Una versión nueva se descarga en segundo plano y NO se activa sola: la página avisa («Hay una versión nueva») y el jugador pulsa Actualizar.
-const C='beartrap-202612142033';
+const C='beartrap-202612142041';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.png','./pdf/rulebook.pdf','./pdf/aid.pdf','./pdf/playbook.pdf'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(u=>
   fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return c.put(u,r)}).catch(err=>{if(/index|^\.\/$/.test(u))throw err})   // los PDF son opcionales; la página no

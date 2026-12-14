@@ -1,5 +1,6 @@
 import {Game,BTYPE,AREA,AREAS,BOXES,BOXIDS,Brain,AIAgent,outcomeReward,makeRng,STRAT_NAME,ORI_NAME,other} from './engine.js';
 import {Scene3D} from './scene.js';
+import {mountCover} from './cover.js';
 import ASSETS from './assets_data.js';
 import W0 from './weights_data.js';
 import {openPdfViewer} from './pdfview.js';
@@ -430,10 +431,13 @@ function wireSaves(redraw){
   const ex=$('#svx');if(ex)ex.onclick=exportAll;const im=$('#svi'),fi=$('#svf');if(im&&fi){im.onclick=()=>fi.click();fi.onchange=()=>{if(fi.files[0])importAll(fi.files[0],redraw)}}}
 function savesMenu(back){
   const draw=()=>{openBox(savesBox('Partidas guardadas',!!(g&&!g.over&&human))+`<div class="row"><button class="btn" id="svx">⬇ Exportar copia</button><button class="btn" id="svi">⬆ Importar</button><input type="file" id="svf" accept="application/json" hidden><button class="btn" id="bk">Volver</button></div>`);wireSaves(draw);$('#bk').onclick=()=>back()};draw()}
+const coverHtml=(sm)=>`<div class="cv${sm?' sm':''}"><div class="cvc" id="cvc"></div><div class="cvs"></div><div class="cvt"><small>GMT · Guerra soviético-afgana 1979-89</small><b>BEAR <i>TRAP</i></b><span>☕ Sin conexión · la IA aprende de cada partida</span></div></div>`;
+const mountCv=(sm)=>{const e=$('#cvc');if(e)try{mountCover(e,url,sm)}catch(err){console.error(err)}};
 function startScreen(){
   const has=SLOTS.some(sl=>readSave(sl));
-  const draw=()=>{openBox(`<h2>Bear Trap</h2><p>Guerra soviético-afgana (1979-89). Sin conexión; la IA aprende de sus partidas.</p>${has?savesBox('Continúa donde lo dejaste',false):'<p><i>Aún no hay partidas guardadas.</i></p>'}
-    <div class="row"><button class="btn" id="pd">📖 Reglas y ayudas</button><button class="btn" id="st">Ajustes</button><button class="btn" id="tr">🧠 Entrenar IA</button><button class="btn pri" id="nw">Nueva partida</button></div>`,{closable:false});
+  const draw=()=>{openBox(`${coverHtml(false)}<div class="cz">${has?savesBox('Continúa donde lo dejaste',false):''}
+    <button class="go" id="nw">▶ Empezar</button>
+    <div class="row sm"><button class="btn" id="pd">📖 Reglas y ayudas</button><button class="btn" id="st">Ajustes</button><button class="btn" id="tr">🧠 Entrenar IA</button></div></div>`,{closable:false,cls:'cozy'});mountCv(false);
     $('#st').onclick=()=>settingsMenu(()=>startScreen());
     wireSaves(()=>startScreen());$('#pd').onclick=()=>openDocs();$('#tr').onclick=()=>trainMenu(startScreen);$('#nw').onclick=()=>menu(true)};draw()}
 // ---------- entrenamiento de la IA entre partidas (IA contra IA) ----------
@@ -656,14 +660,19 @@ async function tourEnd(){
   $('#nw2').onclick=()=>{closeModal();tour=null;menu(true)};
 }
 function menu(first){
-  const st={side:'S',level:'medium',scn:'standard',fat:0,con:0};
-  const draw=()=>{openBox(`<h2>Bear Trap</h2><p>Guerra soviético-afgana (1979-89). Juego sin conexión; la IA aprende de sus partidas.</p>
-   <div>Tu bando</div><div class="sel2">${['S','I'].map(s=>`<button class="btn ${st.side===s?'on':''}" data-s="${s}">${SIDE_N[s]}</button>`).join('')}</div>
-   <div>Dificultad de la IA</div><div class="sel2">${[['easy','Fácil'],['medium','Medio'],['hard','Difícil']].map(([k,n])=>`<button class="btn ${st.level===k?'on':''}" data-l="${k}">${n}</button>`).join('')}</div>
-   <div>Escenario</div><div class="sel2">${[['standard','Estándar'],['intro','Introductorio'],['medias','In Medias Res']].map(([k,n])=>`<button class="btn ${st.scn===k?'on':''}" data-c="${k}">${n}</button>`).join('')}</div>
-   ${st.scn==='standard'?`<div>Handicap (Fatiga soviética inicial / Control soviético inicial)</div><div class="sel2"><button class="btn" id="fm">Fatiga ${st.fat} ＋</button><button class="btn" id="cm">Control ${st.con} ＋</button></div>`:''}
-   <div class="row">${g&&!g.over&&first!==true?'<button class="btn" id="rs">Reanudar</button>':''}<button class="btn" id="rl">Olvidar lo aprendido</button><button class="btn pri" id="go">Nueva partida</button></div><div>Confirmar mis acciones</div><div class="sel2"><button class="btn ${SET.confirm==='1'?'on':''}" data-cf="1">Sí (resumen + Confirmar/Cancelar)</button><button class="btn ${SET.confirm!=='1'?'on':''}" data-cf="0">No</button></div>
-   <div class="row"><button class="btn" id="sx">Ajustes</button><button class="btn" id="sg">💾 Partidas guardadas</button><button class="btn" id="tr">🧠 Entrenar IA</button><button class="btn" id="pd">📖 Reglas y ayudas (PDF)</button><button class="btn" id="bd">Elegir bando por puja</button><button class="btn" id="tn">Torneo (3 rondas)</button><button class="btn" id="hs">👥 Dos jugadores (mismo dispositivo)</button><button class="btn" id="rm">🌐 Dos jugadores (a distancia)</button><button class="btn" id="dy">📅 Partida del día</button></div>`,{closable:!!(g&&!g.over)});
+  const st={side:'S',level:'medium',scn:'standard',fat:0,con:0,o1:false,o2:false};
+  const draw=()=>{openBox(`${coverHtml(true)}<div class="cz"><div class="lb">Tu bando</div><div class="sel2">${['S','I'].map(s=>`<button class="btn ${st.side===s?'on':''}" data-s="${s}">${SIDE_N[s]}</button>`).join('')}</div>
+   <div class="lb">Dificultad de la IA</div><div class="sel2">${[['easy','Fácil'],['medium','Medio'],['hard','Difícil']].map(([k,n])=>`<button class="btn ${st.level===k?'on':''}" data-l="${k}">${n}</button>`).join('')}</div>
+   <button class="go" id="go">▶ Empezar la partida</button>
+   ${g&&!g.over&&first!==true?'<div class="row sm"><button class="btn" id="rs">Reanudar la partida en curso</button></div>':''}
+   <details id="d1" ${st.o1?'open':''}><summary>🛠 Opciones de la partida</summary>
+    <div class="lb">Escenario</div><div class="sel2">${[['standard','Estándar'],['intro','Introductorio'],['medias','In Medias Res']].map(([k,n])=>`<button class="btn ${st.scn===k?'on':''}" data-c="${k}">${n}</button>`).join('')}</div>
+    ${st.scn==='standard'?`<div class="lb">Handicap (Fatiga soviética inicial / Control soviético inicial)</div><div class="sel2"><button class="btn" id="fm">Fatiga ${st.fat} ＋</button><button class="btn" id="cm">Control ${st.con} ＋</button></div>`:''}
+    <div class="lb">Confirmar mis acciones</div><div class="sel2"><button class="btn ${SET.confirm==='1'?'on':''}" data-cf="1">Sí (resumen + Confirmar/Cancelar)</button><button class="btn ${SET.confirm!=='1'?'on':''}" data-cf="0">No</button></div>
+    <div class="row sm"><button class="btn" id="rl">Olvidar lo aprendido</button></div></details>
+   <details id="d2" ${st.o2?'open':''}><summary>🎲 Otros modos de juego</summary><div class="row sm"><button class="btn" id="hs">👥 Dos jugadores (mismo dispositivo)</button><button class="btn" id="rm">🌐 Dos jugadores (a distancia)</button><button class="btn" id="dy">📅 Partida del día</button><button class="btn" id="bd">Elegir bando por puja</button><button class="btn" id="tn">Torneo (3 rondas)</button></div></details>
+   <div class="row sm"><button class="btn" id="sx">Ajustes</button><button class="btn" id="sg">💾 Partidas guardadas</button><button class="btn" id="tr">🧠 Entrenar IA</button><button class="btn" id="pd">📖 Reglas y ayudas</button></div></div>`,{closable:!!(g&&!g.over),cls:'cozy'});mountCv(true);
+   $('#d1').ontoggle=e=>{st.o1=e.target.open};$('#d2').ontoggle=e=>{st.o2=e.target.open};
    modal.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st.side=b.dataset.s;draw()});modal.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{st.level=b.dataset.l;draw()});
    modal.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.scn=b.dataset.c;draw()});const fm=$('#fm'),cm=$('#cm');if(fm)fm.onclick=()=>{st.fat=(st.fat+1)%5;draw()};if(cm)cm.onclick=()=>{st.con=(st.con+1)%5;draw()};
    $('#go').onclick=()=>newGame(st.side,st.level,st.scn,st.scn==='standard'?{fatigue:st.fat,control:st.con}:{});const rs=$('#rs');if(rs)rs.onclick=closeModal;
