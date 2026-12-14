@@ -14,7 +14,7 @@ const dev=()=>{const w=innerWidth,h=innerHeight;const land=w>h&&h<560;document.b
   if(land!==landPrev){landPrev=land;if(typeof pendingArgs!=='undefined'&&pendingArgs&&typeof g!=='undefined'&&g)setTimeout(()=>{if(pendingArgs)decide(pendingArgs.req,pendingArgs.res)},0)}};
 addEventListener('resize',dev);addEventListener('orientationchange',()=>setTimeout(dev,200));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let scene,g=null,human=null,token=0,speed=260;
+let scene,g=null,human=null,token=0,speed=260,hot=false,rmt=null;
 // ---- ajustes: cámara guiada y velocidad (apagada / normal / ½) ----
 const LSS='beartrap_set_v1';
 const SETD={guide:'1',confirm:'0',snd:'1',mus:'0',hap:'1',saver:'0',cb:'0',fs:'1',hints:'1',tour:'0'};
@@ -160,8 +160,14 @@ function hint(k,txt){if(SET.hints==='0'||HINTS_SEEN[k]||SET.tour!=='1')return;HI
 const KIND_AREA=o=>o.area||o.to||(o.block&&g.blocks[o.block]&&g.blocks[o.block].loc)||(o.item&&o.item.loc)||null;
 class Human{
   constructor(side){this.side=side}
+  async take(){ // dos jugadores en el mismo dispositivo: cortina opaca antes de enseñar la vista del otro
+    if(!hot||human===this)return;
+    scene.setTokensHidden(true);
+    await openBox(`<h2>Pasa el dispositivo</h2><p>Turno de <b>${SIDE_N[this.side]}</b>. Que el otro jugador no mire la pantalla.</p><div class="row"><button class="btn pri" id="ok">Soy ${SIDE_N[this.side]}</button></div>`,{closable:false});
+    human=this;scene.shown.clear();scene.viewSide=this.side;scene.setTokensHidden(false);sync()}
   async notify(gg,side,info){
     if(token!==this.tok)throw new Error('cancel');
+    if(hot&&human!==this)return; // el aviso lo ve quien tiene el dispositivo; el otro lo tiene en el registro
     sync();
     if(info.kind==='reveal'&&info.block)scene.shown.add(info.block);
     if(info.kind==='combat'){scene.shown.clear()}
@@ -170,8 +176,8 @@ class Human{
     else if(key&&cardUrl(key))im=`<img class="bigcard" style="max-height:44vh" src="${cardUrl(key)}">`;
     sync();await openBox(`<h2>${info.title||'Aviso'}</h2>${im}<p>${info.text||''}</p><div class="row"><button class="btn pri" id="ok">OK</button></div>`,{closable:false});
   }
-  ask(gg,req){if(token!==this.tok)throw new Error('cancel');sync();autosave();return new Promise((res,rej)=>{this.rej=rej;decide(req,res)})}
-  async multi(gg,req){if(token!==this.tok)throw new Error('cancel');sync();autosave();return await pickMulti(req)}
+  async ask(gg,req){if(token!==this.tok)throw new Error('cancel');await this.take();await rmtSummary();sync();autosave();return new Promise((res,rej)=>{this.rej=rej;decide(req,res)})}
+  async multi(gg,req){if(token!==this.tok)throw new Error('cancel');await this.take();await rmtSummary();sync();autosave();return await pickMulti(req)}
 }
 let pending=null,pendingArgs=null;
 // resumen de una acción elegida (para «Confirmar mis acciones»)
@@ -293,7 +299,7 @@ function focusOf(f,prev){
     if(b.loc!==o.loc||b.orient!==o.orient){if(AREA[b.loc])return b.loc;if(!dest&&AREA[o.loc])dest=o.loc}}
   return dest||(f.C&&f.C.area)||null;
 }
-function capture(){
+function capture(){if(hot||rmt)return;
   if(!human||!g)return;const ai=other(human.side);
   if(g.active!==REC.last){if(REC.last===ai&&REC.frames.length>1){REP.frames=REC.frames;try{showRivalTrail([REC.base,...REC.frames])}catch(e){console.error(e)}}if(g.active===ai){REC.frames=[];REC.sig='';REC.prev=null;REC.base=snapFrame()}REC.last=g.active}
   if(g.active!==ai)return;
@@ -463,12 +469,85 @@ function trainMenu(back){
       const stt=await runTraining(st.n,st.lvl,(n,N,s)=>{const e=$('#trp');if(e)e.innerHTML=`Partida ${n} de ${N}<div class="bar"><i style="width:${Math.round(100*n/N)}%"></i></div>Victorias del aprendiz — como soviético: ${pct(s.S)} (${s.S.n} partidas) · como insurgente: ${pct(s.I)} (${s.I.n} partidas)`});
       const e=$('#trp');if(e)e.innerHTML+='<br><b>Entrenamiento terminado: pesos guardados.</b>';const b=$('#ts');if(b)b.textContent='▶ Empezar'}};
   draw()}
-async function newGame(side,level,scn='standard',hc={},tcb=null,rf=null){
-  closeModal();token++;const my=token;const W=loadW();const rng=makeRng((Math.random()*2**31)|0);
+async function hotGame(scn='standard',hc={}){
+  closeModal();token++;const my=token;hot=true;rmt=null;const rng=makeRng((Math.random()*2**31)|0);
+  const hS=new Human('S'),hI=new Human('I');hS.tok=my;hI.tok=my;human=hS;scene.shown.clear();scene.viewSide='S';scene.clearTrail();pendingArgs=null;pending=null;CUR=null;
+  g=new Game({seed:(Math.random()*2**31)|0,scenario:scn,handicap:hc,agents:{S:hS,I:hI},onLog:()=>{sq++;requestAnimationFrame(sync)}});
+  window.__g=g;REC.frames=[];REC.sig='';REC.prev=null;sync();
+  try{await g.run();if(token!==my)return;const o=g.over;
+    await openBox(`<h2>${o&&o.winner===null?'Fin de la partida':'Gana '+SIDE_N[o.winner]}</h2><p>${o?o.reason||'':''}</p><div class="row"><button class="btn pri" id="ok">Nueva partida</button></div>`,{closable:false});
+    hot=false;menu(true)
+  }catch(e){if(e.message!=='cancel'){console.error(e);openBox(`<h2>Error</h2><p>${e.message}</p>`)}}
+}
+
+// ---------- dos jugadores a distancia por código ----------
+// Las dos partidas son idénticas (misma semilla) y se reproducen con la lista de decisiones; cada jugador manda su código al otro.
+// Límite honesto: no hay privacidad real (el código contiene todas las decisiones y el motor local conoce toda la partida): juego de confianza.
+class LogTape{constructor(list){this.list=list;this.pos=0;this.hs=null;this.active=false}
+  get replaying(){return this.pos<this.list.length}
+  start(){}stop(){}before(){}
+  replay(side,kind,n,t){if(this.pos>=this.list.length)return undefined;const e=this.list[this.pos];
+    if(e.side!==side||e.kind!==kind||e.t!==t)throw new Error('código incompatible ('+kind+')');this.pos++;return e.v}
+  record(side,kind,v,t){this.list.push({side,kind,v,t});this.pos=this.list.length}}
+const b64u={enc:u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec:t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}};
+async function pipe(u8,Cls,mode){const st=new Blob([u8]).stream().pipeThrough(new Cls('deflate-raw'));return new Uint8Array(await new Response(st).arrayBuffer())}
+async function packCode(o){const raw=new TextEncoder().encode(JSON.stringify(o));
+  if(typeof CompressionStream!=='undefined')return 'BT1.'+b64u.enc(await pipe(raw,CompressionStream));return 'BT0.'+b64u.enc(raw)}
+async function unpackCode(t){t=(t||'').trim().replace(/^.*#c=/,'').replace(/\s+/g,'');const k=t.slice(0,4),b=t.slice(4);let raw;
+  if(k==='BT1.'){if(typeof DecompressionStream==='undefined')throw new Error('Este navegador no puede abrir el código');raw=await pipe(b64u.dec(b),DecompressionStream)}
+  else if(k==='BT0.')raw=b64u.dec(b);else throw new Error('Código no válido');
+  const o=JSON.parse(new TextDecoder().decode(raw));if(!o||o.v!==1||!Array.isArray(o.e))throw new Error('Código no válido');return o}
+window.__pack={packCode,unpackCode};
+async function rmtSummary(){if(!rmt||rmt.sumShown||(g.tape&&g.tape.replaying))return;rmt.sumShown=true;
+  const L=g.logs.slice(rmt.mark).map(e=>e.text).filter(Boolean);if(!L.length)return;
+  await openBox(`<h2>Lo que ha pasado desde tu último turno</h2><div style="max-height:50vh;overflow:auto;text-align:left;font-size:14px">${L.slice(-60).map(t=>'• '+t).join('<br>')}</div><div class="row"><button class="btn pri" id="ok">OK</button></div>`,{closable:false})}
+class RemoteAgent{constructor(side){this.side=side}
+  async notify(){}
+  ask(gg,req){return this.wait()}
+  multi(gg,req){return this.wait()}
+  wait(){return new Promise(()=>{})}}   // queda pendiente hasta que se importe el código del rival (se reconstruye la partida)
+async function showCode(msg,final=false){
+  rmt.mark=g.logs.length;const o={v:1,seed:rmt.seed,sc:rmt.scn,hc:rmt.hc,host:rmt.host,e:rmt.tape.list};
+  const code=await packCode(o);const link=location.href.split('#')[0]+'#c='+code;
+  try{localStorage.setItem('bt_remote',JSON.stringify({code,mine:rmt.mine,mark:rmt.mark}))}catch(e){}
+  openBox(`<h2>${final?'Fin de la partida':'Tu turno ha terminado'}</h2><p>${msg}</p><p>Envía este ${final?'código':'código (o enlace)'} a tu rival; cuando te mande el suyo, pulsa «Pegar código del rival».</p>
+   <textarea id="cd" readonly style="width:100%;height:90px;font:12px monospace">${code}</textarea>
+   <div class="row"><button class="btn pri" id="cp">Copiar código</button><button class="btn" id="cl">Copiar enlace</button><button class="btn" id="sh">Compartir…</button><button class="btn" id="pj">Pegar código del rival</button><button class="btn" id="mn">Menú</button></div>`,{closable:false});
+  const cp=(t,b)=>{const done=()=>{b.textContent='¡Copiado!'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{$('#cd').select()});else $('#cd').select()};
+  $('#cp').onclick=e=>cp(code,e.target);$('#cl').onclick=e=>cp(link,e.target);
+  $('#sh').onclick=()=>{if(navigator.share)navigator.share({title:'Bear Trap',text:'Mi turno en Bear Trap',url:link}).catch(()=>{});else cp(link,$('#cl'))};
+  $('#pj').onclick=()=>pasteCode();$('#mn').onclick=()=>menu(true)}
+function pasteCode(pre=''){openBox(`<h2>Código del rival</h2><textarea id="pc" style="width:100%;height:110px;font:12px monospace" placeholder="BT1.…">${pre}</textarea><div id="pe" style="color:#e88"></div><div class="row"><button class="btn pri" id="pg">Cargar</button><button class="btn" id="px">Cancelar</button></div>`,{closable:false});
+  $('#px').onclick=()=>menu(true);$('#pg').onclick=async()=>{try{const o=await unpackCode($('#pc').value);await remoteStart(o)}catch(e){$('#pe').textContent=e.message}}}
+async function remoteStart(o,hostSide){
+  const mine=hostSide?o.host:(rmt&&rmt.seed===o.seed?rmt.mine:other(o.host));
+  let mark=0;try{const sv=JSON.parse(localStorage.getItem('bt_remote')||'null');if(sv&&sv.mine===mine&&sv.code){const q=await unpackCode(sv.code);if(q.seed===o.seed)mark=sv.mark|0}}catch(e){}
+  closeModal();token++;const my=token;hot=false;
+  const tape=new LogTape(o.e.slice());const hm=new Human(mine);hm.tok=my;human=hm;
+  rmt={seed:o.seed,scn:o.sc,hc:o.hc,host:o.host,mine,tape,mark,sumShown:o.e.length===0};
+  scene.shown.clear();scene.viewSide=mine;scene.clearTrail();pendingArgs=null;pending=null;CUR=null;
+  const ra=new RemoteAgent(other(mine));const agents={};agents[mine]=hm;agents[other(mine)]=new Proxy(ra,{get:(t,k)=>k==='ask'||k==='multi'?async()=>{await showCode('Esperando a que juegue tu rival.');return t.wait()}:t[k]});
+  g=new Game({seed:o.seed,scenario:o.sc,handicap:o.hc,agents,onLog:()=>{sq++;requestAnimationFrame(sync)}});g.tape=tape;
+  window.__g=g;REC.frames=[];REC.sig='';REC.prev=null;
+  try{await g.run();if(token!==my)return;const w=g.over;
+    await showCode((w&&w.winner===null?'Empate. ':w?'Gana '+SIDE_N[w.winner]+'. ':'')+(w&&w.reason||''),true)
+  }catch(e){if(e.message!=='cancel'){console.error(e);openBox(`<h2>Error</h2><p>${e.message}</p><div class="row"><button class="btn" id="mn">Menú</button></div>`);const m=$('#mn');if(m)m.onclick=()=>menu(true)}}
+}
+function remoteMenu(){
+  let sv=null;try{sv=JSON.parse(localStorage.getItem('bt_remote')||'null')}catch(e){}
+  openBox(`<h2>Dos jugadores a distancia</h2><p>Cada uno juega en su dispositivo y os pasáis un código (o enlace) al terminar cada turno. Funciona sin conexión; el código se envía por el medio que queráis. Es una partida de confianza: no hay información oculta de verdad.</p>
+   <div>Empezar partida nueva como…</div><div class="row"><button class="btn" data-h="S">Soviéticos</button><button class="btn" data-h="I">Insurgentes</button></div>
+   <div class="row"><button class="btn" id="rj">Pegar código del rival</button>${sv?'<button class="btn" id="rl2">Reabrir mi último código</button>':''}<button class="btn" id="rb">Volver</button></div>`);
+  modal.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>remoteStart({v:1,seed:(Math.random()*2**31)|0,sc:'standard',hc:{},host:b.dataset.h,e:[]},true));
+  $('#rj').onclick=()=>pasteCode();$('#rb').onclick=()=>menu(true);const r2=$('#rl2');if(r2)r2.onclick=()=>pasteCode(sv.code)}
+const dailySeed=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+async function newGame(side,level,scn='standard',hc={},tcb=null,rf=null,fixedSeed=null){
+  hot=false;rmt=null;closeModal();token++;const my=token;const W=loadW();const rng=makeRng((Math.random()*2**31)|0);
   const ai=other(side);const agent=new AIW(ai,new Brain(W[ai]),level,{rng,learn:true});agent.tok=my;
   human=new Human(side);human.tok=my;scene.shown.clear();scene.viewSide=side;
   const agents={};agents[side]=human;agents[ai]=agent;
-  const gseed=rf?rf.seed:(Math.random()*2**31)|0;CUR={side,level,scn,hc,seed:gseed,tcb};scene.clearTrail();pendingArgs=null;pending=null;
+  const gseed=rf?rf.seed:(fixedSeed||(Math.random()*2**31)|0);CUR={side,level,scn,hc,seed:gseed,tcb};scene.clearTrail();pendingArgs=null;pending=null;
   g=new Game({seed:gseed,scenario:scn,handicap:hc,agents,onLog:()=>{sq++;requestAnimationFrame(sync)}});
   g.enableUndo(side);if(rf)g.loadState(rf.state);if(SET.tour!=='1'&&!rf){let tries=0;const tt=()=>{if(token!==my||SET.tour==='1'||coachEl||++tries>40)return;if(modal.className==='on'||replaying)setTimeout(tt,1000);else startTour()};setTimeout(tt,1500)}REC.frames=[];REC.sig='';REC.prev=null;REC.last=null;REP={frames:null};replaying=false;
   window.__g=g;sync();
@@ -584,17 +663,18 @@ function menu(first){
    <div>Escenario</div><div class="sel2">${[['standard','Estándar'],['intro','Introductorio'],['medias','In Medias Res']].map(([k,n])=>`<button class="btn ${st.scn===k?'on':''}" data-c="${k}">${n}</button>`).join('')}</div>
    ${st.scn==='standard'?`<div>Handicap (Fatiga soviética inicial / Control soviético inicial)</div><div class="sel2"><button class="btn" id="fm">Fatiga ${st.fat} ＋</button><button class="btn" id="cm">Control ${st.con} ＋</button></div>`:''}
    <div class="row">${g&&!g.over&&first!==true?'<button class="btn" id="rs">Reanudar</button>':''}<button class="btn" id="rl">Olvidar lo aprendido</button><button class="btn pri" id="go">Nueva partida</button></div><div>Confirmar mis acciones</div><div class="sel2"><button class="btn ${SET.confirm==='1'?'on':''}" data-cf="1">Sí (resumen + Confirmar/Cancelar)</button><button class="btn ${SET.confirm!=='1'?'on':''}" data-cf="0">No</button></div>
-   <div class="row"><button class="btn" id="sx">Ajustes</button><button class="btn" id="sg">💾 Partidas guardadas</button><button class="btn" id="tr">🧠 Entrenar IA</button><button class="btn" id="pd">📖 Reglas y ayudas (PDF)</button><button class="btn" id="bd">Elegir bando por puja</button><button class="btn" id="tn">Torneo (3 rondas)</button></div>`,{closable:!!(g&&!g.over)});
+   <div class="row"><button class="btn" id="sx">Ajustes</button><button class="btn" id="sg">💾 Partidas guardadas</button><button class="btn" id="tr">🧠 Entrenar IA</button><button class="btn" id="pd">📖 Reglas y ayudas (PDF)</button><button class="btn" id="bd">Elegir bando por puja</button><button class="btn" id="tn">Torneo (3 rondas)</button><button class="btn" id="hs">👥 Dos jugadores (mismo dispositivo)</button><button class="btn" id="rm">🌐 Dos jugadores (a distancia)</button><button class="btn" id="dy">📅 Partida del día</button></div>`,{closable:!!(g&&!g.over)});
    modal.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st.side=b.dataset.s;draw()});modal.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{st.level=b.dataset.l;draw()});
    modal.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.scn=b.dataset.c;draw()});const fm=$('#fm'),cm=$('#cm');if(fm)fm.onclick=()=>{st.fat=(st.fat+1)%5;draw()};if(cm)cm.onclick=()=>{st.con=(st.con+1)%5;draw()};
    $('#go').onclick=()=>newGame(st.side,st.level,st.scn,st.scn==='standard'?{fatigue:st.fat,control:st.con}:{});const rs=$('#rs');if(rs)rs.onclick=closeModal;
-   modal.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{SET.confirm=b.dataset.cf;saveSet();draw()});$('#sx').onclick=()=>settingsMenu(()=>menu(first));$('#sg').onclick=()=>savesMenu(()=>menu(first));$('#tr').onclick=()=>trainMenu(()=>menu(first));$('#pd').onclick=()=>openDocs();$('#bd').onclick=()=>{closeModal();newBidGame(st.level)};$('#tn').onclick=()=>{closeModal();tourStart()};
+   modal.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{SET.confirm=b.dataset.cf;saveSet();draw()});$('#sx').onclick=()=>settingsMenu(()=>menu(first));$('#sg').onclick=()=>savesMenu(()=>menu(first));$('#tr').onclick=()=>trainMenu(()=>menu(first));$('#pd').onclick=()=>openDocs();$('#bd').onclick=()=>{closeModal();newBidGame(st.level)};$('#tn').onclick=()=>{closeModal();tourStart()};$('#hs').onclick=()=>hotGame(st.scn,st.scn==='standard'?{fatigue:st.fat,control:st.con}:{});$('#rm').onclick=remoteMenu;$('#dy').onclick=()=>newGame(st.side,st.level,'standard',{},null,null,dailySeed());
    $('#rl').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}};};
   draw();
 }
 // ---------- arranque ----------
 scene=new Scene3D($('#view'),url);scene.onTap=onTap;
 window.__prog=(i,t)=>{const l=$('#loading');if(l&&l.style.display!=='none')l.innerHTML=`Cargando Bear Trap…<div class="bar" style="width:220px;margin-left:12px"><i style="width:${Math.round(100*i/Math.max(1,t))}%"></i></div>`};
-let started=false;const go=async()=>{if(started)return;started=true;await restoreFromIdb();$('#loading').style.display='none';dev();applyPrefs();hud();startScreen()};
+let started=false;const go=async()=>{if(started)return;started=true;await restoreFromIdb();$('#loading').style.display='none';dev();applyPrefs();hud();startScreen();
+  if(/[#&]c=BT[01]\./.test(location.hash)){const c=location.hash.replace(/^.*c=/,'');history.replaceState(null,'',location.pathname+location.search);pasteCode(c)}};
 window.__ready=()=>setTimeout(go,150);setTimeout(go,6000);
 window.__scene=scene;window.__setSpeed=v=>{speed=v};
