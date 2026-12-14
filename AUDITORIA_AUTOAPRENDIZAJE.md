@@ -125,4 +125,14 @@ Nuevo `audit_oracles3.js` (engancha en `instrument()`), `audit_datos.js` (datos 
 
 **Resultados**: 20 000 combates (+8 000 en un área SSR con insurgentes en Irán), 6 000 Ginebras, 5 800 cartas, 6 000 movimientos, 300 partidas aleatorias y 90 de IA: 0 discrepancias. Regresión: cov 121/121, test, rules_test, undo, save y determinismo OK.
 
-**Límites que siguen**: el mapa se verifica contra la imagen con una medida estadística, sin revisar cada borde a ojo; la lectura de «Determinación rusa al inicio de Ginebra» y la de que un combate abandonado no está «resuelto» para La identidad afgana son interpretaciones; Rumores se tratan como neutros en «Sólo Blindados»; el libro global usa Ginebra como punto de resincronización; no hay pruebas en un iPhone real.
+**Límites que siguen**: el mapa se verifica contra la imagen con una medida estadística, sin revisar cada borde a ojo; la lectura de «Determinación rusa al inicio de Ginebra» y la de que un combate abandonado no está «resuelto» para La identidad afgana son interpretaciones; el libro global usa Ginebra como punto de resincronización; no hay pruebas en un iPhone real.
+
+
+## Auditoría frase a frase 2–10 (2026-12-14)
+
+Se releyó el reglamento 2026 (secciones 2.2–10.0, sin la 11) con extracción limpia por columnas y se contrastó cada frase con el motor, los 121 tests por frase (cov/) y los oráculos independientes.
+
+- **Resultado**: 0 incumplimientos nuevos del motor. Se confirmó el sticker de 2.1 (Artillería capturada Mov 3 / Fuego 2), que Rumores cuentan como Blindados/Lashkar para el movimiento (3.1.1, 7.2: el límite «Rumores neutros» ya no existe), la prohibición de adyacencia entre Irán, Pakistán y SSR (2.3.2, 7.0), el control de Ciudades/Pueblos (3.2), la jerarquía de bajas y retiradas (8.6.1–8.6.2), la sustitución por Artillería capturada (8.6.4), la reposición de mano con Rumores sin carta extra y el doble Ginebra (8.6.5, 10.0).
+- **Oráculo nuevo – conservación de cartas** (audit_oracles3.js): en cada decisión comprueba, por jugador, que el recuento de cartas por clase (mano, mazo, descarte, descarte de combate, caja, reserva estratégica) es constante y que no hay cartas duplicadas. Excepciones documentadas: cambio de carta estratégica (6.1.2; se comprueba que el total se mantiene), selección intermedia de Ginebra (10.0 paso 7) y los pasos de preparación. Mutante «la carta retirada al cambiar desaparece» detectado (200 avisos).
+- **Pruebas**: 60 partidas IA 0 avisos, 100 aleatorias 0, 3 000 combates sintéticos 0, 1 500 Ginebras 0; cov 121/121, test, rules_test, deshacer 30/30, guardar/cargar 25/25, datos y mapa OK.
+- **Límites que siguen**: el mapa se verifica estadísticamente contra la imagen; la lectura de «Determinación rusa al inicio de Ginebra» y la de que un combate abandonado no está «resuelto» para La identidad afgana son interpretaciones; el libro global usa Ginebra como resincronización; no hay pruebas en un iPhone real.

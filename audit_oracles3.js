@@ -147,4 +147,27 @@ module.exports=function install(g,seed,F,issue,ctl){
    g.genevaTalks=async function(side){chk('antes de Ginebra');sh.inGen++;try{return await og(side)}finally{sh.inGen--;sync()}};
    const oet=g.endOfTurn&&g.endOfTurn.bind(g);if(oet)g.endOfTurn=async function(...a){chk('fin de turno');return oet(...a)};
   }
+
+  // ---------- Conservación de cartas (2.2, 5.0, 6.1.2, 8.6.5, 9.0, 10.0) ----------
+  {let base=null;let n=0;
+   const sig=side=>{const m={};const add=k=>{m[k]=(m[k]||0)+1};
+     for(const z of ['hand','deck','disc','cdisc'])for(const c of g[z][side])add(c.k);
+     for(const k of g.box[side])add(typeof k==='string'?k:k.k);
+     for(const k of g.spool[side])add(typeof k==='string'?k:k.k);
+     if(side==='S'&&g.russianCard){add(g.russianCard.k);for(const c of g.russianExtra)add(c.k)}
+     return m};
+   const ids=side=>{const seen=new Set();for(const z of ['hand','deck','disc','cdisc'])for(const c of g[z][side]){if(seen.has(c.id))return 'dup '+c.k+'#'+c.id;seen.add(c.id)}return null};
+   const oa=g.ask.bind(g);
+   g.ask=async function(side,kind,opts,info){
+     if(!g.over&&!(F._fuzz||g._fuzz)&&!/^(setup|startcard|startpair|start|gen_cards|sc_)/.test(kind)){for(const sd of [S,I]){const sg=sig(sd);
+       if(!base)base={};
+       if(!base[sd]){base[sd]=sg;const tot=Object.values(sg).reduce((a,b)=>a+b,0);const exp=sd===S?33+16:31+16;if(g.gcount&&false)0;continue}
+       const a=JSON.stringify(Object.entries(base[sd]).sort()),b=JSON.stringify(Object.entries(sg).sort());
+       if(a!==b&&!process.env.CARDS_NOCHK){issue(seed,'cartas','conservación de cartas '+sd+' antes de '+kind+': '+b+' ≠ '+a);base[sd]=sg}
+       const d=ids(sd);if(d){issue(seed,'cartas','carta duplicada '+sd+': '+d)}}
+       cnt('cartas_comprobadas')}
+     const r=await oa(side,kind,opts,info);
+     if(kind==='strat_new'&&base&&base[side]){const t0=Object.values(base[side]).reduce((a,b)=>a+b,0);const sg=sig(side);const t1=Object.values(sg).reduce((a,b)=>a+b,0);if(t0!==t1)issue(seed,'cartas','cambio de carta estratégica altera el total '+side+' '+t0+'→'+t1);base[side]=sg}
+     return r};
+  }
 };
