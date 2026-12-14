@@ -12,11 +12,15 @@ function banner(){if(document.getElementById('upd'))return;var d=document.create
  document.body.appendChild(d);
  document.getElementById('updx').onclick=function(){d.remove()};
  document.getElementById('updb').onclick=function(){window.__updating=1;this.textContent='Actualizando…';this.disabled=true;
+  var done=false,go=function(){if(done)return;done=true;
+   var wipe=caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))});
+   var unreg=navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))});
+   Promise.all([wipe,Promise.race([unreg,new Promise(function(r){setTimeout(r,2500)})])]).catch(function(){}).then(function(){location.replace(location.pathname+'?u='+Date.now())})};
   var n=0,t=setInterval(function(){n++;
-   if(reg&&reg.waiting){clearInterval(t);reg.waiting.postMessage('skip');setTimeout(function(){location.reload()},4000)}
+   if(reg&&reg.waiting){clearInterval(t);if(!done){done=true;reg.waiting.postMessage('skip');setTimeout(function(){location.reload()},4000)}}
    else if(n===1)upd();
-   else if(n>40){clearInterval(t);location.reload()}},500)}}
-function upd(){navigator.serviceWorker.getRegistration().then(function(r){if(r){reg=r;return r.update()}}).catch(function(){})}
+   else if(n>10){clearInterval(t);go()}},500)}}
+function upd(){var f=function(){navigator.serviceWorker.getRegistration().then(function(r){if(r){reg=r;return r.update()}}).catch(function(){})};f();setTimeout(f,1500)}
 function check(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(B&&j&&j.v&&j.v!==B)banner();upd()}).catch(function(){upd()})}
 if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(window.__updating)location.reload()});
@@ -26,7 +30,7 @@ addEventListener('load',function(){
   if(r.waiting&&had)banner();
   r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){
     if(w.state==='installed'){if(navigator.serviceWorker.controller)banner();else toast('Listo para jugar sin conexión',3500)}})});
-  check();setInterval(check,30*60*1000);addEventListener('focus',function(){setTimeout(check,50)});document.addEventListener('visibilitychange',function(){if(!document.hidden)check()})}
+  setTimeout(check,20000);setInterval(check,30*60*1000);addEventListener('focus',function(){setTimeout(check,50)});document.addEventListener('visibilitychange',function(){if(!document.hidden)check()})}
  var wired=0;function once(r){if(r&&!wired){wired=1;wire(r)}}
  navigator.serviceWorker.getRegistration().then(once).catch(function(){});
  function reg0(){navigator.serviceWorker.register('sw.js').then(once).catch(function(){navigator.serviceWorker.getRegistration().then(once)})}
