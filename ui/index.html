@@ -1,3 +1,34 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Bear Trap</title><meta name="theme-color" content="#1b1812"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><style>/*CSS*/</style></head>
-<body><div id="view"></div><div id="hud"></div><div id="panel"></div><div id="hand"></div><div id="modal" role="dialog" aria-modal="true"></div><div id="rbar"></div><div id="tip" role="status" aria-live="polite"></div><div id="pdfroot"></div><div id="loading">Cargando Bear Trap…</div><!--JS--><script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script></body></html>
+<body><div id="view"></div><div id="hud"></div><div id="panel"></div><div id="hand"></div><div id="modal" role="dialog" aria-modal="true"></div><div id="rbar"></div><div id="tip" role="status" aria-live="polite"></div><div id="pdfroot"></div><div id="loading">Cargando Bear Trap…</div><!--JS--><script>(function(){
+var B=window.__BUILD__,reg=null,asked=false;
+function toast(t,ms){var d=document.getElementById('nettoast');if(!d){d=document.createElement('div');d.id='nettoast';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100000;background:#2a2418;color:#f1e8d4;border:1px solid #6b5a3c;border-radius:10px;padding:8px 14px;font:14px system-ui;opacity:0;transition:opacity .3s;pointer-events:none';document.body.appendChild(d)}d.textContent=t;d.style.opacity=1;clearTimeout(d._t);if(ms)d._t=setTimeout(function(){d.style.opacity=0},ms)}
+window.__toast=toast;
+addEventListener('offline',function(){toast('Sin conexión · juegas desde el dispositivo',3500)});
+addEventListener('online',function(){toast('Conexión recuperada',1800);check()});
+function banner(){if(document.getElementById('upd'))return;var d=document.createElement('div');d.id='upd';
+ d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:100000;background:#2a2418;color:#f1e8d4;border:1px solid #e8c46a;border-radius:12px;padding:10px 14px;font:15px system-ui;display:flex;gap:10px;align-items:center;box-shadow:0 4px 18px #000a;max-width:92vw;flex-wrap:wrap;justify-content:center';
+ d.innerHTML='<span>Hay una versión nueva <small style="opacity:.7">(tu partida se guarda sola)</small></span><button id="updb" style="background:#e8c46a;color:#1b1812;border:0;border-radius:8px;padding:8px 14px;font:600 15px system-ui">Actualizar</button><button id="updx" style="background:none;color:#f1e8d4;border:1px solid #6b5a3c;border-radius:8px;padding:8px 12px;font:15px system-ui">Luego</button>';
+ document.body.appendChild(d);
+ document.getElementById('updx').onclick=function(){d.remove()};
+ document.getElementById('updb').onclick=function(){window.__updating=1;this.textContent='Actualizando…';this.disabled=true;
+  var n=0,t=setInterval(function(){n++;
+   if(reg&&reg.waiting){clearInterval(t);reg.waiting.postMessage('skip');setTimeout(function(){location.reload()},4000)}
+   else if(n===1)upd();
+   else if(n>40){clearInterval(t);location.reload()}},500)}}
+function upd(){navigator.serviceWorker.getRegistration().then(function(r){if(r){reg=r;return r.update()}}).catch(function(){})}
+function check(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(B&&j&&j.v&&j.v!==B)banner();upd()}).catch(function(){upd()})}
+if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(window.__updating)location.reload()});
+addEventListener('load',function(){
+ var had=!!navigator.serviceWorker.controller;
+ function wire(r){reg=r;window.__reg=r;
+  if(r.waiting&&had)banner();
+  r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){
+    if(w.state==='installed'){if(navigator.serviceWorker.controller)banner();else toast('Listo para jugar sin conexión',3500)}})});
+  check();setInterval(check,30*60*1000);addEventListener('focus',function(){setTimeout(check,50)});document.addEventListener('visibilitychange',function(){if(!document.hidden)check()})}
+ var wired=0;function once(r){if(r&&!wired){wired=1;wire(r)}}
+ navigator.serviceWorker.getRegistration().then(once).catch(function(){});
+ function reg0(){navigator.serviceWorker.register('sw.js').then(once).catch(function(){navigator.serviceWorker.getRegistration().then(once)})}
+ if(navigator.onLine)reg0();else addEventListener('online',function(){reg0();check()},{once:true})});
+})()</script></body></html>

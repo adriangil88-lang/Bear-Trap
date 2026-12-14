@@ -11,7 +11,8 @@ const DOCS=PDFS.map(p=>({id:p.id,title:p.title,pdf:null,text:null,pages:0}));
 async function load(d){
   if(d.pdf)return d.pdf;init();
   const meta=PDFS.find(p=>p.id===d.id);
-  d.pdf=await pdfjs.getDocument({data:b64(meta.data),disableFontFace:false}).promise;d.pages=d.pdf.numPages;return d.pdf}
+  const data=meta.data?b64(meta.data):new Uint8Array(await (await fetch(meta.url)).arrayBuffer());
+  d.pdf=await pdfjs.getDocument({data,disableFontFace:false}).promise;d.pages=d.pdf.numPages;return d.pdf}
 // texto de cada página (cadena + rangos por elemento), para buscar y resaltar
 async function pageText(d,n){
   d.text=d.text||{};if(d.text[n])return d.text[n];

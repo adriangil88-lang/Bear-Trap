@@ -10,10 +10,14 @@ for(const p of files){const rel=path.relative('assets',p);A[rel]='data:'+mime[p.
 fs.writeFileSync('ui/assets_data.js','export default '+JSON.stringify(A)+';');
 // PDFs del proyecto (reglamento, playbook, ayuda) dentro del juego; PDFMAX=1 usa los originales
 const PD=[['rules','Reglamento (2026)','rulebook'],['aid','Ayuda de jugador','aid'],['play','Playbook (ejemplos de juego)','playbook']];
-fs.writeFileSync('ui/pdfs_data.js','export default '+JSON.stringify(PD.map(([id,title,f])=>({id,title,data:fs.readFileSync('pdf_src/'+f+(process.env.PDFMAX?'':'_s')+'.pdf').toString('base64')})))+';');
+if(process.env.LAZY){ // versión para GitHub Pages: los PDF van aparte (se descargan al abrirlos y quedan guardados para jugar sin conexión)
+  fs.mkdirSync('dist/pdf',{recursive:true});
+  fs.writeFileSync('ui/pdfs_data.js','export default '+JSON.stringify(PD.map(([id,title,f])=>{const n=f+(process.env.PDFMAX?'':'_s')+'.pdf';fs.copyFileSync('pdf_src/'+n,'dist/pdf/'+f+'.pdf');return {id,title,url:'pdf/'+f+'.pdf'}}))+';');
+}else fs.writeFileSync('ui/pdfs_data.js','export default '+JSON.stringify(PD.map(([id,title,f])=>({id,title,data:fs.readFileSync('pdf_src/'+f+(process.env.PDFMAX?'':'_s')+'.pdf').toString('base64')})))+';');
 fs.writeFileSync('ui/pdf_worker_data.js','export default '+JSON.stringify(fs.readFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.js','utf8'))+';');
 fs.writeFileSync('ui/weights_data.js','export default '+fs.readFileSync('weights.json','utf8')+';');
 esbuild.buildSync({entryPoints:['ui/main.js'],bundle:true,minify:true,format:'iife',outfile:'dist/app.js',target:['safari15','chrome100'],loader:{'.js':'js'},logLevel:'warning'});
 const html=fs.readFileSync('ui/index.html','utf8').replace('/*CSS*/',()=>fs.readFileSync('ui/style.css','utf8')).replace('<!--JS-->',()=>'<script>'+fs.readFileSync('dist/app.js','utf8').replace(/<\/script/g,'<\\/script')+'</script>');
-fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/BearTrap.html',html);
-console.log('ok',(html.length/1e6).toFixed(1)+'MB');
+const BID=process.env.BUILD||'dev';const html2=html.replace('<script>','<script>window.__BUILD__="'+BID+'";</script><script>');
+fs.mkdirSync('dist',{recursive:true});fs.writeFileSync(process.env.OUT||'dist/BearTrap.html',html2);
+console.log('ok',(html2.length/1e6).toFixed(1)+'MB',BID);
