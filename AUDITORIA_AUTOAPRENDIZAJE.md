@@ -149,3 +149,9 @@ Las 146 aristas se superpusieron sobre el tablero impreso (colores por tipo, sol
 
 ### Pasada completa del segundo oráculo (2026-12-14)
 Se amplió `audit_info.js` con la reserva del rival (qué bloques hay fuera del tablero) y se ejecutó con 340 partidas IA contra IA (≈395 000 decisiones, easy/medium/hard, semillas 1000, 5000 y 9000): 0 filtraciones de información oculta. Mutante de la reserva rival detectado (30 avisos).
+
+## Tercer oráculo independiente: robustez, vivacidad y determinismo (2026-12-14)
+`audit_robust.js` juega con políticas adversarias (primera opción, última, aleatoria, pasiva, agresiva y derrochadora) y comprueba, sin usar reglas ni información oculta: ninguna excepción ni decisión vacía o inválida, etiquetas bien formadas, invariantes de estado (inv.js) al final de cada turno, fin de partida válido con pistas en rango, y **determinismo** (misma semilla y política ⇒ mismo rastro y mismo final; se repite 1 de cada 4 semillas).
+- **Resultado**: 1 440 partidas (≈2,9 millones de decisiones, ≈660 000 turnos): 0 excepciones, 0 bloqueos, 0 invariantes rotas, 0 fallos de determinismo.
+- **Hallazgo no-fallo**: las políticas «última» y «agresiva» producen un estancamiento *voluntario* legal (ambos jugadores eligen siempre un turno Urgente con la mano vacía y no hacen Reabastecimiento); el reglamento no obliga a nadie a reabastecerse, y el oráculo lo distingue de un bloqueo real (hay siempre una salida disponible). Informativo: las etiquetas de «Elegir bloque a activar» pueden repetirse cuando hay varios bloques iguales en un área (la interfaz 3D los distingue).
+- **Validación por mutación**: un `Math.random` en un reparto (determinismo) → 10 avisos; Soviéticos eliminados a la reserva en vez de a «eliminados» → 62 avisos. Un tercer mutante (orientación de bloques insurgentes dentro de la reserva) no es observable por el jugador y se descartó como equivalente.
