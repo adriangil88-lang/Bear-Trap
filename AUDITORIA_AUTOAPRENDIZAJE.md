@@ -187,3 +187,14 @@ Modelo propio de 6.0, 6.1, 6.1.1 y 6.1.2 y del texto impreso de las cartas (ACCI
 **Fallo real corregido**: el Reabastecimiento que se toma dentro de un turno de estrategia (Determinación rusa, 1.ª acción) no contaba como «turno de Reabastecimiento»: el Soviético podía Reabastecerse en el turno siguiente (6.1.1: nunca dos seguidos). Ahora el marcador queda «usado» si hubo cualquier Reabastecimiento durante el turno.
 **Falsos positivos del oráculo** (ajustados): robo de otra copia durante el Reabastecimiento de la Determinación rusa; bloqueos reactivados antes de consumir el anterior.
 **Aclaración**: el texto impreso de la Determinación rusa dice «al inicio de las próximas Conversaciones de Ginebra, +1 Control» (una vez): resuelve la duda anterior —el motor la comprueba antes del paso 1— y confirma el +1 único.
+
+## Séptimo oráculo independiente: calidad y autoaprendizaje de la IA (`audit_ai.js`)
+Método estadístico, sin reglas: torneos y registro de decisiones (120 partidas por duelo, ambos bandos, intervalos de Wilson al 95 %).
+- **Niveles** (victorias del primero entre decisivas): Difícil–Fácil 107-10 (IC 0,85–0,95); Difícil–Medio 74-39 (IC 0,56–0,74); Medio–Fácil 108-5 (IC 0,90–0,98). Orden correcto y significativo.
+- **Aprendizaje**: cerebro entrenado frente a sin entrenar (Difícil, ambos bandos): 75-20 (IC 0,70–0,86).
+- **Decisiones opcionales**: ninguna se toma «siempre igual» (0 decisiones degeneradas entre las no forzadas observadas ≥150 veces).
+**Hallazgos honestos (no corregidos)**
+1. **Los soviéticos de la IA son débiles**: Difícil vs Difícil, los soviéticos ganan ≈18 % (27/150); con cerebro sin entrenar ≈5 %. Gana el insurgente sobre todo por Fatiga 9, Kabul o la 7.ª Ginebra. No hay fallo de reglas detectado; es limitación de la política aprendida (y quizá de equilibrio frente a una IA).
+2. **Reentrenamiento probado y descartado**: 12 000 partidas de currículo (6 000 por bando) hicieron al insurgente mucho más fuerte (el soviético antiguo gana 0-1 de 200) y deshicieron el orden Difícil > Medio en el lado insurgente, sin mejorar al soviético (≈1 % de victorias). Se conservan los pesos actuales, que cumplen el orden de niveles.
+3. `weights.json` no contiene los contadores `#n:` (fue entrenado con una versión anterior): el conocimiento previo no se desvanece con el aprendizaje. Sólo se arreglaría reentrenando; con los pesos nuevos habría que revalidar niveles.
+4. Cobertura: ≈55 % (S) y ≈49 % (I) de las características consultadas tienen peso aprendido; el resto cae en el conocimiento previo.
