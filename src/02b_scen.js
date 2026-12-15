@@ -56,7 +56,13 @@ Game.prototype.medHands=async function(){
     const c=cfg[side];this.hand[side]=this.deck[side].splice(0,c.draw);
     const ch=await this.askMulti(side,'sc_discard',this.hand[side].slice(),{min:c.min,max:c.max,label:x=>this.cardName(x),ctx:{side}});
     for(const x of ch)this.discardCard(side,x,false);
-    while(this.hand[side].length<c.keep&&this.deck[side].length)this.hand[side].push(this.deck[side].shift());
+    // «if they then have less than 6 cards, they MAY redraw until they have 6»: la libertad es del jugador (0 hasta lo que falta)
+    const need=Math.min(c.keep-this.hand[side].length,this.deck[side].length);
+    if(need>0){
+      const oo=[];for(let n=need;n>=0;n--)oo.push({k:'r'+n,n,label:n?`Robar ${n} carta${n>1?'s':''}`+(n===need?` (hasta ${c.keep})`:''):'No robar'});
+      const j=await this.ask(side,'sc_redraw',oo,{force:1,keep:c.keep});
+      for(let n=0;n<oo[j].n;n++)this.hand[side].push(this.deck[side].shift());
+    }
     // 5 cartas de la parte superior del mazo al descarte
     this.disc[side].push(...this.deck[side].splice(0,5));
   }
@@ -124,6 +130,7 @@ Game.prototype.setupMedias=async function(){
   // v-vii. Alternar un bloque soviético al azar y uno insurgente al azar; devastación tras cada par
   const randPick=arr=>arr.splice(Math.floor(this.rng()*arr.length),1)[0];
   let sRest=sov.filter(inPlay),iRest=insPlay.filter(b=>b.loc==='pool');
+  let devDone=false;
   while(sRest.length||iRest.length){
     if(sRest.length){
       const b=randPick(sRest);
@@ -137,12 +144,12 @@ Game.prototype.setupMedias=async function(){
       const oo=as.map(a=>({k:a,area:a,label:AREA[a].name}));
       const j=await this.ask(I,'sc_area',oo,{block:b.id,force:1});this.moveBlock(b.id,oo[j].area);await this.placeOrient(I,b);this.markContact(oo[j].area,I);
     }
-    for(let n=0;n<2;n++){
+    if(!devDone){devDone=true;for(let n=0;n<2;n++){ // vii (Playbook): UNA sola vez, «then repeat steps v-vi»; no se repite
       const ts=TOWNS.filter(t=>this.isTown(t)&&!this.blocksIn(t,I).length);
       if(!ts.length||Object.values(this.dev).filter(Boolean).length>=10)break;
       const oo=ts.map(t=>({k:t,area:t,label:AREA[t].name}));
       const j=await this.ask(S,'sc_dev',oo,{force:1});this.dev[oo[j].area]=true;this.say(`Devastación colocada en ${AREA[oo[j].area].name}`);
-    }
+    }}
   }
   this.say('Preparación completa. Empiezan los soviéticos.');
 };

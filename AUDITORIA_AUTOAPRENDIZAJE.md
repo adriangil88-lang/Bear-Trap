@@ -170,3 +170,13 @@ Modelo propio (sin código del motor) de control de áreas (3.2), de la ruta de 
 
 **Falsos positivos del oráculo** (ajustados): decisiones de preparación (aún sin insurgentes), tope de marcadores al terminar la partida durante el paso.
 **Sin verificar**: la interpretación de si la Determinación rusa se comprueba antes o después del paso 1 (el motor la comprueba antes; el oráculo admite ambas, sin diferencia práctica detectada en los casos que acaban distinto salvo bordes).
+
+## Quinto oráculo independiente: preparación y conservación de componentes (`audit_setup.js`)
+Modelo propio escrito desde 5.0–5.2, 2.0 (115 cartas, 63 bloques) y el Playbook (handicap, Escenario introductorio, In Medias Res). Ejecuta `setup()` con decisiones aleatorias de ambos bandos (800 preparaciones: estándar con handicap, introductorio e In Medias Res) y compara el estado completo: marcadores, cartas por tipo (33/31 estándar, pares y copias estratégicas, 2 copias por tipo entre mazo/disponibles/retiradas), manos y mazos, bloques por zona y orientación (SSR, HQ, Ciudades, 3 bloques insurgentes en áreas afganas fuera de la autopista derivadas de las fronteras, Irán/Baluchistán, Pueblos…). Después juega partidas completas con IA y comprueba cada 60 decisiones la **conservación**: cada carta y cada bloque existe exactamente una vez y en un único sitio.
+- Mutaciones detectadas: mano 7, 3 bloques por SSR, DRAF sin desordenar, KHAD ×2, copia doble de la carta inicial insurgente, autopista permitida, Ginebra 3, retirar 3/1 en lugar de 4/2, 3 pares disponibles, Devastación repetida.
+
+**Fallos reales corregidos**
+1. In Medias Res, paso vii: el motor colocaba 2 Devastaciones tras *cada* ronda de los pasos v–vi (6–7 contadores). El Playbook dice colocar 2 y *repetir los pasos v–vi*, no el vii: ahora se colocan 2, una sola vez.
+2. In Medias Res, manos: «si tienen menos de 6 (7) cartas, **pueden** robar hasta 6 (7)». El motor obligaba a robar; ahora es decisión del jugador (nuevo popup «¿Cuántas cartas robas…?», por defecto robar todas).
+**Falsos positivos del oráculo** (ajustados): tamaño de mazo tras el descarte inicial, cartas retiradas (4, no 6) y Pueblo cuyo trío no admite bloque desordenable (Fortaleza/Rumores).
+**Sin verificar**: el contenido exacto de las cartas estándar por tipo (33/31) se toma de la lista de componentes; el orden concreto de colocación aleatoria no se puede comprobar (sólo su validez).
