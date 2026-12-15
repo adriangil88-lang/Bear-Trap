@@ -11,7 +11,7 @@ Game.prototype.playTurn=async function(side){
   let again=true,first=true;
   while(again&&!this.over){
     again=false;this.again=false;
-    this.turnNo++;this.resetTurnState();
+    this.turnNo++;this.resetTurnState();this.resDone=false;
     const opts=[];
     const canRes=!this.rsUsed[side]&&!this.noResupply[side];
     if(canRes)opts.push({k:'resupply',label:'Reabastecimiento'});
@@ -24,7 +24,8 @@ Game.prototype.playTurn=async function(side){
     if(ch==='resupply')await this.resupplyTurn(side);
     else if(ch==='strategy')await this.strategyTurn(side);
     else await this.activationTurn(side);
-    if(ch!=='resupply')this.rsUsed[side]=false;
+    // 6.1.1: nunca dos Reabastecimientos seguidos. También cuenta el que se toma dentro de otro turno (Determinación rusa)
+    this.rsUsed[side]=!!this.resDone;
     await this.endOfTurn(side);
     if(noRes)this.noResupply[side]=false;
     if(side===I&&this.noEnterSov&&!this.pnrKeep)this.noEnterSov=false;
@@ -102,7 +103,7 @@ Game.prototype.resupplyTurn=async function(side,opts={}){
       }
     }
   }
-  this.rsUsed[side]=true;
+  this.rsUsed[side]=true;this.resDone=true;
 };
 // ---------- Turno de estrategia (6.1.2) ----------
 Game.prototype.activeStrat=function(side){return side===S?['russian','ebp','spetsnaz','hearts','normative','airstrikes','pnr']:['warriors','warlords','lion','iran','pakistan']};
