@@ -147,9 +147,9 @@ Game.prototype.highwayConnected=function(){
 Game.prototype.genevaTalks=async function(side){
   await this.notify([S,I],{kind:'geneva',title:'Conversaciones de Ginebra',text:`${side==='S'?'Los soviéticos agotan':'Los insurgentes agotan'} su mazo: se inician las Conversaciones de Ginebra (${this.geneva+1}ª).`});
   this.gcount[side]++;
-  // Determinación rusa (carta en la mesa): «al inicio de las próximas Conversaciones de Ginebra, +1 Control por cada carta si ninguna Ciudad ni SSR es insurgente; luego se descarta»
+  // Determinación rusa (carta en la mesa): «al inicio de las próximas Conversaciones de Ginebra, +1 Control (una sola vez, 10.0) si ninguna Ciudad ni SSR es insurgente; luego se descarta»
   if(this.russianCard){
-    const nr=1+this.russianExtra.length;
+    const nr=1; // 10.0: «+1 si la carta está en juego» (no se acumula por copias)
     if(CITIES.every(c=>this.controlOf(c)!==I)&&SSRS.every(a=>this.controlOf(a)!==I))for(let r=0;r<nr;r++)this.adjControl(1,'Determinación rusa');
     this.disc.S.push(this.russianCard,...this.russianExtra);this.russianCard=null;this.russianExtra=[];this.russianOnTable=false;
   }

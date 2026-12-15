@@ -17,4 +17,10 @@ say(imp.length===4,'fronteras infranqueables '+imp);
 // 7.0: Irán, Pakistán y las SSR no son adyacentes entre sí
 const foreign=a=>['iran','pak','ssr'].includes(AREA[a].kind);
 for(const a of AREAS)for(const [b,t] of Object.entries(ADJ[a]))if(foreign(a)&&foreign(b)&&AREA[a].kind!=='ssr'&&t!=='impassable')say(false,`áreas extranjeras adyacentes sin frontera infranqueable: ${a}-${b}`);
+// Autopista (2.3.2, 4.0): las áreas «Highway» son las que atraviesa la ruta gris, es decir, las que tienen una frontera tipo Autopista (la ruta cruza esos bordes).
+// Se usan para «áreas afganas que no son de autopista» (preparación 5.0 paso 4, Señores de la guerra tribales) y para la ruta de Ginebra. Verificado también a ojo sobre la imagen del tablero.
+{const inc=new Set();for(const a of AREAS)for(const [b,t] of Object.entries(ADJ[a]))if(t==='highway'){inc.add(a);inc.add(b)}
+ const HW=new Set(m.MAP_DATA?m.MAP_DATA.highway_path:require('./map.json').highway_path);
+ for(const a of HW)say(inc.has(a),`área marcada de autopista sin frontera de autopista (no la cruza la ruta): ${a}`);
+ for(const a of inc)say(HW.has(a),`área con frontera de autopista no marcada como de autopista: ${a}`)}
 console.log(bad?('FALLOS: '+bad):'datos OK: bloques, cantidades, valores, mazos y mapa coherentes');process.exit(bad?1:0);

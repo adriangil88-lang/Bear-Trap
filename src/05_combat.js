@@ -291,6 +291,7 @@ Game.prototype.resolveCombat=async function(C){
     b.orient='mob';
   }
   this.pending.delete(area);
+  this.checkInstant(); // 4.0: victoria automática «tan pronto como» se cumple, aun a mitad de turno (el control de Kabul cambia al resolverse el combate)
   // artillería capturada
   if(winner===I){
     const las=this.blocksIn(area,I).filter(b=>b.type==='lash');const art=this.pool(I,['art']);

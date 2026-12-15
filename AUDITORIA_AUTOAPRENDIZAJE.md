@@ -155,3 +155,18 @@ Se amplió `audit_info.js` con la reserva del rival (qué bloques hay fuera del 
 - **Resultado**: 1 440 partidas (≈2,9 millones de decisiones, ≈660 000 turnos): 0 excepciones, 0 bloqueos, 0 invariantes rotas, 0 fallos de determinismo.
 - **Hallazgo no-fallo**: las políticas «última» y «agresiva» producen un estancamiento *voluntario* legal (ambos jugadores eligen siempre un turno Urgente con la mano vacía y no hacen Reabastecimiento); el reglamento no obliga a nadie a reabastecerse, y el oráculo lo distingue de un bloqueo real (hay siempre una salida disponible). Informativo: las etiquetas de «Elegir bloque a activar» pueden repetirse cuando hay varios bloques iguales en un área (la interfaz 3D los distingue).
 - **Validación por mutación**: un `Math.random` en un reparto (determinismo) → 10 avisos; Soviéticos eliminados a la reserva en vez de a «eliminados» → 62 avisos. Un tercer mutante (orientación de bloques insurgentes dentro de la reserva) no es observable por el jugador y se descartó como equivalente.
+
+## Cuarto oráculo independiente: victoria, marcadores y Ginebra 2–4 (`audit_victory.js`)
+Modelo propio (sin código del motor) de control de áreas (3.2), de la ruta de autopista (grafo de fronteras Autopista) y de las condiciones de 4.0 y 10.0.
+- **A. Ginebra (6000 casos aleatorios)**: recalcula Control (+4/−1 según ruta conectada y ciudades soviéticas), Fatiga (ciudades insurgentes + 1 si alguna SSR), contador, desempate (empate = ambos pierden), 7.ª Ginebra y Determinación rusa (admitiendo ambas posiciones del orden respecto al paso 1).
+- **B. Partidas completas (60, IA y aleatorias, escenarios estándar/introductorio/medias res)**: en cada decisión no puede cumplirse una victoria automática sin que haya terminado la partida; cada final está justificado por el estado real; marcadores siempre en rango.
+- **C. Instantáneas (400 tableros)**: Kabul insurgente / sin bloques insurgentes ⇒ fin y ganador correctos.
+- Mutaciones detectadas: +4→+3, −1→0, SSR sin fatiga, empate gana S, Ginebra 6, Fatiga 10, Kabul ignorado, ganador «sin insurgentes» cambiado, Determinación rusa ×2.
+
+**Fallos reales corregidos**
+1. `highway_path` (áreas de autopista) incluía z17 y Zaranj (la ruta no las cruza) y omitía SSR Tayika → afectaba a «áreas afganas no autopista» (colocación inicial 4 y reacción Señores de la guerra). Corregido y añadida comprobación en `audit_datos.js`.
+2. Determinación rusa: el motor sumaba +1 por cada carta en la mesa; el reglamento (10.0) y la carta dicen +1 si está en juego. Ahora +1 una sola vez.
+3. Victoria insurgente por Kabul: tras resolverse un combate perdido en Kabul se pedía aún una decisión (robo de cartas) antes de acabar; 4.0 exige fin «tan pronto como» se cumple. Ahora se comprueba al cerrar el combate.
+
+**Falsos positivos del oráculo** (ajustados): decisiones de preparación (aún sin insurgentes), tope de marcadores al terminar la partida durante el paso.
+**Sin verificar**: la interpretación de si la Determinación rusa se comprueba antes o después del paso 1 (el motor la comprueba antes; el oráculo admite ambas, sin diferencia práctica detectada en los casos que acaban distinto salvo bordes).
