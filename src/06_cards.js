@@ -10,7 +10,7 @@ Game.prototype.ciaVs=async function(k){ // Intervención de la CIA contra Ataque
   const j=await this.ask(I,'react_cia',o,{vs:k,force:1});
   if(o[j].k==='no')return false;
   this.discardCard(I,c,false);
-  await this.notify([S,I],{kind:'card',title:STRAT_NAME.cia,text:`Intervención de la CIA: ${STRAT_NAME[k]} se descarta sin efecto y aumenta la Fatiga soviética en 1.`,card:'cia'});
+  await this.notify([S,I],{kind:'card',title:STRAT_NAME.cia,text:`Intervención de la CIA: ${STRAT_NAME[k]} se descarta sin efecto y aumenta la Fatiga soviética en 1.`,card:'cia',opt:0});
   this.adjFatigue(1,'Intervención de la CIA');return true;
 };
 Game.prototype.stratAction=async function(side,k){
@@ -43,6 +43,7 @@ Game.prototype.sa_normative=async function(){
   }
   const o=[{k:'A',label:'Declarar los bloques en Apoyo de fuego: los insurgentes desordenan tantos bloques; turno inmediato extra'},{k:'B',label:'Poner bloques no desordenados en Apoyo de fuego; los insurgentes descartan la mitad de su mano'}];
   const j=await this.ask(S,'normative_opt',o,{force:1});
+  await this.notify([S,I],{kind:'card',card:'normative',opt:o[j].k==='A'?0:1,title:STRAT_NAME.normative,text:'Los soviéticos eligen: '+o[j].label+'.'});
   if(o[j].k==='A'){
     const n=this.onMap(S).filter(b=>b.orient==='fire'&&AREA[b.loc]).length;
     await this.notify([S,I],{kind:'info',title:'Fuego normativo',text:`Los soviéticos declaran ${n} bloque(s) en Apoyo de fuego. Los insurgentes deben desordenar ${n} bloques en áreas afganas.`});
@@ -67,7 +68,8 @@ Game.prototype.sa_spetsnaz=async function(){
   const ors=['mob','fort','fire','amb','dis'].filter(x=>BTYPE.spz.or[x]!==undefined);
   const oo=ors.map(x=>({k:x,label:ORI_NAME[x]}));const q=await this.ask(S,'spetsnaz_orient',oo,{force:1});
   this.moveBlock(z.id,o[j].area);z.orient=oo[q].k;
-  this.say('Spetsnaz colocado en '+AREA[o[j].area].name);
+  await this.notify([S,I],{kind:'card',card:'spetsnaz',opt:0,title:STRAT_NAME.spetsnaz,text:'Los soviéticos eligen colocar el Spetsnaz en un área (cualquier orientación) y pueden tomar otro turno.'});
+  this.say('Spetsnaz colocado en '+AREA[o[j].area].name,{pub:'Bloque soviético colocado en '+AREA[o[j].area].name});
   this.again=true;
 };
 Game.prototype.sa_hearts=async function(){
@@ -77,7 +79,7 @@ Game.prototype.sa_hearts=async function(){
     const j=await this.ask(I,'react_identity',o,{force:1});
     if(o[j].k==='play'){
       this.discardCard(I,ia,false);
-      await this.notify([S,I],{kind:'card',title:STRAT_NAME.identity,text:'La identidad afgana cancela Corazones y mentes (se descarta sin efecto). Los insurgentes pueden poner bloques en Emboscada.',card:'identity'});
+      await this.notify([S,I],{kind:'card',title:STRAT_NAME.identity,text:'La identidad afgana cancela Corazones y mentes (se descarta sin efecto). Los insurgentes pueden poner bloques en Emboscada.',opt:0,card:'identity'});
       const cand=this.onMap(I).filter(b=>isAfg(b.loc)&&b.orient!=='dis'&&this.orientsOf(b).includes('amb')&&b.orient!=='amb');
       const ch=await this.askMulti(I,'identity_amb',cand,{min:0,max:cand.length,label:b=>BTYPE[b.type].name+' en '+AREA[b.loc].name});
       for(const b of ch)b.orient='amb';
@@ -101,19 +103,20 @@ Game.prototype.sa_hearts=async function(){
 Game.prototype.sa_russian=async function(){
   const o=[{k:'resup',label:'Colocar una infantería eliminada en la sede y tomar un turno de Reabastecimiento'},{k:'table',label:'Dejar la carta en la mesa hasta las próximas Conversaciones de Ginebra (+1 Control)'}];
   const j=await this.ask(S,'russian_opt',o,{force:1});
+  await this.notify([S,I],{kind:'card',card:'russian',opt:o[j].k==='resup'?0:1,title:STRAT_NAME.russian,text:'Los soviéticos eligen: '+o[j].label+'.'});
   if(o[j].k==='resup'){
     const inf=this.find('inf','elim')[0];
     if(inf){
       // «set to any orientation»: elige el jugador
       const ors=Object.keys(BTYPE.inf.or);const oo=ors.map(x=>({k:x,label:ORI_NAME[x]}));
       const q=await this.ask(S,'russian_orient',oo,{block:inf.id,force:1});
-      this.moveBlock(inf.id,'hq');inf.orient=oo[q].k;this.say('Infantería soviética recuperada en la sede ('+ORI_NAME[inf.orient]+')');
+      this.moveBlock(inf.id,'hq');inf.orient=oo[q].k;this.say('Infantería soviética recuperada en la sede ('+ORI_NAME[inf.orient]+')',{pub:'Bloque soviético recuperado en la sede',own:'S'});
     }
     await this.resupplyTurn(S);
   }else{
     // la carta ya está en el descarte: sacarla y ponerla sobre la mesa
     const c=this.disc.S.pop();if(this.russianCard)this.russianExtra.push(c);else this.russianCard=c;this.russianOnTable=true;
-    await this.notify([S,I],{kind:'info',title:'Determinación rusa',text:'La carta queda sobre la mesa hasta las próximas Conversaciones de Ginebra.'});
+    this.say('Determinación rusa queda sobre la mesa hasta las próximas Conversaciones de Ginebra');
   }
 };
 Game.prototype.sa_pnr=async function(){
@@ -154,7 +157,7 @@ Game.prototype.sa_ebp=async function(){
   const j=await this.ask(S,'ebp_target',o,{force:1});const a=o[j].area;
   if(await this.ciaVs('ebp'))return;
   const bs=this.blocksIn(a,I).filter(b=>b.orient!=='fort');
-  await this.notify([S,I],{kind:'info',title:STRAT_NAME.ebp,text:`Objetivo ${AREA[a].name}: los insurgentes eliminan todos los bloques no fortificados (${bs.length}).`,area:a});
+  await this.notify([S,I],{kind:'card',card:'ebp',opt:0,title:STRAT_NAME.ebp,text:`Objetivo ${AREA[a].name}: los insurgentes eliminan todos los bloques no fortificados (${bs.length}).`,area:a});
   for(const b of bs)this.eliminate(b.id,'card');
 };
 Game.prototype.ebpReaction=async function(){ // tras el movimiento insurgente, antes del combate
@@ -165,7 +168,7 @@ Game.prototype.ebpReaction=async function(){ // tras el movimiento insurgente, a
   const j=await this.ask(S,'react_ebp',o,{force:1});
   if(o[j].k==='no')return;
   this.discardCard(S,c,false);
-  await this.notify([S,I],{kind:'card',title:STRAT_NAME.ebp,text:'Los soviéticos juegan «Patrullas fronterizas reforzadas» contra un grupo que cruzó una frontera internacional.',card:'ebp'});
+  await this.notify([S,I],{kind:'card',title:STRAT_NAME.ebp,text:'Los soviéticos juegan «Patrullas fronterizas reforzadas» contra un grupo que cruzó una frontera internacional.',card:'ebp',opt:1});
   if(await this.ciaVs('ebp'))return;
   const g=o[j].g;
   for(const id of g.ids){const b=this.blocks[id];if(AREA[b.loc]&&b.loc===g.area){this.moveBlock(id,'pool');b.orient='mob'}}
@@ -184,7 +187,7 @@ Game.prototype.sa_warriors=async function(){
     const q=await this.ask(S,'react_russian',o2,{why:'warriors_act',force:1});
     if(o2[q].k==='play'){this.discardCard(S,rd,false);await this.notify([S,I],{kind:'card',title:STRAT_NAME.russian,text:'Determinación rusa: Guerreros de Dios se descarta sin efecto.',card:'russian'});return}
   }
-  await this.notify([S,I],{kind:'info',title:STRAT_NAME.warriors,text:`Los insurgentes revelan y retiran ${BTYPE[b.type].name} de ${AREA[a].name}. Los soviéticos deben eliminar un DRAF en un área adyacente.`});
+  await this.notify([S,I],{kind:'card',card:'warriors',opt:0,title:STRAT_NAME.warriors,text:`Los insurgentes revelan y retiran ${BTYPE[b.type].name} de ${AREA[a].name}. Los soviéticos deben eliminar un DRAF en un área adyacente.`});
   this.removeBlock(b.id);
   const dr=[];for(const nb of Object.keys(ADJ[a]))for(const d of this.blocksIn(nb,S).filter(x=>x.type==='draf'))dr.push(d);
   if(dr.length){const gg=this.dedupe(dr);const oo=gg.map(x=>({k:x.blocks[0].id,block:x.blocks[0].id,label:'DRAF en '+AREA[x.blocks[0].loc].name+' ('+ORI_NAME[x.blocks[0].orient]+')'}));
@@ -194,7 +197,7 @@ Game.prototype.sa_warriors=async function(){
 Game.prototype.sa_warlords=async function(){
   const w=this.find('war').find(b=>AREA[b.loc]);if(!w)return;
   const a=w.loc;const art=this.pool(I,['art']);
-  if(art.length){const x=art[0];this.moveBlock(x.id,a);x.orient='dis';this.say('Artillería capturada colocada con la Fortaleza')}
+  if(art.length){const x=art[0];this.moveBlock(x.id,a);x.orient='dis';this.say('Artillería capturada colocada con la Fortaleza',{pub:'Bloque insurgente colocado con la Fortaleza',own:'I'})}
   const cand=this.blocksIn(a,I).filter(b=>!BTYPE[b.type].rumor&&b.type!=='war'&&b.type!=='art'||(b.type==='art'&&false));
   const art2=this.pool(I,['art']);
   if(cand.length&&art2.length){
@@ -205,9 +208,10 @@ Game.prototype.sa_warlords=async function(){
 };
 Game.prototype.sa_lion=async function(){
   const m=this.randomFrom(this.pool(I,['sun','shi']));
-  if(m){this.moveBlock(m.id,'panjshir');m.orient='dis';this.markContact('panjshir',I);this.say('Un muyahidín desordenado aparece en el Valle del Panjshir')}
+  if(m){this.moveBlock(m.id,'panjshir');m.orient='dis';this.markContact('panjshir',I);this.say('Un muyahidín desordenado aparece en el Valle del Panjshir',{pub:'Un bloque insurgente aparece en el Valle del Panjshir',own:'I'})}
   const o=[{k:'a',label:'Los soviéticos no pueden reabastecerse en su próximo turno; turno inmediato extra'},{k:'b',label:'Los soviéticos descartan cartas (bloques en el Panjshir o la mitad de su mano, lo menor)'}];
   const j=await this.ask(I,'lion_opt',o,{force:1});
+  await this.notify([S,I],{kind:'card',card:'lion',opt:o[j].k==='a'?0:1,title:STRAT_NAME.lion,text:'Los insurgentes eligen: '+o[j].label+'.'});
   if(o[j].k==='a'){this.noResupply[S]=true;this.again=true}
   else{
     const n=Math.min(this.blocksIn('panjshir',I).length,Math.floor(this.hand.S.length/2));
@@ -248,7 +252,7 @@ Game.prototype.identityAfterCombat=async function(C){
   const j=await this.ask(I,'react_identity_c',o,{C:this.cview(C),force:1});
   if(o[j].k==='no')return;
   this.discardCard(I,c,false);
-  await this.notify([S,I],{kind:'card',title:STRAT_NAME.identity,text:'La identidad afgana: los insurgentes cambian la orientación de sus bloques en o junto al área de combate.',card:'identity'});
+  await this.notify([S,I],{kind:'card',title:STRAT_NAME.identity,text:'La identidad afgana: los insurgentes cambian la orientación de sus bloques en o junto al área de combate.',card:'identity',opt:1});
   for(const b of bl){
     const ors=this.orientsOf(b);if(ors.length<2)continue;
     const oo=ors.map(x=>({k:x,label:ORI_NAME[x]}));

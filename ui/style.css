@@ -134,3 +134,18 @@ body.phone .chip.tn{max-width:30vw;overflow:hidden;text-overflow:ellipsis}
  .box.cozy .cz{overflow:auto;max-height:96vh}
 }
 .cvc{inset:0 0 58px 0}.cv.sm .cvc{inset:0 0 50px 0}.cz .row{justify-content:center;flex-wrap:wrap}
+/* ventanas flotantes: mover, minimizar, redimensionar */
+.box .gb{display:flex;align-items:center;justify-content:space-between;margin:-14px -14px 8px;padding:4px 8px 4px 12px;background:#3b3220;border-radius:16px 16px 0 0;cursor:grab;touch-action:none;font-size:.72em;color:var(--gd);opacity:.9;user-select:none}
+.box .gb .mn{width:34px;height:26px;border-radius:8px;border:1px solid var(--ln);background:#2a2216;color:var(--tx);font-size:16px;line-height:1}
+.box .x{top:30px!important}
+.box .rz{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 55%,var(--gd) 55%,var(--gd) 62%,transparent 62%,transparent 72%,var(--gd) 72%,var(--gd) 79%,transparent 79%);border-radius:0 0 16px 0}
+#modal.min{background:transparent;pointer-events:none}
+#modal.min .box{pointer-events:auto;position:fixed!important;right:8px;left:auto!important;top:64px!important;bottom:auto;width:230px!important;height:auto!important;max-height:none;overflow:hidden}
+.box.min>*:not(.gb):not(h2){display:none!important}
+.box.min h2{font-size:.95em;margin:0}
+/* acción pendiente de confirmar sobre el mapa */
+#cbar{position:fixed;left:50%;transform:translateX(-50%);flex-wrap:wrap;justify-content:center;width:max-content;top:calc(env(safe-area-inset-top) + 58px);z-index:8;display:flex;align-items:center;gap:8px;max-width:96vw;background:var(--pn);border:1px solid var(--gd);border-radius:14px;padding:8px 10px;box-shadow:0 6px 24px #000a}
+#cbar img{height:54px;border-radius:5px}#cbar .ct{display:flex;flex-direction:column;min-width:140px;max-width:46vw;font-size:.9em}#cbar .ct b{color:var(--gd)}#cbar .ct span{opacity:.9}
+.cw{position:relative;display:inline-block}.cw .ho{position:absolute;left:2%;right:2%;border:3px solid #ffd24a;border-radius:8px;background:#ffd24a26;box-shadow:0 0 14px #ffd24a;pointer-events:none}
+.cw .ho span{position:absolute;right:4px;bottom:3px;background:#ffd24a;color:#222;font-weight:700;font-size:.72em;padding:1px 7px;border-radius:9px}
+@media (max-width:600px){#cbar{top:calc(env(safe-area-inset-top) + 100px)}}

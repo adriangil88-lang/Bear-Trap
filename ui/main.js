@@ -18,17 +18,33 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let scene,g=null,human=null,token=0,speed=260,hot=false,rmt=null;
 // ---- ajustes: cámara guiada y velocidad (apagada / normal / ½) ----
 const LSS='beartrap_set_v1';
-const SETD={guide:'1',confirm:'0',snd:'1',mus:'0',hap:'1',saver:'0',cb:'0',fs:'1',hints:'1',tour:'0'};
+const SETD={guide:'1',confirm:'1',snd:'1',mus:'0',hap:'1',saver:'0',cb:'0',fs:'1',hints:'1',tour:'0'};
 const SET=(()=>{try{return Object.assign(SETD,JSON.parse(localStorage.getItem(LSS))||{})}catch(e){return Object.assign({},SETD)}})();
+if(SET.cfm2!=='1'){SET.confirm='1';SET.cfm2='1'}
 const saveSet=()=>{try{localStorage.setItem(LSS,JSON.stringify(SET));if(typeof IDB!=='undefined')IDB.set(LSS,JSON.stringify(SET))}catch(e){}};
 const factor=()=>SET.guide==='off'?null:SET.guide==='0.5'?2:1;   // ½ velocidad = el doble de tiempo
 let replaying=false,replayStop=false;
 const REC={frames:[],sig:'',prev:null,last:null,flown:null,flownAt:0};let REP={frames:null};
 const modal=$('#modal');
 function closeModal(){modal.className='';modal.innerHTML=''}
-function openBox(html,{closable=true,cls=''}={}){return new Promise(res=>{modal.innerHTML=`<div class="box ${cls}">${closable?'<button class="x">✕</button>':''}${html}</div>`;modal.className='on';
+function openBox(html,{closable=true,cls='',float=true}={}){return new Promise(res=>{const fl=float&&!/cozy/.test(cls);modal.innerHTML=`<div class="box ${cls}">${fl?'<div class="gb"><span>⠿ arrastra</span><button class="mn" aria-label="Minimizar">—</button></div>':''}${closable?'<button class="x">✕</button>':''}${html}${fl?'<div class="rz"></div>':''}</div>`;modal.className='on';if(fl)makeFloat(modal.querySelector('.box'));
   const x=modal.querySelector('.x');if(x)x.onclick=()=>{closeModal();res('x')};modal.onclick=null;const okb=modal.querySelector('#ok');if(okb)okb.onclick=()=>{closeModal();res('ok')}})}
+function makeFloat(bx){
+  const gb=bx.querySelector('.gb'),rz=bx.querySelector('.rz'),mn=bx.querySelector('.mn');if(!gb)return;
+  const fix=()=>{if(bx.style.position!=='fixed'){const r=bx.getBoundingClientRect();bx.style.position='fixed';bx.style.left=r.left+'px';bx.style.top=r.top+'px';bx.style.width=r.width+'px';bx.style.margin='0';bx.style.maxWidth='98vw'}};
+  let d=null;
+  gb.addEventListener('pointerdown',e=>{if(e.target===mn)return;fix();const r=bx.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};gb.setPointerCapture(e.pointerId)});
+  gb.addEventListener('pointermove',e=>{if(!d)return;bx.style.left=Math.max(-bx.offsetWidth+60,Math.min(innerWidth-60,e.clientX-d.x))+'px';bx.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-d.y))+'px'});
+  const up=()=>{d=null};gb.addEventListener('pointerup',up);gb.addEventListener('pointercancel',up);
+  let z=null;
+  rz.addEventListener('pointerdown',e=>{fix();const r=bx.getBoundingClientRect();z={x:e.clientX,y:e.clientY,w:r.width,h:r.height};rz.setPointerCapture(e.pointerId);e.stopPropagation()});
+  rz.addEventListener('pointermove',e=>{if(!z)return;bx.style.width=Math.max(180,Math.min(innerWidth,z.w+e.clientX-z.x))+'px';bx.style.height=Math.max(90,Math.min(innerHeight,z.h+e.clientY-z.y))+'px';bx.style.maxHeight='none'});
+  rz.addEventListener('pointerup',()=>{z=null});
+  mn.onclick=()=>{const m=bx.classList.toggle('min');modal.classList.toggle('min',m);if(m){bx.dataset.h=bx.style.height||'';bx.style.height='auto'}else bx.style.height=bx.dataset.h||'';mn.textContent=m?'▢':'—';mn.setAttribute('aria-label',m?'Restaurar':'Minimizar')}}
 function blockImg(b,own=true){const k=scene.blockTexName(b,scene.drafIdx(b));const ang=scene.angleFor(b);return `<img src="${url(k)}" style="transform:rotate(${(-ang).toFixed(3)}rad)">`}
+// zonas (px sobre 722) de cada opción en las cartas estratégicas
+const CARD_OPT={ebp:[[286,412],[472,676]],normative:[[408,532],[586,678]],russian:[[190,310],[358,508],[556,682]],spetsnaz:[[280,394],[446,604]],cia:[[250,416],[464,660]],lion:[[364,452],[512,637]],identity:[[254,454],[510,686]],warriors:[[308,462],[514,662]]};
+function logT(e,hs){return e.pub&&e.own&&e.own!==hs?e.pub:e.text}
 function visible(b,hs){return b.side===hs||scene.shown.has(b.id)}
 // ---------- HUD ----------
 const ICO={
@@ -100,7 +116,7 @@ function showLog(){
   const draw=()=>{const hs=human?human.side:'S';const grp=[];
     for(const l of L){if(flt==='me'&&l.side!==hs)continue;if(flt==='rv'&&l.side===hs)continue;
       let G=grp[grp.length-1];if(!G||G.t!==l.turn||G.side!==l.side){G={t:l.turn,side:l.side,it:[]};grp.push(G)}G.it.push(l)}
-    const rows=grp.reverse().map(G=>`<div class="tlh ${G.side}"><span>Turno ${G.t}</span> ${SIDE_N[G.side]||''}</div>`+G.it.slice().reverse().map(l=>`<div class="l tl ${G.side}">${l.text}</div>`).join(''));
+    const rows=grp.reverse().map(G=>`<div class="tlh ${G.side}"><span>Turno ${G.t}</span> ${SIDE_N[G.side]||''}</div>`+G.it.slice().reverse().map(l=>`<div class="l tl ${G.side}">${logT(l,hs)}</div>`).join(''));
     openBox(`<h2>Historial de turnos</h2><div class="sel2"><button class="btn ${flt==='all'?'on':''}" data-f="all">Todo</button><button class="btn ${flt==='me'?'on':''}" data-f="me">Mis acciones</button><button class="btn ${flt==='rv'?'on':''}" data-f="rv">Rival</button></div><div class="tline">${rows.join('')||'<p>Aún no hay acciones.</p>'}</div>`,{cls:'logbox'});
     modal.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;draw()})};
   draw()}
@@ -164,7 +180,7 @@ class Human{
   async take(){ // dos jugadores en el mismo dispositivo: cortina opaca antes de enseñar la vista del otro
     if(!hot||human===this)return;
     scene.setTokensHidden(true);
-    await openBox(`<h2>Pasa el dispositivo</h2><p>Turno de <b>${SIDE_N[this.side]}</b>. Que el otro jugador no mire la pantalla.</p><div class="row"><button class="btn pri" id="ok">Soy ${SIDE_N[this.side]}</button></div>`,{closable:false});
+    await openBox(`<h2>Pasa el dispositivo</h2><p>Turno de <b>${SIDE_N[this.side]}</b>. Que el otro jugador no mire la pantalla.</p><div class="row"><button class="btn pri" id="ok">Soy ${SIDE_N[this.side]}</button></div>`,{closable:false,float:false});
     human=this;scene.shown.clear();scene.viewSide=this.side;scene.setTokensHidden(false);sync()}
   async notify(gg,side,info){
     if(token!==this.tok)throw new Error('cancel');
@@ -174,7 +190,8 @@ class Human{
     if(info.kind==='combat'){scene.shown.clear()}
     const key=info.card||Object.keys(STRAT_NAME).find(k=>STRAT_NAME[k]===info.title);
     let im='';if(info.kind==='reveal'&&info.type){const b=g.blocks[info.block];if(b)im=`<div class="grid"><div class="it"><div class="im">${blockImg(b)}</div></div></div>`}
-    else if(key&&cardUrl(key))im=`<img class="bigcard" style="max-height:44vh" src="${cardUrl(key)}">`;
+    else if(key&&cardUrl(key)){const R=CARD_OPT[key],oi=info.opt;const hl=(R&&oi!=null&&R[oi])?`<div class="ho" style="top:${((R[oi][0]-9)/722*100).toFixed(1)}%;height:${((R[oi][1]-R[oi][0]+18)/722*100).toFixed(1)}%"><span>✔ Opción elegida</span></div>`:'';
+      im=`<div class="cw"><img class="bigcard" style="max-height:44vh" src="${cardUrl(key)}">${hl}</div>`}
     sync();await openBox(`<h2>${info.title||'Aviso'}</h2>${im}<p>${info.text||''}</p><div class="row"><button class="btn pri" id="ok">OK</button></div>`,{closable:false});
   }
   async ask(gg,req){if(token!==this.tok)throw new Error('cancel');await this.take();await rmtSummary();sync();autosave();return new Promise((res,rej)=>{this.rej=rej;decide(req,res)})}
@@ -183,34 +200,53 @@ class Human{
 let pending=null,pendingArgs=null;
 // resumen de una acción elegida (para «Confirmar mis acciones»)
 function actSummary(req,o){const area=KIND_AREA(o);return `<b>${KT[req.kind]||req.kind.replace(/_/g,' ')}</b><br>${o.label||''}${area&&AREA[area]?`<br><i>Lugar: ${AREA[area].name}</i>`:''}`}
-async function confirmAct(req,o){
-  const ar=KIND_AREA(o);const v0=scene.view();let moved=false;
-  if(ar&&AREA[ar]){scene.highlight([ar],true);scene.flyToArea(ar,{dist:11,dur:500});moved=true}
+let cbarEl=null;
+function hideBar(){if(cbarEl){cbarEl.remove();cbarEl=null}scene.setSel(null)}
+// confirmación flotante sobre el mapa: no tapa el tablero y se puede deshacer
+function confirmAct(req,o){
+  const ar=KIND_AREA(o);hideBar();
+  if(ar&&AREA[ar]){scene.setSel(ar);scene.flyToArea(ar,{dur:450})}
   const im=(o.card&&cardUrl(o.card))||(cardUrl(o.k)?cardUrl(o.k):'');
-  const r=await new Promise(res=>{openBox(`<h2>Confirmar acción</h2>${im?`<img class="bigcard" style="max-height:30vh" src="${im}">`:''}<p>${actSummary(req,o)}</p><div class="row"><button class="btn" id="cn">Cancelar</button><button class="btn pri" id="cy">Confirmar</button></div>`,{closable:false});
-    $('#cy').onclick=()=>{closeModal();res(true)};$('#cn').onclick=()=>{closeModal();res(false)}});
-  if(!r&&moved){scene.setView(v0,450);if(pending)scene.highlight([...new Set(pending.act.filter(x=>x.a).map(x=>x.a))],false)}
-  return r}
-function decide(req,res){
+  return new Promise(res=>{const d=document.createElement('div');d.id='cbar';cbarEl=d;
+    d.innerHTML=`${im?`<img src="${im}">`:''}<div class="ct"><b>${KT[req.kind]||req.kind.replace(/_/g,' ')}</b><span>${(o.label||'').replace(/</g,'&lt;')}${ar&&AREA[ar]&&!(o.label||'').includes(AREA[ar].name)?' · '+AREA[ar].name:''}</span></div><button class="btn" id="cn">Cancelar</button>${undoOk()?'<button class="btn" id="cu">⟲ Deshacer</button>':''}<button class="btn pri" id="cy">Confirmar</button>`;
+    document.body.appendChild(d);
+    $('#cy').onclick=()=>{hideBar();res(true)};
+    $('#cn').onclick=()=>{hideBar();if(pending)scene.highlight([...new Set(pending.act.filter(x=>x.a).map(x=>x.a))],false);res(false)};
+    const cu=$('#cu');if(cu)cu.onclick=()=>{hideBar();res(false);doUndo()}})}
+function decide(req,res){decide0(req,res);const P=$('#panel');if(undoOk()&&P.querySelector('h3')&&!P.querySelector('#pUndo')){const u=document.createElement('button');u.className='ib sm';u.id='pUndo';u.title='Deshacer la última decisión';u.setAttribute('aria-label','Deshacer');u.innerHTML=ic('undo',18);u.onclick=()=>doUndo();P.querySelector('h3').appendChild(u)}}
+function decide0(req,res){
   const {kind,options,ctx}=req;const P=$('#panel');pendingArgs={req,res};
   const act=options.map(o=>({o,a:KIND_AREA(o)}));const onMap=act.filter(x=>x.a);
   const areas=[...new Set(onMap.map(x=>x.a))];
   hint('first','Toca un área resaltada del mapa o elige en el panel. Con «?» ves qué puedes hacer.');
-  const fin=i=>{play('place');pending=null;pendingArgs=null;P.style.display='none';scene.highlight([]);scene.clearTrail();res(i)};
+  const fin=i=>{hideBar();play('place');pending=null;pendingArgs=null;P.style.display='none';scene.highlight([]);scene.clearTrail();res(i)};
   let busy=false;
   const done=i=>{if(busy)return;
     if(SET.confirm==='1'){busy=true;confirmAct(req,options[i]).then(ok=>{busy=false;if(ok)fin(i)});return}
     fin(i)};
   const land=document.body.classList.contains('land');
+  const mapMode=onMap.length>0;
   let h=`<h3>${KT[kind]||kind.replace(/_/g,' ')}</h3>`;
   if(ctx.C){const C=ctx.C;h+=`<div class="sub">Combate en <b>${AREA[C.area].name}</b> · Impacto soviético <b>${C.imp.S}</b> — insurgente <b>${C.imp.I}</b> · Atacan: ${SIDE_N[C.att]} · Iniciativa: ${SIDE_N[C.init]}</div>`}
-  if(!land&&onMap.length&&areas.length>1)h+=`<div class="sub">Toca un área resaltada en el tablero o usa los botones.</div>`;
+  if(mapMode)h+=`<div class="sub">Toca un área sombreada del mapa y confirma. Toca dos veces para ver sus fichas.</div>`;
   h+='<div class="opts" id="opts"></div>';P.innerHTML=h;P.style.display='block';
   const box=$('#opts');
   const mk=(x,i)=>{const o=x.o;const b=document.createElement('button');b.className='btn';b.dataset.t=(o.label||'').toLowerCase()+' '+(x.a&&AREA[x.a]?AREA[x.a].name.toLowerCase():'');
     const im=(cardUrl(o.card)||cardUrl(o.k))||'';b.innerHTML=(im?`<img src="${im}">`:'')+`<span>${o.label}</span>`;b.onclick=()=>done(i);
     if(x.a){const pv=()=>scene.highlight([x.a],true),un=()=>scene.highlight(areas,kind.startsWith('combat')||kind==='casualty');b.onmouseenter=pv;b.onfocus=pv;b.onmouseleave=un;b.onblur=un}return b};
   act.forEach((x,i)=>{x.i=i});
+  if(mapMode){
+    // el mapa sombreado basta: sin lista de áreas; sólo se muestran las opciones que no están en el mapa
+    const hid=document.createElement('div');hid.className='opts';hid.id='optsAll';hid.style.display='none';
+    act.forEach(x=>hid.appendChild(mk(x,x.i)));
+    box.innerHTML='';act.filter(x=>!x.a).forEach(x=>box.appendChild(mk(x,x.i)));
+    const tg=document.createElement('button');tg.className='btn sm';tg.textContent='☰ Ver lista';tg.onclick=()=>{const v=hid.style.display==='none';hid.style.display=v?'':'none';tg.textContent=v?'✕ Ocultar lista':'☰ Ver lista'};
+    box.appendChild(tg);P.appendChild(hid);
+    const hb2=document.createElement('button');hb2.className='ib sm';hb2.id='pHelp';hb2.setAttribute('aria-label','Ayuda sobre esta decisión');hb2.innerHTML=ic('help',18);hb2.onclick=()=>whyHelp(kind,ctx);P.querySelector('h3').appendChild(hb2);
+    pending={options,done,act};scene.highlight(areas,kind.startsWith('combat')||kind==='casualty');
+    if(areas.length)scene.frameAreas(areas,600);
+    hud();return;
+  }
   if(land){
     // horizontal: el mapa ocupa toda la pantalla y la acción se elige en un desplegable
     box.innerHTML=`<select id="asel">${act.map((x,i)=>`<option value="${i}">${(x.o.label||'').replace(/</g,'&lt;')}${x.a&&AREA[x.a]?' · '+AREA[x.a].name:''}</option>`).join('')}</select><button class="btn pri" id="ago">Ejecutar</button>`;
@@ -257,7 +293,7 @@ function onTap(area,block){
     if(c.length){
       // se espera un instante por si es el primer toque de un doble toque (desglose de unidades)
       tapTimer=setTimeout(()=>{tapTimer=null;if(!pending||modal.className==='on')return;const c2=pending.act.filter(x=>x.a===area);
-        if(c2.length===1)pending.done(c2[0].i);else if(c2.length>1)stack(c2,pending.done)},300);
+        if(c2.length===1){scene.setSel(area);pending.done(c2[0].i)}else if(c2.length>1)stack(c2,i=>{scene.setSel(area);pending.done(i)})},300);
       return}
   }
   const n=g?Object.values(g.blocks).filter(b=>b.loc===area).length:0;
@@ -265,14 +301,15 @@ function onTap(area,block){
 }
 async function pickMulti(req){
   const {items,min,max,label,kind}=req;const hs=human.side;
-  return new Promise((res,rej)=>{human.rej=rej;
+  return new Promise((res,rej)=>{human.rej=rej;mpend=true;
     const sel=new Set();
     const body=()=>items.map((it,j)=>{const isB=it.type&&it.loc;const im=isB?(visible(it,hs)?blockImg(it):'▮'):(cardUrl(it.k)?`<img src="${cardUrl(it.k)}">`:'');
       return `<div class="it ${isB?'':'card'} ${sel.has(j)?'sel':''}" data-j="${j}"><div class="im">${im}</div><div class="cap">${label(it)}</div></div>`}).join('');
     const draw=()=>{const ok=sel.size>=min&&sel.size<=max;
-      openBox(`<h2>${KT[kind]||'Selecciona'}</h2><p>Elige ${min===max?min:`de ${min} a ${max}`} (${sel.size} elegidos)</p><div class="grid">${body()}</div><div class="row"><button class="btn pri ${ok?'':'off'}" id="cf">Confirmar</button></div>`,{closable:false});
+      openBox(`<h2>${KT[kind]||'Selecciona'}</h2><p>Elige ${min===max?min:`de ${min} a ${max}`} (${sel.size} elegidos)</p><div class="grid">${body()}</div><div class="row">${undoOk()?'<button class="btn" id="cu2">⟲ Deshacer</button>':''}<button class="btn pri ${ok?'':'off'}" id="cf">Confirmar</button></div>`,{closable:false});
+      const cu2=$('#cu2');if(cu2)cu2.onclick=()=>doUndo();
       modal.querySelectorAll('.it').forEach(e=>e.onclick=()=>{const j=+e.dataset.j;if(sel.has(j))sel.delete(j);else if(sel.size<max)sel.add(j);draw()});
-      $('#cf').onclick=()=>{if(!ok)return;closeModal();res(items.filter((_,j)=>sel.has(j)))}};
+      $('#cf').onclick=()=>{if(!ok)return;closeModal();mpend=false;res(items.filter((_,j)=>sel.has(j)))}};
     draw();
   });
 }
@@ -291,7 +328,7 @@ function sync(){if(!g||replaying)return;g.holdClean();scene.lastGame=g;scene.syn
 function snapFrame(){
   const bl={};for(const b of Object.values(g.blocks))bl[b.id]={id:b.id,type:b.type,side:b.side,loc:b.loc,orient:b.orient};
   return {blocks:bl,hold:{...g.hold},dev:{...g.dev},fatigue:g.fatigue,control:g.control,geneva:g.geneva,C:g.C?{imp:{...g.C.imp},area:g.C.area}:null,
-    shown:[...scene.shown],text:g.logs.length?g.logs[g.logs.length-1].text:'',turn:g.turnNo};
+    shown:[...scene.shown],text:g.logs.length?logT(g.logs[g.logs.length-1],human?human.side:'S'):'',turn:g.turnNo};
 }
 const frameSig=f=>JSON.stringify([Object.values(f.blocks).map(b=>b.loc+b.orient),f.fatigue,f.control,f.geneva,f.C&&f.C.imp,f.shown.length,f.text]);
 function focusOf(f,prev){
@@ -375,14 +412,15 @@ async function aiShow(gg,req,i){
   }else{ if(o.label&&req.options.length>1)tip(`${SIDE_N[req.side]} · ${what}${o.label?': '+o.label:''}`,500*k);await sleep(180*k) }
 }
 // ---------- deshacer ----------
-function undoOk(){const T=g&&g.tape;if(!T||!human||g.over||g.active!==human.side||!pending)return false;try{return T.can().ok}catch(e){return false}}
+let mpend=false;
+function undoOk(){const T=g&&g.tape;if(!T||!human||g.over||g.active!==human.side||!(pending||mpend))return false;try{return T.can().ok}catch(e){return false}}
 function doUndo(){
   const T=g&&g.tape;if(!T||!human||g.over||replaying)return;
-  if(g.active!==human.side||!pending){tip('Sólo puedes deshacer en tu turno, mientras eliges.',2200);return}
+  if(g.active!==human.side||!(pending||mpend)){tip('Sólo puedes deshacer en tu turno, mientras eliges.',2200);return}
   const c=T.can();
   if(!c.ok){openBox(`<h2>No se puede deshacer más</h2><p>${c.why==='random'?'Después de esa decisión se robaron o barajaron cartas, o el rival tomó una decisión. Deshacerla permitiría repetir un resultado aleatorio ya aprovechado por el rival (y el nuevo resultado podría no ser el mismo).':'Todavía no has tomado ninguna decisión en este turno.'}</p>`);return}
   if(!T.undo())return;
-  closeModal();const P=$('#panel');P.style.display='none';scene.highlight([]);pending=null;scene.shown.clear();
+  closeModal();hideBar();mpend=false;const P=$('#panel');P.style.display='none';scene.highlight([]);pending=null;scene.shown.clear();
   const r=human.rej;human.rej=null;if(r)r(new Error('undo'));
   tip('Decisión deshecha.',1500);play('undo');
 }
@@ -504,7 +542,7 @@ async function unpackCode(t){t=(t||'').trim().replace(/^.*#c=/,'').replace(/\s+/
   const o=JSON.parse(new TextDecoder().decode(raw));if(!o||o.v!==1||!Array.isArray(o.e))throw new Error('Código no válido');return o}
 window.__pack={packCode,unpackCode};
 async function rmtSummary(){if(!rmt||rmt.sumShown||(g.tape&&g.tape.replaying))return;rmt.sumShown=true;
-  const L=g.logs.slice(rmt.mark).map(e=>e.text).filter(Boolean);if(!L.length)return;
+  const L=g.logs.slice(rmt.mark).map(e=>logT(e,human?human.side:'S')).filter(Boolean);if(!L.length)return;
   await openBox(`<h2>Lo que ha pasado desde tu último turno</h2><div style="max-height:50vh;overflow:auto;text-align:left;font-size:14px">${L.slice(-60).map(t=>'• '+t).join('<br>')}</div><div class="row"><button class="btn pri" id="ok">OK</button></div>`,{closable:false})}
 class RemoteAgent{constructor(side){this.side=side}
   async notify(){}

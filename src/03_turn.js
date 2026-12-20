@@ -66,7 +66,7 @@ Game.prototype.resupplyTurn=async function(side,opts={}){
       if(o[j].k==='place'){
         const cc=await this.askMulti(S,'rs_draf_disc',this.hand.S.slice(),{min:1,max:1,label:x=>this.cardName(x),ctx:{}});
         this.discardCard(S,cc[0],false);
-        const b=pool[0];this.moveBlock(b.id,c);b.orient='mob';this.say(`DRAF colocado en ${AREA[c].name}`);
+        const b=pool[0];this.moveBlock(b.id,c);b.orient='mob';this.say(`DRAF colocado en ${AREA[c].name}`,{pub:`Bloque soviético colocado en ${AREA[c].name}`,own:'S'});
       }
     }
   }else{
@@ -84,7 +84,7 @@ Game.prototype.resupplyTurn=async function(side,opts={}){
       const areas=AREAS.filter(a=>isAfg(a)&&this.at[a].some(i=>this.blocks[i].side===I)&&!(this.noEnterSov&&this.controlOf(a)===S));
       const ao=areas.map(a=>({k:a,area:a,label:AREA[a].name}));
       const q=await this.ask(I,'rs_muj_area',ao,{block:b.id,force:1});
-      this.moveBlock(b.id,ao[q].area);b.orient='dis';this.markContact(ao[q].area,I);this.say(`Muyahidín colocado (desordenado) en ${AREA[ao[q].area].name}`);
+      this.moveBlock(b.id,ao[q].area);b.orient='dis';this.markContact(ao[q].area,I);this.say(`Muyahidín colocado (desordenado) en ${AREA[ao[q].area].name}`,{pub:`Bloque insurgente colocado en ${AREA[ao[q].area].name}`,own:'I'});
     }else if(pick==='lash'){
       const cc=await this.askMulti(I,'rs_lash_disc',this.hand.I.slice(),{min:1,max:1,label:x=>this.cardName(x),ctx:{}});
       this.discardCard(I,cc[0],false);
@@ -99,7 +99,7 @@ Game.prototype.resupplyTurn=async function(side,opts={}){
         const q=await this.ask(I,'rs_town',o2,{block:it.b.id,type:it.b.type,force:1});
         if(o2[q].k==='skip')continue;
         this.moveBlock(it.b.id,o2[q].area);it.b.orient='mob';this.markContact(o2[q].area,I);placedTowns.add(o2[q].area);
-        this.say(`${BTYPE[it.b.type].name} colocado en ${AREA[o2[q].area].name}`);
+        this.say(`${BTYPE[it.b.type].name} colocado en ${AREA[o2[q].area].name}`,{pub:`Bloque insurgente colocado en ${AREA[o2[q].area].name}`,own:'I'});
       }
     }
   }
@@ -195,7 +195,7 @@ Game.prototype.genevaTalks=async function(side){
     if(war){
       const areas=AREAS.filter(a=>isAfg(a)&&!isCity(a)&&!this.isTown(a)&&this.controlOf(a)!==S);
       const o=areas.map(a=>({k:a,area:a,label:AREA[a].name}));
-      if(o.length){const j=await this.ask(I,'gen_warlord',o,{force:1});this.moveBlock(war.id,o[j].area);war.orient='mob';this.say(`Fortaleza del señor de la guerra colocada en ${AREA[o[j].area].name}`)}
+      if(o.length){const j=await this.ask(I,'gen_warlord',o,{force:1});this.moveBlock(war.id,o[j].area);war.orient='mob';this.say(`Fortaleza del señor de la guerra colocada en ${AREA[o[j].area].name}`,{pub:`Bloque insurgente colocado en ${AREA[o[j].area].name}`,own:'I'})}
     }
     for(const r of this.pool(I,['irum'])){
       const areas=AREAS.filter(a=>isAfg(a)&&this.controlOf(a)===I);

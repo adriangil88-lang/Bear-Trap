@@ -192,7 +192,7 @@ Game.prototype.playWarriors=async function(C){
   const o=mj.map(b=>({k:b.id,block:b.id,label:BTYPE[b.type].name+' (impacto '+C.cimp[b.id]+')'}));
   const j=await this.ask(I,'warriors_target',o,{force:1});const b=this.blocks[o[j].block];
   this.discardCard(I,c,true);
-  await this.notify([S,I],{kind:'card',title:STRAT_NAME.warriors,text:'Guerreros de Dios: el insurgente suma otra vez el impacto de un muyahidín comprometido y lo elimina.',card:'warriors'});
+  await this.notify([S,I],{kind:'card',title:STRAT_NAME.warriors,text:'Guerreros de Dios: el insurgente suma otra vez el impacto de un muyahidín comprometido y lo elimina.',card:'warriors',opt:1});
   const rd=this.handHas(S,'russian');
   if(rd){
     const o2=[{k:'play',label:'Jugar Determinación rusa (cancela Guerreros de Dios)'},{k:'no',label:'No jugar'}];
@@ -212,7 +212,7 @@ Game.prototype.playSpetsnazCombat=async function(C){
   const j=await this.ask(S,'spetsnaz_dest',o,{force:1});
   this.discardCard(S,c,true);
   const z=this.find('spz').find(b=>(b.loc==='aside'||AREA[b.loc])&&!C.committed.has(b.id));this.moveBlock(z.id,o[j].area);z.orient='amb';
-  await this.notify([S,I],{kind:'card',title:STRAT_NAME.spetsnaz,text:`Los soviéticos colocan el Spetsnaz (Emboscada) en ${AREA[o[j].area].name}.`,card:'spetsnaz'});
+  await this.notify([S,I],{kind:'card',title:STRAT_NAME.spetsnaz,text:`Los soviéticos colocan el Spetsnaz (Emboscada) en ${AREA[o[j].area].name}.`,card:'spetsnaz',opt:1});
 };
 // --- resolución ---
 Game.prototype.casCat=function(C,loser){

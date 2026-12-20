@@ -90,7 +90,7 @@ export class Scene3D{
     if(box){const B=BOXES[box],sl=B.slots;const k=Math.min(i,sl.length-1);const ex=Math.max(0,i-sl.length+1);return {x:wx(sl[k][0])+ex*0.04,z:wz(sl[k][1])+ex*0.04}}
     const A=AREA[a],sl=A.slots||[];
     if(i<sl.length)return {x:wx(sl[i][0]),z:wz(sl[i][1])};
-    const k=i-sl.length;return {x:wx(A.x)+((k%5)-2)*0.3,z:wz(A.y)+(Math.floor(k/5)+1)*0.26+0.2};
+    const k=i-sl.length;const ang=k*2.4+0.6,rad=0.42+0.16*Math.floor(k/6);return {x:wx(A.x)+Math.cos(ang)*rad,z:wz(A.y)+Math.sin(ang)*rad};
   }
   resize(){const w=this.el.clientWidth||innerWidth,h=this.el.clientHeight||innerHeight;this.r.setSize(w,h);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
   resetView(){
@@ -134,31 +134,50 @@ export class Scene3D{
       if(!AREA[b.loc]){const m=this.meshes[b.id];if(m)m.visible=false;continue}
       (byArea[b.loc]=byArea[b.loc]||[]).push(b);
     }
+    const now=performance.now();if(!this.newG){this.newG=new THREE.Group();this.scene.add(this.newG)}
+    const MIND=0.46;this.stacks={};
     for(const [a,bs] of Object.entries(byArea)){
       bs.sort((x,y)=>(x.side===y.side?0:(x.side==='S'?-1:1))||parseInt(x.id.slice(1))-parseInt(y.id.slice(1)));
-      const n=bs.length;
-      bs.forEach((b,i)=>{
-        const {x,z}=this.slotPos(a,i,n,g.hold&&g.hold[a]);
+      // bloques rivales ocultos: un solo bloque con ×N (los demás se esconden bajo él)
+      const eh=bs.filter(b=>b.side!==viewSide&&!this.shown.has(b.id));
+      const hidden=new Set(eh.length>=2?eh.slice(1).map(b=>b.id):[]);
+      const list=bs.filter(b=>!hidden.has(b.id));
+      const box=g.hold&&g.hold[a];
+      const pts=list.map((b,i)=>this.slotPos(a,i,list.length,box));
+      if(!box)for(let it=0;it<30;it++){let mv=false;
+        for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){let dx=pts[j].x-pts[i].x,dz=pts[j].z-pts[i].z;let d=Math.hypot(dx,dz);
+          if(d<MIND){if(d<1e-4){dx=Math.cos(i*2.1+j);dz=Math.sin(i*2.1+j);d=1}const p=(MIND-Math.hypot(pts[j].x-pts[i].x,pts[j].z-pts[i].z))/2+0.001;dx/=d;dz/=d;pts[i].x-=dx*p;pts[i].z-=dz*p;pts[j].x+=dx*p;pts[j].z+=dz*p;mv=true}}
+        if(!mv)break}
+      const posOf={};
+      list.forEach((b,i)=>{posOf[b.id]=pts[i];const {x,z}=pts[i];
         let m=this.meshes[b.id]||this.makeBlock(b);m.visible=!this.hideTok;
         m.userData.target={x,z};
         const own=b.side===viewSide;const show=own||this.shown.has(b.id);
         m.userData.st.visible=show;
         m.userData.flip=show?0:Math.PI;
         m.userData.st.rotation.z=this.angleFor(b);
-        // los bloques de ambos bandos miran al jugador; los ajenos ocultos muestran su dorso
         m.rotation.y=show?0:Math.PI;
         if(!m.userData.placed){m.position.set(x,0,z);m.userData.placed=true}
       });
+      for(const b of bs)if(hidden.has(b.id)){const m=this.meshes[b.id]||this.makeBlock(b);const r=posOf[eh[0].id];m.visible=false;m.userData.target={x:r.x,z:r.z};m.position.set(r.x,0,r.z);m.userData.placed=true;m.userData.st.visible=false}
+      if(eh.length>=2)this.stacks[a]={n:eh.length,pos:posOf[eh[0].id]};
     }
+    // marca de «nuevo» para fichas que acaban de entrar en el mapa
+    const seen=this._seen;
+    for(const b of Object.values(g.blocks)){const m=this.meshes[b.id];if(!m)continue;const inMap=!!AREA[b.loc];
+      if(inMap&&!m.userData.wasIn&&seen){const p=m.userData.target||this.areaPos[b.loc];this.addNew(p.x,p.z)}
+      m.userData.wasIn=inMap}
+    this._seen=true;
+    for(const m of Object.values(this.meshes)){const bb=g.blocks[m.userData.blockId];if(bb&&!AREA[bb.loc])m.userData.wasIn=false}
     this.syncTracks(g);
     if(!this.cntGroup){this.cntGroup=new THREE.Group();this.scene.add(this.cntGroup)}
     for(const c of [...this.cntGroup.children]){this.cntGroup.remove(c);if(c.material.map)c.material.map.dispose();c.material.dispose()}
     this.cntGroup.visible=!this.hideTok;
-    for(const [a,bs] of Object.entries(byArea)){if(bs.length<3)continue;const p=this.areaPos[a];
-      const cv=document.createElement('canvas');cv.width=cv.height=96;const x=cv.getContext('2d');x.fillStyle='#000c';x.beginPath();x.arc(48,48,44,0,7);x.fill();x.strokeStyle='#ffd24a';x.lineWidth=5;x.stroke();
-      x.fillStyle='#fff';x.font='bold 46px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('×'+bs.length,48,52);
+    for(const [a,st] of Object.entries(this.stacks)){const p=st.pos;
+      const cv=document.createElement('canvas');cv.width=cv.height=96;const x=cv.getContext('2d');x.fillStyle='#000d';x.beginPath();x.arc(48,48,44,0,7);x.fill();x.strokeStyle='#ffd24a';x.lineWidth=6;x.stroke();
+      x.fillStyle='#fff';x.font='bold 50px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('×'+st.n,48,52);
       const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
-      sp.scale.set(0.42,0.42,1);sp.position.set(p.x+0.05,0.95,p.z-0.32);sp.renderOrder=10;sp.userData.cnt=true;this.cntGroup.add(sp)}
+      sp.scale.set(0.4,0.4,1);sp.position.set(p.x+0.17,0.5,p.z-0.17);sp.renderOrder=10;sp.userData.cnt=true;this.cntGroup.add(sp)}
     // marcadores de desbordamiento (2.3.5): en el área, del color del bando que usa la caja
     for(const c of [...this.ovGroup.children])this.ovGroup.remove(c);
     for(const [a,bx] of Object.entries(g.hold||{})){const bs=byArea[a];if(!bs)continue;
@@ -175,6 +194,15 @@ export class Scene3D{
       const p=this.areaPos[a];const m=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.05,24),new THREE.MeshStandardMaterial({map:this.tex_('ui/devastation.png'),roughness:0.7}));
       m.position.set(p.x-0.5,0.03,p.z-0.35);m.castShadow=true;this.devGroup.add(m)}
   }
+  addNew(x,z){
+    const col=this.cb?0x56b4e9:0x6dff9c;
+    const mk=(r0,r1,op)=>{const m=new THREE.Mesh(new THREE.RingGeometry(r0,r1,40),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));m.rotation.x=-Math.PI/2;m.position.set(x,0.1,z);m.renderOrder=9;return m};
+    const g=new THREE.Group();g.add(mk(0.26,0.32,0.95));g.userData={until:performance.now()+9000,t0:performance.now(),nw:1};this.newG.add(g)}
+  setSel(a){
+    if(this.selG){this.scene.remove(this.selG);this.selG=null}
+    if(!a||!this.areaPos[a])return;const p=this.areaPos[a];
+    const m=new THREE.Mesh(new THREE.RingGeometry(0.36,0.42,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.95,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));
+    m.rotation.x=-Math.PI/2;m.position.set(p.x,0.11,p.z);m.renderOrder=9;m.userData.selring=true;this.selG=m;this.scene.add(m)}
   highlight(areas,strong){
     for(const m of this.hl)this.scene.remove(m);this.hl=[];
     for(const a of areas){if(!this.geo[a])continue;
@@ -232,6 +260,10 @@ export class Scene3D{
       const k=1-Math.pow(0.004,dt);const dx=T.x-m.position.x,dz=T.z-m.position.z;m.position.x+=dx*k;m.position.z+=dz*k;
       const dist=Math.hypot(dx,dz);m.position.y=dist<0.01?0:Math.min(0.55,dist*0.22);   // la ficha se levanta y se desliza hasta su sitio
       if(m.userData.glow){const q=0.28+0.28*Math.sin(t*4.5);m.userData.body.material.emissive.setRGB(q,q*0.75,0);m.userData.st.material.emissive.setRGB(q*0.6,q*0.45,0)}}
+    if(this.selG){const q=0.5+0.5*Math.sin(t*6);this.selG.scale.setScalar(1+0.25*q);this.selG.material.opacity=0.5+0.45*q}
+    if(this.newG)for(const g of [...this.newG.children]){const u=g.userData;if(nw>u.until){this.newG.remove(g);continue}
+      const k=((nw-u.t0)/1000)%1.2/1.2;g.children.forEach((c,i)=>{c.scale.setScalar(1+k*2.2);c.material.opacity=Math.max(0,0.95*(1-k))});
+      const rem=(u.until-nw)/9000;if(rem<0.25)g.children.forEach(c=>c.material.opacity*=rem*4)}
     for(const h of this.hl)if(h.userData.pulse)h.material.opacity=0.25+0.25*Math.sin(t*5);
     if(this.trailG)for(const c of this.trailG.children)if(c.userData.ring){const q=0.5+0.5*Math.sin(t*4);c.material.opacity=0.45+0.5*q;c.scale.setScalar(1+0.08*q)}
     for(let i=this.anims.length-1;i>=0;i--){const a=this.anims[i];
