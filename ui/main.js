@@ -725,3 +725,12 @@ let started=false;const go=async()=>{if(started)return;started=true;await restor
   if(/[#&]c=BT[01]\./.test(location.hash)){const c=location.hash.replace(/^.*c=/,'');history.replaceState(null,'',location.pathname+location.search);pasteCode(c)}};
 window.__ready=()=>setTimeout(go,150);setTimeout(go,6000);
 window.__scene=scene;window.__setSpeed=v=>{speed=v};
+
+// doble toque / doble clic sobre cualquier carta (popups, barra de confirmación, mano) → ampliarla sin cerrar nada
+(()=>{let last={s:'',t:0};
+  const zoom=src=>{let z=$('#zoomc');if(z)z.remove();z=document.createElement('div');z.id='zoomc';z.innerHTML=`<img src="${src}"><button aria-label="Cerrar">✕</button>`;z.onclick=ev=>{ev.stopPropagation();z.remove()};document.body.appendChild(z)};
+  document.addEventListener('pointerup',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||im.closest('#zoomc'))return;
+    if(!/\/cards\/|cards%2F|data:image/.test(im.src)&&!im.classList.contains('bigcard')&&!im.closest('#cbar')&&!im.closest('.it.card'))return;
+    if(im.closest('#hand'))return;
+    const n=performance.now();if(last.s===im.src&&n-last.t<400){last={s:'',t:0};zoom(im.src)}else last={s:im.src,t:n}},true);
+})();

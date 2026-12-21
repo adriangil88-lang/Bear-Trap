@@ -149,3 +149,6 @@ body.phone .chip.tn{max-width:30vw;overflow:hidden;text-overflow:ellipsis}
 .cw{position:relative;display:inline-block}.cw .ho{position:absolute;left:2%;right:2%;border:3px solid #ffd24a;border-radius:8px;background:#ffd24a26;box-shadow:0 0 14px #ffd24a;pointer-events:none}
 .cw .ho span{position:absolute;right:4px;bottom:3px;background:#ffd24a;color:#222;font-weight:700;font-size:.72em;padding:1px 7px;border-radius:9px}
 @media (max-width:600px){#cbar{top:calc(env(safe-area-inset-top) + 100px)}}
+#zoomc{position:fixed;inset:0;z-index:30;background:#000d;display:flex;align-items:center;justify-content:center}
+#zoomc img{max-width:96vw;max-height:94vh;border-radius:12px;box-shadow:0 8px 40px #000}
+#zoomc button{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;width:42px;height:42px;border-radius:21px;border:1px solid var(--gd);background:#2a2216;color:#fff;font-size:20px}
