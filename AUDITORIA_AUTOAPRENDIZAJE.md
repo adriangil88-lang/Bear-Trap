@@ -198,3 +198,17 @@ Método estadístico, sin reglas: torneos y registro de decisiones (120 partidas
 2. **Reentrenamiento probado y descartado**: 12 000 partidas de currículo (6 000 por bando) hicieron al insurgente mucho más fuerte (el soviético antiguo gana 0-1 de 200) y deshicieron el orden Difícil > Medio en el lado insurgente, sin mejorar al soviético (≈1 % de victorias). Se conservan los pesos actuales, que cumplen el orden de niveles.
 3. `weights.json` no contiene los contadores `#n:` (fue entrenado con una versión anterior): el conocimiento previo no se desvanece con el aprendizaje. Sólo se arreglaría reentrenando; con los pesos nuevos habría que revalidar niveles.
 4. Cobertura: ≈55 % (S) y ≈49 % (I) de las características consultadas tienen peso aprendido; el resto cae en el conocimiento previo.
+
+## Octavo oráculo independiente: efectos de las cartas de estrategia (`audit_cards.js`)
+Modelo propio (con su propio cálculo de Control) del texto impreso de cada carta de ACCIÓN: Ataques aéreos, EBP, Normativo (A y B), Corazones y Mentes, Determinación rusa (tabla y reabastecimiento), Reconciliación Nacional, Spetsnaz, Señores de la guerra, León de Panjshir (a/b), Campos iraníes y Pakistán. Sobre ≈3000 tableros aleatorios por tanda, ejecuta cada carta con agentes aleatorios que registran los conjuntos de opciones y compara opciones y estado completo antes/después (bloques, orientaciones, Devastación, Fatiga, Control, manos, no-reabastecer, no-entrar).
+- Mutaciones detectadas (9 de 9 tras endurecer la comprobación de fatiga de Reconciliación): ataques sin devastación, Pakistán sin +D, León con máximo, Normativo desordena Rumores, Corazones en ciudades no soviéticas, EBP elimina fortificados, Corazones sin no-reabastecer, Reconciliación sin fatiga, Ataques sólo a insurgentes.
+**Fallos reales corregidos**
+1. Normativo (A): podía desordenar bloques sin orientación «desordenada» (Rumores), dejándolos en una orientación inválida.
+2. Spetsnaz: debe retirarse *antes* de calcular destinos; podía recolocarse en un Pueblo que sólo él ocupaba y que deja de ser insurgente al irse.
+3. Señores de la guerra: la carta permite eliminar «un bloque insurgente no Rumores», incluida Artillería capturada; el motor la excluía.
+**Falso positivo del oráculo ajustado**: la comprobación de fatiga de Reconciliación era laxa (aceptaba cualquier valor tras bajas); ahora es estricta.
+**Límites incluidos dentro del propio oráculo (`F.limites`)**: Corazones y Mentes «puedes» (carta) frente a «Coloca» (reglamento p. 24) ⇒ se exige obligatorio; Spetsnaz con o sin HQ; disfraz de orientación de Rumores/Fortaleza no modelado (se comprueba que EBP/Normativo los tratan sin orientación).
+
+## Noveno oráculo: fugas de información en el registro (`audit_logleak.js`)
+Partidas IA vs IA completas; cada línea del registro se lee desde el punto de vista de cada bando con el mismo filtro de la interfaz (`pub/own`) y no puede nombrar el tipo de un bloque rival no revelado.
+**Fallos reales corregidos**: «Bloque insurgente colocado con la Fortaleza» y la Artillería capturada revelaban el tipo/lugar de forma indebida; ahora el texto público es genérico. Permitidas y documentadas dentro del oráculo (públicas por reglamento): jugar Spetsnaz, DRAF desordenados y «no hay DRAF adyacentes».

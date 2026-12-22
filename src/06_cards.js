@@ -47,7 +47,7 @@ Game.prototype.sa_normative=async function(){
   if(o[j].k==='A'){
     const n=this.onMap(S).filter(b=>b.orient==='fire'&&AREA[b.loc]).length;
     await this.notify([S,I],{kind:'info',title:'Fuego normativo',text:`Los soviéticos declaran ${n} bloque(s) en Apoyo de fuego. Los insurgentes deben desordenar ${n} bloques en áreas afganas.`});
-    const cand=this.onMap(I).filter(b=>isAfg(b.loc)&&b.orient!=='dis'&&b.type!=='war');
+    const cand=this.onMap(I).filter(b=>isAfg(b.loc)&&b.orient!=='dis'&&BTYPE[b.type].or.dis!==undefined);
     const m=Math.min(n,cand.length);
     if(m>0){const ch=await this.askMulti(I,'normative_disorder',cand,{min:m,max:m,label:b=>BTYPE[b.type].name+' en '+AREA[b.loc].name,ctx:{n:m}});for(const b of ch)b.orient='dis'}
     this.again=true;
@@ -62,14 +62,16 @@ Game.prototype.sa_normative=async function(){
 };
 Game.prototype.sa_spetsnaz=async function(){
   const z=this.find('spz').find(b=>b.loc==='aside'||AREA[b.loc]);
+  // «You may remove the Spetsnaz, if it's in play. Then place…»: primero se retira y después se mira el control (un pueblo que sólo ocupaba el Spetsnaz pasa a ser insurgente)
+  const z0=z&&z.loc;const zo=z&&z.orient;if(z&&AREA[z.loc])this.moveBlock(z.id,'aside');
   const o=AREAS.filter(a=>(isAfg(a)||isUSSR(a))&&this.controlOf(a)!==I).map(a=>({k:a,area:a,label:AREA[a].name}));
-  if(!o.length||!z)return;
+  if(!o.length||!z){if(z&&z0&&AREA[z0]){this.moveBlock(z.id,z0);z.orient=zo}return}
   const j=await this.ask(S,'spetsnaz_place',o,{force:1});
   const ors=['mob','fort','fire','amb','dis'].filter(x=>BTYPE.spz.or[x]!==undefined);
   const oo=ors.map(x=>({k:x,label:ORI_NAME[x]}));const q=await this.ask(S,'spetsnaz_orient',oo,{force:1});
   this.moveBlock(z.id,o[j].area);z.orient=oo[q].k;
   await this.notify([S,I],{kind:'card',card:'spetsnaz',opt:0,title:STRAT_NAME.spetsnaz,text:'Los soviéticos eligen colocar el Spetsnaz en un área (cualquier orientación) y pueden tomar otro turno.'});
-  this.say('Spetsnaz colocado en '+AREA[o[j].area].name,{pub:'Bloque soviético colocado en '+AREA[o[j].area].name});
+  this.say('Spetsnaz colocado en '+AREA[o[j].area].name);
   this.again=true;
 };
 Game.prototype.sa_hearts=async function(){
@@ -197,13 +199,14 @@ Game.prototype.sa_warriors=async function(){
 Game.prototype.sa_warlords=async function(){
   const w=this.find('war').find(b=>AREA[b.loc]);if(!w)return;
   const a=w.loc;const art=this.pool(I,['art']);
-  if(art.length){const x=art[0];this.moveBlock(x.id,a);x.orient='dis';this.say('Artillería capturada colocada con la Fortaleza',{pub:'Bloque insurgente colocado con la Fortaleza',own:'I'})}
-  const cand=this.blocksIn(a,I).filter(b=>!BTYPE[b.type].rumor&&b.type!=='war'&&b.type!=='art'||(b.type==='art'&&false));
+  if(art.length){const x=art[0];this.moveBlock(x.id,a);x.orient='dis';this.say('Artillería capturada colocada en '+AREA[a].name+' (con la Fortaleza)',{pub:'Bloque insurgente colocado en '+AREA[a].name,own:'I'})}
+  const cand=this.blocksIn(a,I).filter(b=>!BTYPE[b.type].rumor&&b.type!=='war'&&!(b.type==='art'&&b.orient==='dis'));
   const art2=this.pool(I,['art']);
-  if(cand.length&&art2.length){
+  // «remove a non-Rumors block from the same area»: también una Artillería (vuelve a la reserva y puede ser la que se coloque); no el Fortín ni una Artillería ya desordenada (no cambiaría nada)
+  if(cand.length&&(art2.length||cand.some(b=>b.type==='art'))){
     const o=[{k:'no',label:'No sustituir ningún bloque'},...this.dedupe(cand).map(g=>({k:g.blocks[0].id,block:g.blocks[0].id,label:'Retirar '+BTYPE[g.blocks[0].type].name+' ('+ORI_NAME[g.blocks[0].orient]+') y colocar otra Artillería'}))];
     const j=await this.ask(I,'warlords_extra',o,{force:1});
-    if(o[j].k!=='no'){this.moveBlock(o[j].block,'pool');this.blocks[o[j].block].orient='mob';const x=art2[0];this.moveBlock(x.id,a);x.orient='dis';this.say('Otra Artillería capturada sustituye a un bloque (sin revelar)')}
+    if(o[j].k!=='no'){this.moveBlock(o[j].block,'pool');this.blocks[o[j].block].orient='mob';const x=this.pool(I,['art'])[0];this.moveBlock(x.id,a);x.orient='dis';this.say('Otra Artillería capturada sustituye a un bloque (sin revelar)')}
   }
 };
 Game.prototype.sa_lion=async function(){
