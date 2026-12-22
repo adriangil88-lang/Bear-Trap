@@ -69,7 +69,6 @@ class Game{
     const id='b'+(this.nextId++);const t=BTYPE[type];
     const b={id,type,side:t.side,orient:t.rumor?'mob':orient,loc};this.blocks[id]=b;if(AREA[loc])this.at[loc].push(id);return b;
   }
-  B(id){return this.blocks[id]}
   blocksIn(area,side){return this.at[area].map(i=>this.blocks[i]).filter(b=>!side||b.side===side)}
   // 2.3.5 Cajas de reserva: los bloques de un área abarrotada se colocan en una caja libre con su marcador de desbordamiento.
   // Las tres cajas de ciudad solo valen para su ciudad; las tres de Ejército sirven para cualquier área.

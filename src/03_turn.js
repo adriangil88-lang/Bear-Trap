@@ -237,4 +237,3 @@ Game.prototype.genevaTalks=async function(side){
     this.end(w,`Escenario introductorio: segunda Conversación de Ginebra (Control ${this.control} / Fatiga ${this.fatigue})`);
   }
 };
-Game.prototype.isTownOrDevTown=function(a){return AREA[a].kind==='town'};
