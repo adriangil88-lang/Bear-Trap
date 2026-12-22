@@ -192,7 +192,7 @@ Game.prototype.sa_warriors=async function(){
   await this.notify([S,I],{kind:'card',card:'warriors',opt:0,title:STRAT_NAME.warriors,text:`Los insurgentes revelan y retiran ${BTYPE[b.type].name} de ${AREA[a].name}. Los soviéticos deben eliminar un DRAF en un área adyacente.`});
   this.removeBlock(b.id);
   const dr=[];for(const nb of Object.keys(ADJ[a]))for(const d of this.blocksIn(nb,S).filter(x=>x.type==='draf'))dr.push(d);
-  if(dr.length){const gg=this.dedupe(dr);const oo=gg.map(x=>({k:x.blocks[0].id,block:x.blocks[0].id,label:'DRAF en '+AREA[x.blocks[0].loc].name+' ('+ORI_NAME[x.blocks[0].orient]+')'}));
+  if(dr.length){const gg=[...new Map(dr.map(x=>[x.loc+'|'+x.orient,{blocks:[x]}])).values()];const oo=gg.map(x=>({k:x.blocks[0].id,block:x.blocks[0].id,label:'DRAF en '+AREA[x.blocks[0].loc].name+' ('+ORI_NAME[x.blocks[0].orient]+')'}));
     const q=await this.ask(S,'warriors_draf',oo,{force:1});this.eliminate(oo[q].block,'card');this.say('Un DRAF es eliminado')}
   else this.say('Los soviéticos declaran que no hay DRAF adyacentes');
 };
