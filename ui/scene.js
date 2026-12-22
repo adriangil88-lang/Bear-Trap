@@ -137,7 +137,8 @@ export class Scene3D{
     const now=performance.now();if(!this.newG){this.newG=new THREE.Group();this.scene.add(this.newG)}
     const MIND=0.46;this.stacks={};
     for(const [a,bs] of Object.entries(byArea)){
-      bs.sort((x,y)=>(x.side===y.side?0:(x.side==='S'?-1:1))||parseInt(x.id.slice(1))-parseInt(y.id.slice(1)));
+      // el orden de colocación NO puede depender del número de identificación (está correlacionado con el tipo de bloque): se usa el orden de llegada al área, que es público
+      const ord={};g.at[a].forEach((id,i)=>ord[id]=i);bs.sort((x,y)=>(x.side===y.side?0:(x.side==='S'?-1:1))||ord[x.id]-ord[y.id]);
       // bloques rivales ocultos: un solo bloque con ×N (los demás se esconden bajo él)
       const eh=bs.filter(b=>b.side!==viewSide&&!this.shown.has(b.id));
       const hidden=new Set(eh.length>=2?eh.slice(1).map(b=>b.id):[]);
