@@ -86,7 +86,7 @@ async function ginebra(n){
   // Si la partida es la introductoria, el final lo decide la 2.ª Ginebra (escenario) después del paso 7: se admite
   const ok=E.res.some(x=>{
     const finE=x.fin;
-    if(finE){const cc=Math.min(x.c,9);return o&&o.winner===finE.w&&(finE.r==='rusa'?(got.c>=9&&got.c<=x.c):got.c===x.c)&&got.f===x.f&&got.gn===x.gn}
+    if(finE){const cc=Math.min(x.c,9);return o&&o.winner===finE.w&&got.c===cc&&got.f===Math.min(x.f,9)&&got.gn===x.gn}   // los marcadores no pasan de 9 (el final es inmediato)
     if(o&&intro&&got.gn>=2)return got.c===x.c&&got.f===x.f&&got.gn===x.gn;
     return !o&&got.c===x.c&&got.f===x.f&&got.gn===x.gn});
   cs(E.conn?'ruta conectada':'ruta cortada');if(E.res.some(x=>x.fin))cs('fin en Ginebra');if(E.res.length>1)cs('ambigüedad rusa (antes/después paso 1)');

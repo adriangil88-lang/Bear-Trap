@@ -206,3 +206,10 @@ Método distinto de los anteriores: con el HTML entregado en Chrome y como cada 
 - Resultado: 414 perturbaciones en `BearTrap.html` y 156 en `BearTrap_max.html`, 0 fugas, 0 errores de página; controles positivos 100 %.
 - Mutación (HTML entregado roto a propósito): registro que enseña el texto privado, bloque siempre visible, mano del rival en «Mi mano»: 3/3 detectadas.
 - Límites (incluidos en la salida del oráculo): no prueba la ventana de elección entre varias fichas (usa la misma función de visibilidad que la inspección), ni los textos del tutorial; la semántica del texto del registro la cubre `audit_logleak.js`.
+
+## Oráculo 15 — ramificación exhaustiva de opciones (`audit_branch.js`)
+Método distinto: los demás oráculos juegan una línea por partida; éste elige puntos de decisión al azar y juega HASTA EL FINAL todas y cada una de las opciones que el motor ofrece en ellos (ramas reproducidas desde la semilla con las mismas decisiones previas).
+- Exige por rama: (1) fidelidad del prefijo (si no, el motor no es determinista), (2) ninguna opción ofrecida lleva a excepción, bucle ni estado corrupto, (3) conservación de bloques por bando y tipo (y el mismo censo en todas las partidas), (4) rangos de Fatiga/Control 0..9, (5) final coherente con un modelo propio (Fatiga 9, Control 9, Kabul, sin insurgentes, 7.ª Ginebra), (6) la misma rama dos veces da el mismo resultado y registro.
+- **Fallo real hallado y corregido:** al terminar la partida por Control o Fatiga, el marcador podía pasar de 9 (p. ej. Control 12/9 si un efecto sumaba +4 desde 8). Ahora los marcadores se detienen en 9 (`adjFatigue`/`adjControl`); `audit_victory.js` tenía la expectativa antigua y se actualizó.
+- Resultado: 974 ramas en 30 partidas (más 402 en otras 10), 24 tipos de decisión distintos, 0 incidencias. Mutación (bloque perdido, ganador cambiado, estado corrupto): 3/3 detectadas.
+- Límites (incluidos en la salida): sólo se ramifican decisiones de una elección (no las de selección múltiple); la cola de cada rama es aleatoria (anchura exhaustiva, profundidad muestreada).

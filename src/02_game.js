@@ -113,12 +113,12 @@ class Game{
   orientsOf(b){return Object.keys(BTYPE[b.type].or)}
   // ---------- marcadores ----------
   adjFatigue(d,why){
-    const old=this.fatigue;this.fatigue=Math.max(0,this.fatigue+d);
+    const old=this.fatigue;this.fatigue=Math.min(9,Math.max(0,this.fatigue+d));
     if(this.fatigue!==old)this.say(`Fatiga soviética ${old}→${this.fatigue}${why?' ('+why+')':''}`);
     if(this.fatigue>=9)this.end(I,'Fatiga soviética 9');
   }
   adjControl(d,why){
-    const old=this.control;this.control=Math.max(0,this.control+d);
+    const old=this.control;this.control=Math.min(9,Math.max(0,this.control+d));
     if(this.control!==old)this.say(`Control soviético ${old}→${this.control}${why?' ('+why+')':''}`);
     if(this.control>=9)this.end(S,'Control soviético 9');
   }
