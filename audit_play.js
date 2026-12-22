@@ -35,7 +35,7 @@ function instrument(g,seed){
   // 2) Ginebra: recálculo independiente de deltas
   const og=g.genevaTalks.bind(g);
   g.genevaTalks=async function(side){
-    const f0=g.fatigue,c0=g.control,n0=g.geneva;const rus0=g.russianCard?(1+g.russianExtra.length)*((CIT.every(c=>ctl(g,c)!==I)&&SSR.every(a=>ctl(g,a)!==I))?1:0):0;
+    const f0=g.fatigue,c0=g.control,n0=g.geneva;const rus0=g.russianCard?1*((CIT.every(c=>ctl(g,c)!==I)&&SSR.every(a=>ctl(g,a)!==I))?1:0):0;
     // lo que hace el paso 1 (rumores) afecta a hw? no (rumores no son bloques de combate para control de SSR salvo irum). Calculamos tras el paso 1 con el estado vivo
     const exp={};
     const og1=g.adjControl.bind(g),og2=g.adjFatigue.bind(g);let dc=0,df=0,first=true;

@@ -194,6 +194,8 @@ Game.prototype.moveGroup=async function(side,grp,origin){
     this.attackFrom[to]=this.attackFrom[to]||new Set();this.attackFrom[to].add(from);
     if(side===I&&isIntl(from,to)){this.intlGroups.push({ids:ids.slice(),area:to})}
     this.say(`Grupo de ${grp.length} bloque(s) se mueve a ${AREA[to].name}`);
+    // 4.0: «tan pronto como» los insurgentes controlan Kabul la partida termina, aun a mitad de la activación; si en el área hay enemigos aún no hay control (primero el combate/arrollamiento)
+    if(!this.blocksIn(to,other(side)).length)this.checkInstant();
     if(o.mode==='overrun'){
       await this.doOverrun(side,grp,to,o);
       this.checkInstant();

@@ -32,7 +32,7 @@ async def main():
             allk=set()
             for fn in glob.glob('/home/claude/bt/src/*.js'):allk|=set(re.findall(r"ask\((?:S|I|side|opp|s|def|att|loser|winner|other\(side\)),'([a-z_0-9A-Z]+)'",open(fn).read()))
             unseen=sorted(allk-set(tot))
-            OTRO={'art_lash':'audit_play.js (reposición 8.6.4)','cia_elim':'audit_react.js','react_cia':'audit_react.js / audit_cards.js','react_identity':'audit_react.js','react_media':'audit_react.js','react_warlords':'audit_react.js','warlord_place':'audit_react.js','warriors_target':'audit_react.js / audit_oracles3.js'}
+            OTRO={'art_lash':'audit_play.js (reposición 8.6.4)','cia_elim':'audit_react.js','react_cia':'audit_react.js / audit_cards.js','react_cia_air':'audit_react.js','react_ebp':'audit_react.js','react_russian':'audit_react.js','react_landmines':'audit_react.js','react_identity_c':'audit_react.js','spetsnaz_dest':'audit_react.js','react_identity':'audit_react.js','react_media':'audit_react.js','react_warlords':'audit_react.js','warlord_place':'audit_react.js','warriors_target':'audit_react.js / audit_oracles3.js'}
             for k in unseen:
                 if k not in OTRO:print('FALLO tipo de decisión sin cobertura en ninguna auditoría:',k);bad+=1
                 else:print('  (límite documentado) '+k+' no aparece en estas partidas; lo verifica',OTRO[k])

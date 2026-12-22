@@ -203,8 +203,9 @@ Game.prototype.sa_warlords=async function(){
   const cand=this.blocksIn(a,I).filter(b=>!BTYPE[b.type].rumor&&b.type!=='war'&&!(b.type==='art'&&b.orient==='dis'));
   const art2=this.pool(I,['art']);
   // «remove a non-Rumors block from the same area»: también una Artillería (vuelve a la reserva y puede ser la que se coloque); no el Fortín ni una Artillería ya desordenada (no cambiaría nada)
-  if(cand.length&&(art2.length||cand.some(b=>b.type==='art'))){
-    const o=[{k:'no',label:'No sustituir ningún bloque'},...this.dedupe(cand).map(g=>({k:g.blocks[0].id,block:g.blocks[0].id,label:'Retirar '+BTYPE[g.blocks[0].type].name+' ('+ORI_NAME[g.blocks[0].orient]+') y colocar otra Artillería'}))];
+  const cand2=art2.length?cand:cand.filter(b=>b.type==='art'); // sin Artillería en reserva sólo se puede retirar una Artillería (vuelve a la reserva y se recoloca)
+  if(cand2.length){
+    const o=[{k:'no',label:'No sustituir ningún bloque'},...this.dedupe(cand2).map(g=>({k:g.blocks[0].id,block:g.blocks[0].id,label:'Retirar '+BTYPE[g.blocks[0].type].name+' ('+ORI_NAME[g.blocks[0].orient]+') y colocar otra Artillería'}))];
     const j=await this.ask(I,'warlords_extra',o,{force:1});
     if(o[j].k!=='no'){this.moveBlock(o[j].block,'pool');this.blocks[o[j].block].orient='mob';const x=this.pool(I,['art'])[0];this.moveBlock(x.id,a);x.orient='dis';this.say('Otra Artillería capturada sustituye a un bloque (sin revelar)')}
   }

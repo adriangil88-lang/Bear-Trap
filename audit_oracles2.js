@@ -264,7 +264,7 @@ module.exports=function install(g,seed,F,issue,ctl){
       else if(nt)issue(seed,'carta-normativo','Pueblo ofrecido sin haber');
       const wm=R.find(r=>r.kind==='react_media');if(!!wm!==(towns.length>0&&P.mediaHeld))issue(seed,'carta-normativo','Medios occidentales '+(wm?'ofrecida':'no ofrecida')+' incorrectamente');
       const op=R.find(r=>r.kind==='normative_opt');if(!op||!same(op.ks,['A','B']))issue(seed,'carta-normativo','opciones A/B');
-      else if(op.ch.k==='A'){const n=P.fire;const cand=Object.values(g.blocks).filter(b=>b.side===I&&AREA[P.snap[b.id][0]]&&afg(P.snap[b.id][0])&&P.snap[b.id][1]!=='dis'&&b.type!=='war').length;
+      else if(op.ch.k==='A'){const n=P.fire; /* Rumores y Fortaleza no tienen orientación Desordenada: no pueden desordenarse (3.1) */const cand=Object.values(g.blocks).filter(b=>b.side===I&&AREA[P.snap[b.id][0]]&&afg(P.snap[b.id][0])&&P.snap[b.id][1]!=='dis'&&BTYPE[b.type].or.dis!==undefined).length;
         const want=Math.min(n,cand);const dis=diff(P.snap).filter(x=>x.b.side===I&&x.b.orient==='dis').length;
         if(dis!==want)issue(seed,'carta-normativo','desordenados '+dis+' esperado '+want+' (fuego '+n+', candidatos '+cand+')');
         if(!g.again)issue(seed,'carta-normativo','sin turno extra')}
@@ -273,7 +273,10 @@ module.exports=function install(g,seed,F,issue,ctl){
         for(const {b,from} of diff(P.snap)){if(b.side!==S||b.orient!=='fire'||from[1]==='dis'||!BTYPE[b.type].or.fire)issue(seed,'carta-normativo','cambio inesperado en B: '+b.type+' '+from[1]+'→'+b.orient)}}},
     spetsnaz(P,G,R){const t=R.find(r=>r.kind==='spetsnaz_place');
             // control previo: se calcula con el bloque ya colocado; comparamos con el estado previo guardado
-      const expPre=AREAS.filter(a=>(afg(a)||kindOf(a)==='ssr'||kindOf(a)==='hq')&&P.ctl[a]!==I);
+      // «Retira el Spetsnaz, si está en juego. Después colócalo…»: el control se calcula SIN el Spetsnaz (un Pueblo que sólo ocupaba él pasa a ser insurgente)
+      const ctlSinZ=a=>{const ids=Object.keys(P.snap).filter(i=>P.snap[i][0]===a&&g.blocks[i].type!=='spz');const sv=ids.some(i=>g.blocks[i].side===S),iv=ids.some(i=>g.blocks[i].side===I),k=kindOf(a);
+        if(k==='city'||k==='ssr')return iv?I:S;if(k==='hq')return S;if(k==='town'&&!g.dev[a])return sv?S:I;return sv?S:(iv?I:null)};
+      const expPre=AREAS.filter(a=>(afg(a)||kindOf(a)==='ssr'||kindOf(a)==='hq')&&ctlSinZ(a)!==I);
       if(t){if(!same(t.ks,expPre))issue(seed,'carta-spetsnaz','destinos '+t.ks.filter(x=>!expPre.includes(x))+' sobran / faltan '+expPre.filter(x=>!t.ks.includes(x)));
         const z=g.find('spz')[0];if(z.loc!==t.ch.area)issue(seed,'carta-spetsnaz','Spetsnaz no está en el destino');
         if(!g.again)issue(seed,'carta-spetsnaz','sin turno inmediato extra')}},
@@ -327,8 +330,8 @@ module.exports=function install(g,seed,F,issue,ctl){
       const wantArt=Math.min(artAvail,1)+(removed?1:0);
       if(placed.length!==Math.min(artAvail,wantArt))issue(seed,'carta-señores','Artillería colocada '+placed.length+' esperada '+wantArt);
       for(const {b} of placed)if(b.loc!==w||b.orient!=='dis')issue(seed,'carta-señores','Artillería mal colocada');
-      if(ex){const c=Object.values(g.blocks).filter(b=>P.snap[b.id][0]===w&&b.side===I&&!BTYPE[b.type].rumor&&b.type!=='war'&&b.type!=='art').length;
-        if(c===0)issue(seed,'carta-señores','ofrece sustituir sin bloques');if(Math.min(artAvail-1,99)<1)issue(seed,'carta-señores','ofrece 2ª Artillería sin reserva')}},
+      if(ex){const c=Object.values(g.blocks).filter(b=>P.snap[b.id][0]===w&&b.side===I&&!BTYPE[b.type].rumor&&b.type!=='war'&&!(b.type==='art'&&P.snap[b.id][1]==='dis')).length; /* la carta admite quitar «un bloque insurgente no Rumores», también Artillería capturada (no Desordenada: sería no-op) */
+        if(c===0)issue(seed,'carta-señores','ofrece sustituir sin bloques');if(artAvail-1<1&&!Object.values(g.blocks).some(b=>P.snap[b.id][0]===w&&b.type==='art'&&P.snap[b.id][1]!=='dis'))issue(seed,'carta-señores','ofrece 2ª Artillería sin reserva')}},
     lion(P,G,R){const placed=diff(P.snap).filter(x=>x.from[0]==='pool'&&x.b.loc==='panjshir'&&BTYPE[x.b.type].muj);
       if(P.mujPool>0&&placed.length!==1)issue(seed,'carta-león','Muyahidín en el Panjshir '+placed.length);if(placed[0]&&placed[0].b.orient!=='dis')issue(seed,'carta-león','Muyahidín no Desordenado');
       const o=R.find(r=>r.kind==='lion_opt');if(!o)return;
