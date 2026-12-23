@@ -1,0 +1,5290 @@
+{
+"version": 1,
+"fuente": "BearTrap_Rulebook_WEB1.pdf págs. 1-16",
+"frases": [
+{
+"n": 0,
+"sec": "0",
+"pag": 1,
+"h": "866dd4e8960b",
+"ini": "The Soviet-Afghan War | 1979-1989",
+"estado": "no_normativa"
+},
+{
+"n": 1,
+"sec": "0",
+"pag": 1,
+"h": "9458d6c0e0e9",
+"ini": "GMT Games, LLC • P.O.",
+"estado": "no_normativa"
+},
+{
+"n": 2,
+"sec": "0",
+"pag": 1,
+"h": "cd2757abc629",
+"ini": "Box 1308, Hanford, CA 93232-1308 •",
+"estado": "no_normativa"
+},
+{
+"n": 3,
+"sec": "0",
+"pag": 2,
+"h": "ba88a27536e4",
+"ini": "2 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 4,
+"sec": "1.0",
+"pag": 2,
+"h": "ac0f9b92cbc5",
+"ini": "Bear Trap is a 2-player game",
+"estado": "no_normativa"
+},
+{
+"n": 5,
+"sec": "1.0",
+"pag": 2,
+"h": "cda013e81a57",
+"ini": "One player takes command of the",
+"estado": "no_normativa"
+},
+{
+"n": 6,
+"sec": "1.0",
+"pag": 2,
+"h": "963303e7bf7a",
+"ini": "The other player takes command of",
+"estado": "no_normativa"
+},
+{
+"n": 7,
+"sec": "1.0",
+"pag": 2,
+"h": "418b8dba1338",
+"ini": "The Soviet player seeks to prop",
+"estado": "no_normativa"
+},
+{
+"n": 8,
+"sec": "1.0",
+"pag": 2,
+"h": "9dcc0183d195",
+"ini": "Players will take turns activating blocks,",
+"estado": "no_normativa"
+},
+{
+"n": 9,
+"sec": "1.0",
+"pag": 2,
+"h": "9f1f72cffd2a",
+"ini": "Play is interrupted periodically by a",
+"estado": "no_normativa"
+},
+{
+"n": 10,
+"sec": "1.0",
+"pag": 2,
+"h": "99620eb0dd74",
+"ini": "Victory is achieved by a comparison",
+"estado": "no_normativa"
+},
+{
+"n": 11,
+"sec": "1.0",
+"pag": 2,
+"h": "2917ca856451",
+"ini": "New players may wish to start",
+"estado": "no_normativa"
+},
+{
+"n": 12,
+"sec": "1.0",
+"pag": 2,
+"h": "d364b10cee1b",
+"ini": "2.0 GAME COMPONENTS • A 22”",
+"estado": "no_normativa"
+},
+{
+"n": 13,
+"sec": "1.0",
+"pag": 2,
+"h": "6d1ac8709fbb",
+"ini": "Cover image: Mujahideen in Kunar, Afghanistan",
+"estado": "no_normativa"
+},
+{
+"n": 14,
+"sec": "1.0",
+"pag": 2,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 15,
+"sec": "2.1",
+"pag": 2,
+"h": "7a20a42dd656",
+"ini": "The wooden blocks represent the forces",
+"estado": "no_normativa"
+},
+{
+"n": 16,
+"sec": "2.1",
+"pag": 2,
+"h": "88abce84e243",
+"ini": "Before your first game, you must",
+"estado": "no_normativa"
+},
+{
+"n": 17,
+"sec": "2.1",
+"pag": 2,
+"h": "6d1dd6b698bd",
+"ini": "A sticker is only ever applied",
+"estado": "no_normativa"
+},
+{
+"n": 18,
+"sec": "2.1",
+"pag": 2,
+"h": "bdb29eda26d0",
+"ini": "Apply the following stickers to one",
+"estado": "no_normativa"
+},
+{
+"n": 19,
+"sec": "2.1",
+"pag": 2,
+"h": "7f9f967e8d0a",
+"ini": "And apply the following stickers to",
+"estado": "no_normativa"
+},
+{
+"n": 20,
+"sec": "2.1",
+"pag": 2,
+"h": "8e9810781ab1",
+"ini": "Blocks on the board should usually",
+"estado": "no_normativa"
+},
+{
+"n": 21,
+"sec": "2.1",
+"pag": 2,
+"h": "8661ab6502ed",
+"ini": "The Soviet player controls the Soviet",
+"estado": "no_normativa"
+},
+{
+"n": 22,
+"sec": "2.1",
+"pag": 2,
+"h": "939513f3c851",
+"ini": "The Spetsnaz is a special block",
+"estado": "no_normativa"
+},
+{
+"n": 23,
+"sec": "2.1",
+"pag": 2,
+"h": "196cbcce8dad",
+"ini": "The Insurgent player controls the Lashkar",
+"estado": "no_normativa"
+},
+{
+"n": 24,
+"sec": "2.1",
+"pag": 2,
+"h": "4798919a88eb",
+"ini": "They also control one static Warlord",
+"estado": "no_normativa"
+},
+{
+"n": 25,
+"sec": "2.1",
+"pag": 3,
+"h": "51caa0d575b6",
+"ini": "3 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 26,
+"sec": "2.1",
+"pag": 3,
+"h": "868911e5c5fe",
+"ini": "Design Note: Each block represents a",
+"estado": "no_normativa"
+},
+{
+"n": 27,
+"sec": "2.1",
+"pag": 3,
+"h": "c9c76fb04793",
+"ini": "For instance, each Afghan Mujahideen block",
+"estado": "no_normativa"
+},
+{
+"n": 28,
+"sec": "2.1",
+"pag": 3,
+"h": "9f68cd5f5a64",
+"ini": "However, this should just be taken",
+"estado": "no_normativa"
+},
+{
+"n": 29,
+"sec": "2.1",
+"pag": 3,
+"h": "b7486feb99a7",
+"ini": "Shia Mujahideen mainly represent fighters associated",
+"estado": "no_normativa"
+},
+{
+"n": 30,
+"sec": "2.1",
+"pag": 3,
+"h": "a6bd229d9215",
+"ini": "While Afghanistan is principally Sunni Muslim,",
+"estado": "no_normativa"
+},
+{
+"n": 31,
+"sec": "2.1",
+"pag": 3,
+"h": "8fbabbd1629a",
+"ini": "Some Shia Mujahideen blocks can also",
+"estado": "no_normativa"
+},
+{
+"n": 32,
+"sec": "2.1",
+"pag": 3,
+"h": "067b8bb1d49c",
+"ini": "Both players also have Rumors blocks,",
+"estado": "cubierta",
+"pruebas": [
+"T:Rumores: soviético se mueve como Blindado y vuelve a la sede si se retira"
+]
+},
+{
+"n": 33,
+"sec": "2.1",
+"pag": 3,
+"h": "e072d6e26bd1",
+"ini": "They must be immediately removed from",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores",
+"T:Rumores: soviético se mueve como Blindado y vuelve a la sede si se retira"
+]
+},
+{
+"n": 34,
+"sec": "2.1",
+"pag": 3,
+"h": "c1127b218d4c",
+"ini": "The Soviet Rumors block starts the",
+"estado": "cubierta",
+"pruebas": [
+"T:Rumores: soviético se mueve como Blindado y vuelve a la sede si se retira"
+]
+},
+{
+"n": 35,
+"sec": "2.1",
+"pag": 3,
+"h": "8f1d2db029ee",
+"ini": "Design Note: The Rumors blocks add",
+"estado": "no_normativa"
+},
+{
+"n": 36,
+"sec": "2.1",
+"pag": 3,
+"h": "59c560773d2a",
+"ini": "In this way, Rumors blocks further",
+"estado": "no_normativa"
+},
+{
+"n": 37,
+"sec": "2.1",
+"pag": 3,
+"h": "cfde907dbd8e",
+"ini": "See section 3.1 below for more",
+"estado": "no_normativa"
+},
+{
+"n": 38,
+"sec": "2.1",
+"pag": 3,
+"h": "5b9664b994bd",
+"ini": "All blocks, whenever removed or eliminated",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 39,
+"sec": "2.1",
+"pag": 3,
+"h": "00e41bbd3f4a",
+"ini": "A block must be revealed to",
+"estado": "cubierta",
+"pruebas": [
+"L"
+]
+},
+{
+"n": 40,
+"sec": "2.1",
+"pag": 3,
+"h": "60f3734e9b8d",
+"ini": "Which blocks, and how many of",
+"estado": "cubierta",
+"pruebas": [
+"L"
+]
+},
+{
+"n": 41,
+"sec": "2.2",
+"pag": 3,
+"h": "86b65e08bb74",
+"ini": "Each player has their own deck",
+"estado": "cubierta",
+"pruebas": [
+"T:Mazos estándar: S 33 (15 DRAF, 7 ARM, 10 INF, 1 KhAD); I 31 (12/8/8/3)"
+]
+},
+{
+"n": 42,
+"sec": "2.2",
+"pag": 3,
+"h": "240b382a248e",
+"ini": "i. to activate areas on your",
+"estado": "cubierta",
+"pruebas": [
+"T:Cartas de cualquier tipo sirven para activar (sólo cuentan en número)",
+"T:Marcha forzada +1, una vez por grupo",
+"T:Compromiso con cartas coincidentes",
+"T:Resupply soviético"
+]
+},
+{
+"n": 43,
+"sec": "2.2",
+"pag": 3,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 44,
+"sec": "2.2",
+"pag": 3,
+"h": "641330aed7de",
+"ini": "All discarded and played cards are",
+"estado": "cubierta",
+"pruebas": [
+"T:Cartas de cualquier tipo sirven para activar (sólo cuentan en número)",
+"T:Marcha forzada +1, una vez por grupo",
+"T:Compromiso con cartas coincidentes",
+"T:Resupply soviético"
+]
+},
+{
+"n": 45,
+"sec": "2.2",
+"pag": 3,
+"h": "37f720efefc9",
+"ini": "A player may look through their",
+"estado": "cubierta",
+"pruebas": [
+"T:Cartas jugadas y descartadas son públicas (descartes visibles en el estado)"
+]
+},
+{
+"n": 46,
+"sec": "2.2",
+"pag": 3,
+"h": "6acd78d8b2f0",
+"ini": "Design Note: Cards are used in",
+"estado": "no_normativa"
+},
+{
+"n": 47,
+"sec": "2.2",
+"pag": 3,
+"h": "f7d8dbeebe91",
+"ini": "The way players must manage their",
+"estado": "no_normativa"
+},
+{
+"n": 48,
+"sec": "2.2",
+"pag": 3,
+"h": "1ac43e6ac851",
+"ini": "The greater the number of cards",
+"estado": "no_normativa"
+},
+{
+"n": 49,
+"sec": "2.2.1",
+"pag": 3,
+"h": "107848717ca1",
+"ini": "The Soviets have 33 standard cards",
+"estado": "cubierta",
+"pruebas": [
+"T:Mazos estándar: S 33 (15 DRAF, 7 ARM, 10 INF, 1 KhAD); I 31 (12/8/8/3)"
+]
+},
+{
+"n": 50,
+"sec": "2.2.1",
+"pag": 3,
+"h": "30f1cd43219c",
+"ini": "Each player will add all these",
+"estado": "cubierta",
+"pruebas": [
+"T:Mazos estándar: S 33 (15 DRAF, 7 ARM, 10 INF, 1 KhAD); I 31 (12/8/8/3)"
+]
+},
+{
+"n": 51,
+"sec": "2.2.1",
+"pag": 3,
+"h": "5af83e4716a6",
+"ini": "Each card contains a summary of",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 52,
+"sec": "2.2.1",
+"pag": 3,
+"h": "f3c2d3da3823",
+"ini": "Fire Support 3 Disordered 1",
+"estado": "no_normativa"
+},
+{
+"n": 53,
+"sec": "2.2.1",
+"pag": 3,
+"h": "5d391267187b",
+"ini": "IF only Armor in group: +1",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 54,
+"sec": "2.2.1",
+"pag": 3,
+"h": "52e26d0aaa2a",
+"ini": "IF eliminated: Soviet Fatigue not increased",
+"estado": "cubierta",
+"pruebas": [
+"D:Categorías de bajas"
+]
+},
+{
+"n": 55,
+"sec": "2.2.1",
+"pag": 3,
+"h": "eac4891c5287",
+"ini": "Cannot be targeted by ‘Defectors’ Each",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 56,
+"sec": "2.2.1",
+"pag": 3,
+"h": "7fd13deac029",
+"ini": "Examples of some Soviet standard cards",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 57,
+"sec": "2.2.1",
+"pag": 3,
+"h": "819956165909",
+"ini": "Ambush 1 * Disordered 1",
+"estado": "no_normativa"
+},
+{
+"n": 58,
+"sec": "2.2.1",
+"pag": 3,
+"h": "f9d4c6c48245",
+"ini": "Ambush 2 3 Disordered 1",
+"estado": "no_normativa"
+},
+{
+"n": 59,
+"sec": "2.2.1",
+"pag": 3,
+"h": "deb448641e28",
+"ini": "*: Every pair of Ambushing Lashkar",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 60,
+"sec": "2.2.1",
+"pag": 3,
+"h": "ff1ed09cc3e8",
+"ini": "IF Ambushing over a Difficult border,",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 61,
+"sec": "2.2.1",
+"pag": 3,
+"h": "579fe6dc8ab9",
+"ini": "Examples of some Insurgent standard cards",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 62,
+"sec": "2.2.1",
+"pag": 4,
+"h": "daccbd85f5e3",
+"ini": "4 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 63,
+"sec": "2.2.2",
+"pag": 4,
+"h": "7430045d3f0a",
+"ini": "Each player also has one pair",
+"estado": "no_normativa"
+},
+{
+"n": 64,
+"sec": "2.2.2",
+"pag": 4,
+"h": "d188fba9e2c2",
+"ini": "Each player will start with one",
+"estado": "no_normativa"
+},
+{
+"n": 65,
+"sec": "2.2.2",
+"pag": 4,
+"h": "603308c539e5",
+"ini": "An emphasis on honor, revenge, and",
+"estado": "no_normativa"
+},
+{
+"n": 66,
+"sec": "2.2.2",
+"pag": 4,
+"h": "b220b7cce269",
+"ini": "Najibullah’s Policy of National Reconciliation and",
+"estado": "no_normativa"
+},
+{
+"n": 67,
+"sec": "2.2.2",
+"pag": 4,
+"h": "d0c98f46b909",
+"ini": "REACTION Play in response to Hearts",
+"estado": "no_normativa"
+},
+{
+"n": 68,
+"sec": "2.2.2",
+"pag": 4,
+"h": "573b115a18e1",
+"ini": "You may then set any number",
+"estado": "no_normativa"
+},
+{
+"n": 69,
+"sec": "2.2.2",
+"pag": 4,
+"h": "c86c847602b6",
+"ini": "ACTION Reveal and remove 1 Soviet",
+"estado": "no_normativa"
+},
+{
+"n": 70,
+"sec": "2.2.2",
+"pag": 4,
+"h": "3806655dd1e3",
+"ini": "REACTION Play after a combat is",
+"estado": "no_normativa"
+},
+{
+"n": 71,
+"sec": "2.2.2",
+"pag": 4,
+"h": "3a4697ed36f5",
+"ini": "Examples of an Insurgent and Soviet",
+"estado": "no_normativa"
+},
+{
+"n": 72,
+"sec": "2.3",
+"pag": 4,
+"h": "95d18b14e2cf",
+"ini": "The game board features a map",
+"estado": "no_normativa"
+},
+{
+"n": 73,
+"sec": "2.3",
+"pag": 4,
+"h": "7ab62e2b98e9",
+"ini": "The board also features three tracks",
+"estado": "no_normativa"
+},
+{
+"n": 74,
+"sec": "2.3.1",
+"pag": 4,
+"h": "f838f5889f23",
+"ini": "The map is divided into irregular-shaped",
+"estado": "cubierta",
+"pruebas": [
+"T:Zonas: URSS sin DRAF; HQ sólo soviéticos; Irán/Paquistán sólo insurgentes"
+]
+},
+{
+"n": 75,
+"sec": "2.3.1",
+"pag": 4,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 76,
+"sec": "2.3.1",
+"pag": 4,
+"h": "ad1722fc6698",
+"ini": "• The four SSR areas (Turkmen",
+"estado": "cubierta",
+"pruebas": [
+"T:Zonas: URSS sin DRAF; HQ sólo soviéticos; Irán/Paquistán sólo insurgentes"
+]
+},
+{
+"n": 77,
+"sec": "2.3.1",
+"pag": 4,
+"h": "220aae6fe05a",
+"ini": "• The Turkestan Military HQ and",
+"estado": "cubierta",
+"pruebas": [
+"T:Zonas: URSS sin DRAF; HQ sólo soviéticos; Irán/Paquistán sólo insurgentes"
+]
+},
+{
+"n": 78,
+"sec": "2.3.2",
+"pag": 4,
+"h": "211b2a06b743",
+"ini": "Areas sharing a border are adjacent.",
+"estado": "no_normativa"
+},
+{
+"n": 79,
+"sec": "2.3.2",
+"pag": 4,
+"h": "babd6ab582ed",
+"ini": "The borders between areas denote the",
+"estado": "no_normativa"
+},
+{
+"n": 80,
+"sec": "2.3.2",
+"pag": 4,
+"h": "4d9374680574",
+"ini": "These borders represent local minor roads",
+"estado": "cubierta",
+"pruebas": [
+"T:Sólo blindados +1 (no por Difícil); Difícil −1 salvo 1 bloque/sólo Lashkar"
+]
+},
+{
+"n": 81,
+"sec": "2.3.2",
+"pag": 4,
+"h": "ac1448215f93",
+"ini": "These borders represent a variety of",
+"estado": "cubierta",
+"pruebas": [
+"T:Sólo autopista: +1 insurgente, +2 soviético; entre SSR no cuenta para insurgentes"
+]
+},
+{
+"n": 82,
+"sec": "2.3.2",
+"pag": 4,
+"h": "085c2fb02819",
+"ini": "Note that the thick gray Highway",
+"estado": "cubierta",
+"pruebas": [
+"T:Sin movimiento directo entre Irán, Paquistán o SSR"
+]
+},
+{
+"n": 83,
+"sec": "2.3.2",
+"pag": 4,
+"h": "19bcc1a5a12b",
+"ini": "Blocks may never move between these",
+"estado": "cubierta",
+"pruebas": [
+"T:Sin movimiento directo entre Irán, Paquistán o SSR"
+]
+},
+{
+"n": 84,
+"sec": "2.3.3",
+"pag": 4,
+"h": "27cf0a1756d3",
+"ini": "There are several other features marked",
+"estado": "no_normativa"
+},
+{
+"n": 85,
+"sec": "2.3.3",
+"pag": 4,
+"h": "36b2b55d5f59",
+"ini": "Cities serve as Soviet strong- holds",
+"estado": "cubierta",
+"pruebas": [
+"T:Muerte súbita: Kabul insurgente o Afganistán sin insurgentes"
+]
+},
+{
+"n": 86,
+"sec": "2.3.3",
+"pag": 4,
+"h": "f09c5c540633",
+"ini": "Towns serve as recruitment grounds for",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply insurgente: Lashkar y Rumores",
+"T:Ginebra: +4 Control con autopista conectada; si no, −1",
+"T:Ginebra: highwayConnected exige ciudades soviéticas y autopista libre"
+]
+},
+{
+"n": 87,
+"sec": "2.3.3",
+"pag": 4,
+"h": "8eb0b8d67a58",
+"ini": "These allow fast movement between the",
+"estado": "no_normativa"
+},
+{
+"n": 88,
+"sec": "2.3.3",
+"pag": 4,
+"h": "ef29c65f638e",
+"ini": "These areas otherwise have no additional",
+"estado": "no_normativa"
+},
+{
+"n": 89,
+"sec": "2.3.3",
+"pag": 5,
+"h": "82c01a93cc1b",
+"ini": "5 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 90,
+"sec": "2.3.4",
+"pag": 5,
+"h": "7331f08a5d1b",
+"ini": "Three numbered tracks on the left",
+"estado": "cubierta",
+"pruebas": [
+"T:Marcadores: límites 0–?; Control/Fatiga",
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 91,
+"sec": "2.3.5",
+"pag": 5,
+"h": "e53122391f88",
+"ini": "Six holding boxes along the right",
+"estado": "cubierta",
+"pruebas": [
+"D:2.3.5"
+]
+},
+{
+"n": 92,
+"sec": "2.3.5",
+"pag": 5,
+"h": "197eef79401d",
+"ini": "Simply place the blocks in an",
+"estado": "cubierta",
+"pruebas": [
+"D:2.3.5"
+]
+},
+{
+"n": 93,
+"sec": "2.3.5",
+"pag": 5,
+"h": "4720da39bd96",
+"ini": "Three holding boxes correspond to the",
+"estado": "cubierta",
+"pruebas": [
+"D:2.3.5"
+]
+},
+{
+"n": 94,
+"sec": "2.4",
+"pag": 5,
+"h": "c8c3e11aeb86",
+"ini": "Several counters are used to mark",
+"estado": "no_normativa"
+},
+{
+"n": 95,
+"sec": "2.4",
+"pag": 5,
+"h": "3867c1eab6b9",
+"ini": "In addition to those listed here,",
+"estado": "no_normativa"
+},
+{
+"n": 96,
+"sec": "2.4.1",
+"pag": 5,
+"h": "1b50e7609b12",
+"ini": "Each player has a counter used",
+"estado": "no_normativa"
+},
+{
+"n": 97,
+"sec": "2.4.1",
+"pag": 5,
+"h": "269009d71de3",
+"ini": "Both Impact counters can be flipped",
+"estado": "cubierta",
+"pruebas": [
+"T:Marcadores: límites 0–?; Control/Fatiga"
+]
+},
+{
+"n": 98,
+"sec": "2.4.1",
+"pag": 5,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 99,
+"sec": "2.4.2",
+"pag": 5,
+"h": "7042e854cb21",
+"ini": "Ten Devastation counters are used in",
+"estado": "cubierta",
+"pruebas": [
+"T:Devastación: un Pueblo devastado ya no es Pueblo"
+]
+},
+{
+"n": 100,
+"sec": "2.4.2",
+"pag": 5,
+"h": "d98bf43b9d15",
+"ini": "An area marked by a Devastation",
+"estado": "cubierta",
+"pruebas": [
+"T:Devastación: un Pueblo devastado ya no es Pueblo",
+"T:Pakistán: +1 por devastación en cada área",
+"T:Resupply insurgente: Lashkar y Rumores"
+]
+},
+{
+"n": 101,
+"sec": "2.4.3",
+"pag": 5,
+"h": "421867d7387f",
+"ini": "These counters are used on the",
+"estado": "cubierta",
+"pruebas": [
+"T:Marcadores: límites 0–?; Control/Fatiga",
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 102,
+"sec": "2.4.3",
+"pag": 5,
+"h": "8913878eea16",
+"ini": "Control Soviet Control 2.4.4 Geneva Talks",
+"estado": "cubierta",
+"pruebas": [
+"T:Marcadores: límites 0–?; Control/Fatiga",
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 103,
+"sec": "2.4.3",
+"pag": 5,
+"h": "6508f2463fbd",
+"ini": "This counter is is used on",
+"estado": "cubierta",
+"pruebas": [
+"T:Marcadores: límites 0–?; Control/Fatiga",
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 104,
+"sec": "2.4.3",
+"pag": 5,
+"h": "b8b08b8e76bd",
+"ini": "The game ends when the seventh",
+"estado": "cubierta",
+"pruebas": [
+"T:Marcadores: límites 0–?; Control/Fatiga",
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 105,
+"sec": "2.4.5",
+"pag": 5,
+"h": "4c06ebd51974",
+"ini": "A Resupply counter in each player",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply nunca dos veces seguidas"
+]
+},
+{
+"n": 106,
+"sec": "2.4.5",
+"pag": 5,
+"h": "b25bd5563f91",
+"ini": "Place the counter on or near",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply nunca dos veces seguidas"
+]
+},
+{
+"n": 107,
+"sec": "2.4.6",
+"pag": 5,
+"h": "d3fd54670561",
+"ini": "Six double-sided Activation counters can be",
+"estado": "cubierta",
+"pruebas": [
+"T:Activación: cuántas áreas"
+]
+},
+{
+"n": 108,
+"sec": "2.4.6",
+"pag": 6,
+"h": "3ffcbea7ae66",
+"ini": "6 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 109,
+"sec": "3.0",
+"pag": 6,
+"h": "fa270bda04e0",
+"ini": "Several key concepts relating to blocks",
+"estado": "no_normativa"
+},
+{
+"n": 110,
+"sec": "3.1",
+"pag": 6,
+"h": "e3ab578d54e5",
+"ini": "Blocks should always be placed upright",
+"estado": "no_normativa"
+},
+{
+"n": 111,
+"sec": "3.1",
+"pag": 6,
+"h": "dd0e851803a6",
+"ini": "The use and impact value of",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques",
+"T:Activar: el bloque pasa a Movilizado al moverse"
+]
+},
+{
+"n": 112,
+"sec": "3.1",
+"pag": 6,
+"h": "defe9d26906b",
+"ini": "Blocks always become mobilized when activated",
+"estado": "cubierta",
+"pruebas": [
+"T:Activar: el bloque pasa a Movilizado al moverse",
+"T:Tras mover el bloque queda Movilizado",
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques",
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
+]
+},
+{
+"n": 113,
+"sec": "3.1",
+"pag": 6,
+"h": "d959d8ddd2de",
+"ini": "Fire Support may be used in",
+"estado": "cubierta",
+"pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente",
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 114,
+"sec": "3.1",
+"pag": 6,
+"h": "42ba9d51564f",
+"ini": "Ambush may be used in an",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 115,
+"sec": "3.1",
+"pag": 6,
+"h": "5afc5f6f1b2a",
+"ini": "Note that Lashkar Forces and both",
+"estado": "cubierta",
+"pruebas": [
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4",
+"T:Lashkar emboscada: cada par aporta 3",
+"T:Desordenados no se activan; bloque una vez"
+]
+},
+{
+"n": 116,
+"sec": "3.1",
+"pag": 6,
+"h": "39469803dc03",
+"ini": "Blocks typically become Disordered after being",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply soviético",
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
+]
+},
+{
+"n": 117,
+"sec": "3.1",
+"pag": 6,
+"h": "95c1563a458d",
+"ini": "The current orientation of both of",
+"estado": "no_normativa"
+},
+{
+"n": 118,
+"sec": "3.1.1",
+"pag": 6,
+"h": "375ae603467f",
+"ini": "Each player has one (Soviet) or",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética",
+"T:Preparación insurgente"
+]
+},
+{
+"n": 119,
+"sec": "3.1.1",
+"pag": 6,
+"h": "66c69deb5301",
+"ini": "The orientation of a Rumors block",
+"estado": "no_normativa"
+},
+{
+"n": 120,
+"sec": "3.1.1",
+"pag": 6,
+"h": "e881529c6465",
+"ini": "For the purposes of movement only,",
+"estado": "cubierta",
+"pruebas": [
+"T:Rumores: soviético se mueve como Blindado y vuelve a la sede si se retira"
+]
+},
+{
+"n": 121,
+"sec": "3.1.1",
+"pag": 6,
+"h": "d2742da5f30a",
+"ini": "If the Soviet Rumors block is",
+"estado": "cubierta",
+"pruebas": [
+"T:Rumores: soviético se mueve como Blindado y vuelve a la sede si se retira"
+]
+},
+{
+"n": 122,
+"sec": "3.1.1",
+"pag": 6,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 123,
+"sec": "3.1.2",
+"pag": 6,
+"h": "ba7207dbef77",
+"ini": "The Warlord Stronghold is a special",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación: Fortaleza del señor de la guerra colocada en Afganistán",
+"T:Preparación insurgente"
+]
+},
+{
+"n": 124,
+"sec": "3.1.2",
+"pag": 6,
+"h": "5fb3267ae314",
+"ini": "The orientation of Warlord Stronghold does",
+"estado": "no_normativa"
+},
+{
+"n": 125,
+"sec": "3.1.2",
+"pag": 6,
+"h": "5a6454d67ee8",
+"ini": "Several special rules apply to the",
+"estado": "cubierta",
+"pruebas": [
+"D:war",
+"T:Warlord y DRAF en Ciudad se comprometen sin carta"
+]
+},
+{
+"n": 126,
+"sec": "3.1.2",
+"pag": 6,
+"h": "0c14ce946b84",
+"ini": "The Insurgent player wins ties in",
+"estado": "cubierta",
+"pruebas": [
+"T:Empates: soviéticos; insurgentes si Warlord comprometido",
+"T:Señores de la guerra tribales: Artillería capturada con la Fortaleza",
+"T:Warlord eliminado: Control +1; Señores de la guerra tribales lo cancela"
+]
+},
+{
+"n": 127,
+"sec": "3.1.2",
+"pag": 6,
+"h": "14c60a00a844",
+"ini": "Design Note: Warlords asserting regional domination",
+"estado": "no_normativa"
+},
+{
+"n": 128,
+"sec": "3.1.2",
+"pag": 6,
+"h": "4e423887d59f",
+"ini": "The representation of Afghan warlords in",
+"estado": "no_normativa"
+},
+{
+"n": 129,
+"sec": "3.2",
+"pag": 6,
+"h": "991e59e76b31",
+"ini": "Each map area is at all",
+"estado": "cubierta",
+"pruebas": [
+"T:Control: bloques insurgentes o soviéticos; combate pendiente",
+"T:Zonas: URSS sin DRAF; HQ sólo soviéticos; Irán/Paquistán sólo insurgentes",
+"T:Área sin resolver la controla el defensor"
+]
+},
+{
+"n": 130,
+"sec": "3.3",
+"pag": 6,
+"h": "92a22c534521",
+"ini": "If a Soviet Infantry, Soviet Armor,",
+"estado": "cubierta",
+"pruebas": [
+"T:Guerreros de Dios: el muyahidín se ELIMINA (cuenta como baja para la reposición) y su impacto se suma otra vez",
+"T:Efectos del arrollamiento",
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 131,
+"sec": "3.3",
+"pag": 6,
+"h": "ddfdbac1fad5",
+"ini": "Soviet blocks eliminated in this way",
+"estado": "cubierta",
+"pruebas": [
+"T:Determinación rusa (Acción): la Infantería recuperada se coloca en la sede con la orientación que elige el soviético",
+"T:Determinación rusa en la mesa hasta Ginebra"
+]
+},
+{
+"n": 132,
+"sec": "3.3",
+"pag": 6,
+"h": "90921362544e",
+"ini": "The elimination of DRAF blocks does",
+"estado": "cubierta",
+"pruebas": [
+"D:Categorías de bajas"
+]
+},
+{
+"n": 133,
+"sec": "3.3",
+"pag": 7,
+"h": "cc3c9445b291",
+"ini": "7 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 134,
+"sec": "4.0",
+"pag": 7,
+"h": "8a23bd39b65d",
+"ini": "A game of Bear Trap will",
+"estado": "cubierta",
+"pruebas": [
+"T:Muerte súbita: Kabul insurgente o Afganistán sin insurgentes",
+"V"
+]
+},
+{
+"n": 135,
+"sec": "4.0",
+"pag": 7,
+"h": "7ed07e5a380e",
+"ini": "In both cases the game may",
+"estado": "cubierta",
+"pruebas": [
+"T:Muerte súbita: Kabul insurgente o Afganistán sin insurgentes",
+"V"
+]
+},
+{
+"n": 136,
+"sec": "4.0",
+"pag": 7,
+"h": "18aeb1d2eae1",
+"ini": "The conditions below are also summarized",
+"estado": "no_normativa"
+},
+{
+"n": 137,
+"sec": "4.0",
+"pag": 7,
+"h": "f1beec0e252e",
+"ini": "In Bear Trap the Geneva Talks",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana",
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 138,
+"sec": "4.0",
+"pag": 7,
+"h": "4f1e3ee5a7b7",
+"ini": "Both players have two ways to",
+"estado": "cubierta",
+"pruebas": [
+"T:Muerte súbita: Kabul insurgente o Afganistán sin insurgentes",
+"V"
+]
+},
+{
+"n": 139,
+"sec": "4.0",
+"pag": 7,
+"h": "21f796258541",
+"ini": "Soviet Fatigue is adjusted in the",
+"estado": "cubierta",
+"pruebas": [
+"T:Efectos del arrollamiento",
+"T:Guerreros de Dios: el muyahidín se ELIMINA (cuenta como baja para la reposición) y su impacto se suma otra vez",
+"T:Orden de bajas y valores",
+"T:Fuego normativo: devastación en Pueblo controlado por soviéticos; Medios occidentales +1 Fatiga",
+"T:Medios occidentales en respuesta a un arrollamiento soviético: +1 Fatiga y se descarta",
+"T:CIA tras Puente aéreo de 2 bloques: el soviético elige cuál se elimina y el otro queda desordenado",
+"T:Ginebra: Fatiga por cada ciudad controlada por insurgentes y +1 por URSS",
+"T:PNR resta 1 Fatiga"
+]
+},
+{
+"n": 140,
+"sec": "4.0",
+"pag": 7,
+"h": "47ce5a1efab7",
+"ini": "Soviet Control is adjusted in the",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: +4 Control con autopista conectada; si no, −1",
+"T:Warlord eliminado: Control +1; Señores de la guerra tribales lo cancela",
+"T:Determinación rusa en la mesa: +1 Control si no hay ciudades ni SSR insurgentes"
+]
+},
+{
+"n": 141,
+"sec": "4.0",
+"pag": 7,
+"h": "3458ed8039eb",
+"ini": "Insurgent blocks in SSR areas do",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: highwayConnected exige ciudades soviéticas y autopista libre"
+]
+},
+{
+"n": 142,
+"sec": "4.0",
+"pag": 7,
+"h": "a7c283f12f9a",
+"ini": "It’s not necessary for the Soviet",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: highwayConnected exige ciudades soviéticas y autopista libre"
+]
+},
+{
+"n": 143,
+"sec": "4.0",
+"pag": 7,
+"h": "50405f86072d",
+"ini": "If the Geneva Talks counter reaches",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 144,
+"sec": "4.0",
+"pag": 7,
+"h": "decfa134dbee",
+"ini": "If the Soviet Fatigue and Soviet",
+"estado": "cubierta",
+"pruebas": [
+"V",
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 145,
+"sec": "4.0",
+"pag": 7,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 146,
+"sec": "4.0",
+"pag": 7,
+"h": "4d00d2ce62ad",
+"ini": "Strategy Tip: To block Soviet victory,",
+"estado": "no_normativa"
+},
+{
+"n": 147,
+"sec": "4.0",
+"pag": 7,
+"h": "8350a1a0a7a2",
+"ini": "In both cases, this is easier",
+"estado": "no_normativa"
+},
+{
+"n": 148,
+"sec": "4.0",
+"pag": 7,
+"h": "8c6d0eaba0a6",
+"ini": "The Insurgent player must lay well-devised",
+"estado": "no_normativa"
+},
+{
+"n": 149,
+"sec": "4.0",
+"pag": 7,
+"h": "b0fc49007519",
+"ini": "The Soviet player must dodge those",
+"estado": "no_normativa"
+},
+{
+"n": 150,
+"sec": "4.0",
+"pag": 7,
+"h": "b25f88437069",
+"ini": "Design Note: The victory conditions pressure",
+"estado": "no_normativa"
+},
+{
+"n": 151,
+"sec": "4.0",
+"pag": 7,
+"h": "c5f771bf1e0f",
+"ini": "Soviet Control represents the Soviets’ efforts",
+"estado": "no_normativa"
+},
+{
+"n": 152,
+"sec": "4.0",
+"pag": 7,
+"h": "de5550e5a36e",
+"ini": "Soviet Fatigue, on the other hand,",
+"estado": "no_normativa"
+},
+{
+"n": 153,
+"sec": "4.0",
+"pag": 7,
+"h": "1e819a002dc1",
+"ini": "Soviet Fatigue suffered for Insurgent blocks",
+"estado": "no_normativa"
+},
+{
+"n": 154,
+"sec": "5.0",
+"pag": 7,
+"h": "a7d25d7b6400",
+"ini": "Place the game board between both",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 155,
+"sec": "5.0",
+"pag": 7,
+"h": "e00780f23547",
+"ini": "Then complete the following steps for",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 156,
+"sec": "5.0",
+"pag": 7,
+"h": "3c6d38653fab",
+"ini": "Design Note: The game begins shortly",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 157,
+"sec": "5.1",
+"pag": 7,
+"h": "bbee48f92126",
+"ini": "Complete the following steps in this",
+"estado": "no_normativa"
+},
+{
+"n": 158,
+"sec": "5.1",
+"pag": 7,
+"h": "7d8496cb8555",
+"ini": "Set aside the Spetsnaz block, which",
+"estado": "cubierta",
+"pruebas": [
+"T:Spetsnaz fuera hasta la carta"
+]
+},
+{
+"n": 159,
+"sec": "5.1",
+"pag": 7,
+"h": "c4b0704e2b00",
+"ini": "From your set of 16 strategy",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 160,
+"sec": "5.1",
+"pag": 7,
+"h": "04cca761e6c8",
+"ini": "Do not reveal the chosen pair",
+"estado": "cubierta",
+"pruebas": [
+"L"
+]
+},
+{
+"n": 161,
+"sec": "5.1",
+"pag": 7,
+"h": "b8935cddd06e",
+"ini": "Strategy Tip: For new players unsure",
+"estado": "no_normativa"
+},
+{
+"n": 162,
+"sec": "5.1",
+"pag": 7,
+"h": "26993f254c2a",
+"ini": "Spetsnaz would, instead, allow you to",
+"estado": "no_normativa"
+},
+{
+"n": 163,
+"sec": "5.1",
+"pag": 8,
+"h": "b0f10a34027c",
+"ini": "8 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 164,
+"sec": "5.1",
+"pag": 8,
+"h": "fb17a5d3f512",
+"ini": "Shuffle the chosen pair of strategy",
+"estado": "cubierta",
+"pruebas": [
+"T:Mazos estándar: S 33 (15 DRAF, 7 ARM, 10 INF, 1 KhAD); I 31 (12/8/8/3)",
+"T:Preparación soviética"
+]
+},
+{
+"n": 165,
+"sec": "5.1",
+"pag": 8,
+"h": "229020f2720a",
+"ini": "Draw eight cards, then discard any",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 166,
+"sec": "5.1",
+"pag": 8,
+"h": "5d7266658a53",
+"ini": "Design Note: The opportunity to discard",
+"estado": "no_normativa"
+},
+{
+"n": 167,
+"sec": "5.1",
+"pag": 8,
+"h": "9c36cd77aca9",
+"ini": "Place all Soviet Infantry, Soviet Armor,",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 168,
+"sec": "5.1",
+"pag": 8,
+"h": "effc9372b88e",
+"ini": "Place two randomly drawn blocks in",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 169,
+"sec": "5.1",
+"pag": 8,
+"h": "5bafed7cf56b",
+"ini": "Set all these blocks to their",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 170,
+"sec": "5.1",
+"pag": 8,
+"h": "db78d4a92d59",
+"ini": "Place 1 Disordered DRAF block in",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 171,
+"sec": "5.1",
+"pag": 8,
+"h": "1237c27b5419",
+"ini": "Finally, take your remaining 14 strategy",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 172,
+"sec": "5.1",
+"pag": 8,
+"h": "ad462ffae9c2",
+"ini": "Find its matching card from the",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 173,
+"sec": "5.1",
+"pag": 8,
+"h": "bd35983c93cc",
+"ini": "They will not be available throughout",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 174,
+"sec": "5.2",
+"pag": 8,
+"h": "bbee48f92126",
+"ini": "Complete the following steps in this",
+"estado": "no_normativa"
+},
+{
+"n": 175,
+"sec": "5.2",
+"pag": 8,
+"h": "396fd1bcbc76",
+"ini": "From your set of 16 strategy",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación insurgente"
+]
+},
+{
+"n": 176,
+"sec": "5.2",
+"pag": 8,
+"h": "73e15cb82b16",
+"ini": "Do not reveal it to your",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética"
+]
+},
+{
+"n": 177,
+"sec": "5.2",
+"pag": 8,
+"h": "742ac7be4510",
+"ini": "Strategy Tip: For new players unsure",
+"estado": "no_normativa"
+},
+{
+"n": 178,
+"sec": "5.2",
+"pag": 8,
+"h": "d89f560132ac",
+"ini": "However, Insurgent Tribal Warlords may be",
+"estado": "no_normativa"
+},
+{
+"n": 179,
+"sec": "5.2",
+"pag": 8,
+"h": "496c2e071150",
+"ini": "Shuffle one copy of the chosen",
+"estado": "cubierta",
+"pruebas": [
+"T:Mazos estándar: S 33 (15 DRAF, 7 ARM, 10 INF, 1 KhAD); I 31 (12/8/8/3)",
+"T:Preparación insurgente"
+]
+},
+{
+"n": 180,
+"sec": "5.2",
+"pag": 8,
+"h": "7ad586a157a1",
+"ini": "Draw six cards, then discard any",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación insurgente"
+]
+},
+{
+"n": 181,
+"sec": "5.2",
+"pag": 8,
+"h": "5d7266658a53",
+"ini": "Design Note: The opportunity to discard",
+"estado": "no_normativa"
+},
+{
+"n": 182,
+"sec": "5.2",
+"pag": 8,
+"h": "bd192b478675",
+"ini": "Place Mujahideen (Sunni and Shia) in",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación insurgente"
+]
+},
+{
+"n": 183,
+"sec": "5.2",
+"pag": 8,
+"h": "18409fac78c9",
+"ini": "Finally, take your remaining 15 strategy",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación insurgente"
+]
+},
+{
+"n": 184,
+"sec": "5.2",
+"pag": 8,
+"h": "aeefef02745f",
+"ini": "Return these three cards to the",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación insurgente"
+]
+},
+{
+"n": 185,
+"sec": "5.2",
+"pag": 8,
+"h": "bd35983c93cc",
+"ini": "They will not be available throughout",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación insurgente"
+]
+},
+{
+"n": 186,
+"sec": "5.2",
+"pag": 8,
+"h": "9b20a790b041",
+"ini": "Play then begins with the Soviet",
+"estado": "cubierta",
+"pruebas": [
+"T:Tres tipos de turno"
+]
+},
+{
+"n": 187,
+"sec": "5.2",
+"pag": 8,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 188,
+"sec": "6.0",
+"pag": 8,
+"h": "e1e8c9fe5c26",
+"ini": "The game begins with the Soviet",
+"estado": "cubierta",
+"pruebas": [
+"T:Tres tipos de turno"
+]
+},
+{
+"n": 189,
+"sec": "6.0",
+"pag": 8,
+"h": "6b164d2baefb",
+"ini": "When a player’s deck is empty",
+"estado": "cubierta",
+"pruebas": [
+"T:Mazo vacío al robar: Ginebra",
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 190,
+"sec": "6.0",
+"pag": 8,
+"h": "bebfed1c7d3c",
+"ini": "This will most commonly occur when",
+"estado": "cubierta",
+"pruebas": [
+"T:Mazo vacío al robar: Ginebra",
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 191,
+"sec": "6.1",
+"pag": 8,
+"h": "b315f8cb661b",
+"ini": "On their turn, the active player",
+"estado": "cubierta",
+"pruebas": [
+"T:Tres tipos de turno"
+]
+},
+{
+"n": 192,
+"sec": "6.1",
+"pag": 8,
+"h": "0197060fb564",
+"ini": "At the end of every turn,",
+"estado": "cubierta",
+"pruebas": [
+"T:Fin de turno: se resuelven combates"
+]
+},
+{
+"n": 193,
+"sec": "6.1",
+"pag": 8,
+"h": "31955f68eb6b",
+"ini": "A player who takes a Resupply",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply nunca dos veces seguidas"
+]
+},
+{
+"n": 194,
+"sec": "6.1",
+"pag": 8,
+"h": "b6be86a8754c",
+"ini": "If desired, flip their Resupply counter",
+"estado": "no_normativa"
+},
+{
+"n": 195,
+"sec": "6.1.1",
+"pag": 8,
+"h": "34a4030f3df0",
+"ini": "A Resupply turn lets the active",
+"estado": "no_normativa"
+},
+{
+"n": 196,
+"sec": "6.1.1",
+"pag": 8,
+"h": "75b4cda87d14",
+"ini": "A player may never take a",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply nunca dos veces seguidas"
+]
+},
+{
+"n": 197,
+"sec": "6.1.1",
+"pag": 8,
+"h": "d823e777c76b",
+"ini": "A Resupply turn consists of the",
+"estado": "no_normativa"
+},
+{
+"n": 198,
+"sec": "6.1.1",
+"pag": 8,
+"h": "a4e14ffcd939",
+"ini": "Discard half the cards in their",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply soviético"
+]
+},
+{
+"n": 199,
+"sec": "6.1.1",
+"pag": 8,
+"h": "37c0836c45ed",
+"ini": "Set all their Disordered blocks to",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply soviético"
+]
+},
+{
+"n": 200,
+"sec": "6.1.1",
+"pag": 8,
+"h": "63630b79459f",
+"ini": "Draw up to five cards—they may",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply soviético"
+]
+},
+{
+"n": 201,
+"sec": "6.1.1",
+"pag": 8,
+"h": "e01d5ebbf838",
+"ini": "Soviets only may then discard up",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply soviético"
+]
+},
+{
+"n": 202,
+"sec": "6.1.1",
+"pag": 8,
+"h": "116e43acc78f",
+"ini": "Optionally, place additional blocks on the",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply soviético",
+"D:Refuerzo DRAF"
+]
+},
+{
+"n": 203,
+"sec": "6.1.1",
+"pag": 8,
+"h": "41c7b4b739a1",
+"ini": "For each DRAF block placed, the",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply soviético",
+"D:Refuerzo DRAF",
+"T:Resupply insurgente: muyahidín"
+]
+},
+{
+"n": 204,
+"sec": "6.1.1",
+"pag": 8,
+"h": "338ca34329a4",
+"ini": "The Insurgent player may choose to",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply insurgente: Lashkar y Rumores",
+"D:Refuerzo Lashkar"
+]
+},
+{
+"n": 205,
+"sec": "6.1.1",
+"pag": 8,
+"h": "1540374a2e7a",
+"ini": "Control of Town areas is not",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply insurgente: Lashkar y Rumores"
+]
+},
+{
+"n": 206,
+"sec": "6.1.1",
+"pag": 9,
+"h": "2c125c0a51c8",
+"ini": "9 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 207,
+"sec": "6.1.1",
+"pag": 9,
+"h": "dfe7c6a84cfd",
+"ini": "be able to place blocks in",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply insurgente: Lashkar y Rumores"
+]
+},
+{
+"n": 208,
+"sec": "6.1.1",
+"pag": 9,
+"h": "96e75fa26fac",
+"ini": "If a Lashkar Force is placed",
+"estado": "cubierta",
+"pruebas": [
+"T:Resupply insurgente: Lashkar y Rumores",
+"T:Combate tras Reabastecimiento / movimiento: áreas con ambos bandos"
+]
+},
+{
+"n": 209,
+"sec": "6.1.1",
+"pag": 9,
+"h": "983100fdb476",
+"ini": "Areas with Devastation counters are no",
+"estado": "cubierta",
+"pruebas": [
+"T:Devastación: un Pueblo devastado ya no es Pueblo",
+"T:Resupply insurgente: Lashkar y Rumores"
+]
+},
+{
+"n": 210,
+"sec": "6.1.1",
+"pag": 9,
+"h": "3a6ef5fa545e",
+"ini": "Only the active player completes the",
+"estado": "no_normativa"
+},
+{
+"n": 211,
+"sec": "6.1.2",
+"pag": 9,
+"h": "a06f6462fd0d",
+"ini": "A Strategy turn allows the active",
+"estado": "cubierta",
+"pruebas": [
+"T:Estrategia: jugar acción"
+]
+},
+{
+"n": 212,
+"sec": "6.1.2",
+"pag": 9,
+"h": "5db1e227f51f",
+"ini": "They reveal it, resolve its Action",
+"estado": "cubierta",
+"pruebas": [
+"T:Estrategia: jugar acción"
+]
+},
+{
+"n": 213,
+"sec": "6.1.2",
+"pag": 9,
+"h": "250ebe67147d",
+"ini": "They permanently remove the card from",
+"estado": "cubierta",
+"pruebas": [
+"T:Estrategia: retirar y elegir otra"
+]
+},
+{
+"n": 214,
+"sec": "6.1.2",
+"pag": 9,
+"h": "6b32c2e6e916",
+"ini": "The Soviet strategy card Russian Determination",
+"estado": "cubierta",
+"pruebas": [
+"T:Determinación rusa en la mesa hasta Ginebra"
+]
+},
+{
+"n": 215,
+"sec": "6.1.3",
+"pag": 9,
+"h": "ff9e1093f510",
+"ini": "An Activation turn allows the active",
+"estado": "cubierta",
+"pruebas": [
+"T:Tipos de activación según cartas"
+]
+},
+{
+"n": 216,
+"sec": "6.1.3",
+"pag": 9,
+"h": "40c032b8754e",
+"ini": "0 Urgent Activate one non-Disordered block.",
+"estado": "cubierta",
+"pruebas": [
+"T:Tipos de activación según cartas"
+]
+},
+{
+"n": 217,
+"sec": "6.1.3",
+"pag": 9,
+"h": "be3cc57853fd",
+"ini": "1 Essential Activate all non-Disordered blocks",
+"estado": "cubierta",
+"pruebas": [
+"T:Tipos de activación según cartas"
+]
+},
+{
+"n": 218,
+"sec": "6.1.3",
+"pag": 9,
+"h": "f37d75f2693b",
+"ini": "Activate all non-Disordered blocks in up",
+"estado": "cubierta",
+"pruebas": [
+"T:Tipos de activación según cartas",
+"T:Restringida: no entrar en combate, sí arrollar"
+]
+},
+{
+"n": 219,
+"sec": "6.1.3",
+"pag": 9,
+"h": "916c57bb529a",
+"ini": "2 Major Activate all non-Disordered blocks",
+"estado": "cubierta",
+"pruebas": [
+"T:Tipos de activación según cartas",
+"T:Restringida: no entrar en combate, sí arrollar"
+]
+},
+{
+"n": 220,
+"sec": "6.1.3",
+"pag": 9,
+"h": "f478a5fc7766",
+"ini": "Cards of any type may be",
+"estado": "cubierta",
+"pruebas": [
+"T:Cartas de cualquier tipo sirven para activar (sólo cuentan en número)"
+]
+},
+{
+"n": 221,
+"sec": "6.1.3",
+"pag": 9,
+"h": "68f7cf78595e",
+"ini": "Activation markers may be used to",
+"estado": "no_normativa"
+},
+{
+"n": 222,
+"sec": "6.1.3",
+"pag": 9,
+"h": "6ae45e944077",
+"ini": "When a block is activated, it",
+"estado": "cubierta",
+"pruebas": [
+"T:Activación: quedarse, moverse o cambiar orientación"
+]
+},
+{
+"n": 223,
+"sec": "6.1.3",
+"pag": 9,
+"h": "62eadd594e6a",
+"ini": "Remain where it is and do",
+"estado": "cubierta",
+"pruebas": [
+"T:Activación: quedarse, moverse o cambiar orientación"
+]
+},
+{
+"n": 224,
+"sec": "6.1.3",
+"pag": 9,
+"h": "2ed3f8471d73",
+"ini": "Move according to the rules in",
+"estado": "cubierta",
+"pruebas": [
+"T:Activación: quedarse, moverse o cambiar orientación"
+]
+},
+{
+"n": 225,
+"sec": "6.1.3",
+"pag": 9,
+"h": "943e54b95ccb",
+"ini": "Remain where it is and have",
+"estado": "cubierta",
+"pruebas": [
+"T:Activación: quedarse, moverse o cambiar orientación"
+]
+},
+{
+"n": 226,
+"sec": "6.1.3",
+"pag": 9,
+"h": "dfc9455891ae",
+"ini": "Note that ‘Restricted’ area activation cannot",
+"estado": "cubierta",
+"pruebas": [
+"T:Restringida: no entrar en combate, sí arrollar"
+]
+},
+{
+"n": 227,
+"sec": "6.1.3",
+"pag": 9,
+"h": "5f948d92575c",
+"ini": "That is, while they can overrun",
+"estado": "cubierta",
+"pruebas": [
+"T:Restringida: no entrar en combate, sí arrollar"
+]
+},
+{
+"n": 228,
+"sec": "6.1.3",
+"pag": 9,
+"h": "d79ebb5c7eb4",
+"ini": "Disordered blocks cannot be activated, but",
+"estado": "cubierta",
+"pruebas": [
+"T:Desordenados no se activan; bloque una vez"
+]
+},
+{
+"n": 229,
+"sec": "6.1.3",
+"pag": 9,
+"h": "23a215b4dc91",
+"ini": "Any given area may only be",
+"estado": "cubierta",
+"pruebas": [
+"T:Desordenados no se activan; bloque una vez"
+]
+},
+{
+"n": 230,
+"sec": "6.1.3",
+"pag": 9,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 231,
+"sec": "7.0",
+"pag": 9,
+"h": "81679ea8e665",
+"ini": "Blocks are moved, in groups, from",
+"estado": "cubierta",
+"pruebas": [
+"T:Grupos de 1 a 9; 10 no se mueven"
+]
+},
+{
+"n": 232,
+"sec": "7.0",
+"pag": 9,
+"h": "304b53b80e80",
+"ini": "A group is defined as between",
+"estado": "cubierta",
+"pruebas": [
+"T:Grupos de 1 a 9; 10 no se mueven"
+]
+},
+{
+"n": 233,
+"sec": "7.0",
+"pag": 9,
+"h": "99e336c09098",
+"ini": "A moving group must adhere to",
+"estado": "cubierta",
+"pruebas": [
+"T:Un grupo se mueve junto y completo",
+"T:Varios grupos desde una misma área en una activación",
+"T:El grupo para al entrar en área enemiga",
+"T:Insurgentes paran al cruzar frontera internacional",
+"T:Insurgentes paran de SSR a SSR",
+"T:Cada frontera se cruza una vez por turno",
+"T:DRAF no entra en la URSS",
+"T:Soviéticos no entran en Paquistán/Irán",
+"T:Insurgentes no entran en el Cuartel de Turkestán",
+"T:Sin movimiento directo entre Irán, Paquistán o SSR",
+"T:Sólo autopista: +1 insurgente, +2 soviético; entre SSR no cuenta para insurgentes"
+]
+},
+{
+"n": 234,
+"sec": "7.0",
+"pag": 9,
+"h": "5a41c6b4b91f",
+"ini": "After any block finishes moving, its",
+"estado": "cubierta",
+"pruebas": [
+"T:Tras mover el bloque queda Movilizado"
+]
+},
+{
+"n": 235,
+"sec": "7.0",
+"pag": 9,
+"h": "3cad992e3e4c",
+"ini": "A group can move up to",
+"estado": "cubierta",
+"pruebas": [
+"T:Asignación base y por número de bloques"
+]
+},
+{
+"n": 236,
+"sec": "7.0",
+"pag": 9,
+"h": "a2a9e3b7f34e",
+"ini": "When an area is activated, the",
+"estado": "cubierta",
+"pruebas": [
+"T:Varios grupos desde una misma área en una activación"
+]
+},
+{
+"n": 237,
+"sec": "7.0",
+"pag": 9,
+"h": "7566a8af7e8b",
+"ini": "The active player decides which blocks",
+"estado": "cubierta",
+"pruebas": [
+"T:Varios grupos desde una misma área en una activación"
+]
+},
+{
+"n": 238,
+"sec": "7.0",
+"pag": 9,
+"h": "5a94abb7447b",
+"ini": "You can move multiple groups from",
+"estado": "cubierta",
+"pruebas": [
+"T:Varios grupos desde una misma área en una activación"
+]
+},
+{
+"n": 239,
+"sec": "7.0",
+"pag": 9,
+"h": "b79b69f2fc2c",
+"ini": "Example: Kandahār contains 6 non-Disordered Soviet",
+"estado": "no_normativa"
+},
+{
+"n": 240,
+"sec": "7.0",
+"pag": 9,
+"h": "60856f68d2aa",
+"ini": "When the Soviet player activates the",
+"estado": "no_normativa"
+},
+{
+"n": 241,
+"sec": "7.0",
+"pag": 9,
+"h": "d79180ddeac4",
+"ini": "Then, from the remaining 4 blocks,",
+"estado": "no_normativa"
+},
+{
+"n": 242,
+"sec": "7.0",
+"pag": 9,
+"h": "c1305a496ecc",
+"ini": "And they may choose to leave",
+"estado": "no_normativa"
+},
+{
+"n": 243,
+"sec": "7.0",
+"pag": 10,
+"h": "19ed400f89e2",
+"ini": "10 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 244,
+"sec": "7.1",
+"pag": 10,
+"h": "694653adad23",
+"ini": "The base movement allowance for a",
+"estado": "cubierta",
+"pruebas": [
+"T:Asignación base y por número de bloques"
+]
+},
+{
+"n": 245,
+"sec": "7.1",
+"pag": 10,
+"h": "0c5be97f344e",
+"ini": "This movement allowance can be modified",
+"estado": "cubierta",
+"pruebas": [
+"T:Asignación base y por número de bloques"
+]
+},
+{
+"n": 246,
+"sec": "7.1",
+"pag": 10,
+"h": "233ce1297e64",
+"ini": "If the movement allowance for a",
+"estado": "cubierta",
+"pruebas": [
+"T:Asignación base y por número de bloques"
+]
+},
+{
+"n": 247,
+"sec": "7.1",
+"pag": 10,
+"h": "08d7f5349537",
+"ini": "The following table summarizes all movement",
+"estado": "no_normativa"
+},
+{
+"n": 248,
+"sec": "7.1",
+"pag": 10,
+"h": "695a127648e4",
+"ini": "Modifier for Insurgents; not between SSR",
+"estado": "no_normativa"
+},
+{
+"n": 249,
+"sec": "7.1",
+"pag": 10,
+"h": "a4defdab66d8",
+"ini": "Force March +1 Must discard a",
+"estado": "no_normativa"
+},
+{
+"n": 250,
+"sec": "7.1",
+"pag": 10,
+"h": "9a6b078de0e1",
+"ini": "Only Armor +1 Not over Difficult",
+"estado": "no_normativa"
+},
+{
+"n": 251,
+"sec": "7.1",
+"pag": 10,
+"h": "88914ea88262",
+"ini": "Difficult -1 Not groups containing a",
+"estado": "no_normativa"
+},
+{
+"n": 252,
+"sec": "7.1",
+"pag": 10,
+"h": "d9d17dec711d",
+"ini": "Airbridge Special Soviet move only, two",
+"estado": "no_normativa"
+},
+{
+"n": 253,
+"sec": "7.1",
+"pag": 10,
+"h": "9d24ed0922ad",
+"ini": "Airlift Special Soviet Urgent activation for",
+"estado": "no_normativa"
+},
+{
+"n": 254,
+"sec": "7.1",
+"pag": 10,
+"h": "fde0b36840b9",
+"ini": "These modifiers are cumulative, e.g., if",
+"estado": "cubierta",
+"pruebas": [
+"T:Ejemplo: 3 blindados + autopista + marcha forzada = 5"
+]
+},
+{
+"n": 255,
+"sec": "7.1",
+"pag": 10,
+"h": "823e083341f9",
+"ini": "• If the Insurgent player moves",
+"estado": "cubierta",
+"pruebas": [
+"T:Sólo autopista: +1 insurgente, +2 soviético; entre SSR no cuenta para insurgentes",
+"T:Marcha forzada +1, una vez por grupo"
+]
+},
+{
+"n": 256,
+"sec": "7.1",
+"pag": 10,
+"h": "39fbd22abf02",
+"ini": "Each card discarded for a Force",
+"estado": "cubierta",
+"pruebas": [
+"T:Marcha forzada +1, una vez por grupo",
+"T:Sólo blindados +1 (no por Difícil); Difícil −1 salvo 1 bloque/sólo Lashkar"
+]
+},
+{
+"n": 257,
+"sec": "7.1",
+"pag": 10,
+"h": "a2a1c3509479",
+"ini": "This does not apply if the",
+"estado": "cubierta",
+"pruebas": [
+"T:Sólo blindados +1 (no por Difícil); Difícil −1 salvo 1 bloque/sólo Lashkar",
+"T:Asignación base y por número de bloques",
+"T:Puente aéreo: ≤2 bloques, no DRAF, HQ↔Kabul"
+]
+},
+{
+"n": 258,
+"sec": "7.1",
+"pag": 10,
+"h": "06ca8a17f6d9",
+"ini": "This special move allows a group",
+"estado": "cubierta",
+"pruebas": [
+"T:Puente aéreo: ≤2 bloques, no DRAF, HQ↔Kabul",
+"T:Puente aéreo ≤2 no-DRAF; Transporte aéreo urgente no-blindados",
+"T:Transporte aéreo: sólo Urgente, desde Ciudad, a Afganistán no insurgente, no blindados"
+]
+},
+{
+"n": 259,
+"sec": "7.1",
+"pag": 10,
+"h": "4043a31f6178",
+"ini": "This special move allows one non-Armor",
+"estado": "cubierta",
+"pruebas": [
+"T:Puente aéreo ≤2 no-DRAF; Transporte aéreo urgente no-blindados",
+"T:Transporte aéreo: sólo Urgente, desde Ciudad, a Afganistán no insurgente, no blindados"
+]
+},
+{
+"n": 260,
+"sec": "7.1",
+"pag": 10,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 261,
+"sec": "7.1",
+"pag": 10,
+"h": "dce36cfb77b1",
+"ini": "a City area to any Afghan",
+"estado": "cubierta",
+"pruebas": [
+"T:Puente aéreo ≤2 no-DRAF; Transporte aéreo urgente no-blindados",
+"T:Transporte aéreo: sólo Urgente, desde Ciudad, a Afganistán no insurgente, no blindados"
+]
+},
+{
+"n": 262,
+"sec": "7.1",
+"pag": 10,
+"h": "267ea71ed4de",
+"ini": "The Soviets can only make use",
+"estado": "cubierta",
+"pruebas": [
+"T:Puente aéreo ≤2 no-DRAF; Transporte aéreo urgente no-blindados",
+"T:Transporte aéreo: sólo Urgente, desde Ciudad, a Afganistán no insurgente, no blindados"
+]
+},
+{
+"n": 263,
+"sec": "7.1",
+"pag": 10,
+"h": "ae2048c54e2d",
+"ini": "Note that a group of four",
+"estado": "cubierta",
+"pruebas": [
+"T:Asignación base y por número de bloques"
+]
+},
+{
+"n": 264,
+"sec": "7.2",
+"pag": 10,
+"h": "42f53c6d6564",
+"ini": "Overruns occur when a sufficiently large",
+"estado": "cubierta",
+"pruebas": [
+"T:Arrollamiento: no en Ciudades; insurgentes no arrollan en SSR; soviéticos sólo por autopista"
+]
+},
+{
+"n": 265,
+"sec": "7.2",
+"pag": 10,
+"h": "6605650f39f3",
+"ini": "Overruns can never occur in Cities,",
+"estado": "cubierta",
+"pruebas": [
+"T:Arrollamiento: no en Ciudades; insurgentes no arrollan en SSR; soviéticos sólo por autopista"
+]
+},
+{
+"n": 266,
+"sec": "7.2",
+"pag": 10,
+"h": "e3667cad8794",
+"ini": "To overrun, the group being moved",
+"estado": "cubierta",
+"pruebas": [
+"T:Umbrales de arrollamiento"
+]
+},
+{
+"n": 267,
+"sec": "7.2",
+"pag": 10,
+"h": "9f3d39dc632c",
+"ini": "Rumors blocks can be used to",
+"estado": "cubierta",
+"pruebas": [
+"T:Umbrales de arrollamiento"
+]
+},
+{
+"n": 268,
+"sec": "7.2",
+"pag": 10,
+"h": "853317e27d1e",
+"ini": "That is, for instance, a group",
+"estado": "cubierta",
+"pruebas": [
+"T:Umbrales de arrollamiento"
+]
+},
+{
+"n": 269,
+"sec": "7.2",
+"pag": 10,
+"h": "62f0276ef03f",
+"ini": "When an overrun occurs, all the",
+"estado": "cubierta",
+"pruebas": [
+"T:Efectos del arrollamiento"
+]
+},
+{
+"n": 270,
+"sec": "7.2",
+"pag": 10,
+"h": "2c179bd435e8",
+"ini": "When being overrun, the type and",
+"estado": "cubierta",
+"pruebas": [
+"T:Efectos del arrollamiento"
+]
+},
+{
+"n": 271,
+"sec": "7.2",
+"pag": 10,
+"h": "9a44d2d2cc05",
+"ini": "After an overrun is resolved, the",
+"estado": "cubierta",
+"pruebas": [
+"T:Efectos del arrollamiento",
+"T:Insurgentes que arrollan al cruzar una frontera internacional deben detenerse"
+]
+},
+{
+"n": 272,
+"sec": "7.2",
+"pag": 10,
+"h": "b791eface6d9",
+"ini": "For each Spetsnaz, Soviet Armor, or",
+"estado": "cubierta",
+"pruebas": [
+"T:Efectos del arrollamiento"
+]
+},
+{
+"n": 273,
+"sec": "7.2",
+"pag": 10,
+"h": "516341d4be6e",
+"ini": "When a group of moving Insurgent",
+"estado": "cubierta",
+"pruebas": [
+"D:Artillería capturada"
+]
+},
+{
+"n": 274,
+"sec": "7.2",
+"pag": 10,
+"h": "56379e23e9b5",
+"ini": "An overrun does not initiate a",
+"estado": "cubierta",
+"pruebas": [
+"T:Combate tras Reabastecimiento / movimiento: áreas con ambos bandos"
+]
+},
+{
+"n": 275,
+"sec": "7.2",
+"pag": 10,
+"h": "9ff595edf453",
+"ini": "However, overrunning is not manda­ tory—e.g.,",
+"estado": "cubierta",
+"pruebas": [
+"T:Combate tras Reabastecimiento / movimiento: áreas con ambos bandos"
+]
+},
+{
+"n": 276,
+"sec": "7.2",
+"pag": 10,
+"h": "bee3abc6aea9",
+"ini": "Design Note: In Bear Trap, overruns",
+"estado": "no_normativa"
+},
+{
+"n": 277,
+"sec": "7.2",
+"pag": 10,
+"h": "c0c347dd6cca",
+"ini": "The disparity in blocks present from",
+"estado": "no_normativa"
+},
+{
+"n": 278,
+"sec": "7.2",
+"pag": 11,
+"h": "54578b8156e0",
+"ini": "11 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 279,
+"sec": "8.0",
+"pag": 11,
+"h": "0a08b8f7e137",
+"ini": "Combat is resolved as the last",
+"estado": "cubierta",
+"pruebas": [
+"T:Fin de turno: se resuelven combates",
+"T:Combate tras Reabastecimiento / movimiento: áreas con ambos bandos"
+]
+},
+{
+"n": 280,
+"sec": "8.0",
+"pag": 11,
+"h": "19b66aeadcb7",
+"ini": "Combat will normally be initiated during",
+"estado": "no_normativa"
+},
+{
+"n": 281,
+"sec": "8.0",
+"pag": 11,
+"h": "2baf3060bde6",
+"ini": "Example: The Soviets have two blocks",
+"estado": "no_normativa"
+},
+{
+"n": 282,
+"sec": "8.0",
+"pag": 11,
+"h": "8e8a193645a5",
+"ini": "It’s the Insurgent turn, and they",
+"estado": "no_normativa"
+},
+{
+"n": 283,
+"sec": "8.0",
+"pag": 11,
+"h": "684c2c71064d",
+"ini": "At the end of the Insurgent",
+"estado": "no_normativa"
+},
+{
+"n": 284,
+"sec": "8.0",
+"pag": 11,
+"h": "6ed7572fefa8",
+"ini": "If there are multiple combats, the",
+"estado": "cubierta",
+"pruebas": [
+"T:El activo elige el siguiente combate"
+]
+},
+{
+"n": 285,
+"sec": "8.0",
+"pag": 11,
+"h": "cbde39ea6e97",
+"ini": "After one combat is resolved, the",
+"estado": "cubierta",
+"pruebas": [
+"T:El activo elige el siguiente combate"
+]
+},
+{
+"n": 286,
+"sec": "8.0",
+"pag": 11,
+"h": "acb8e4ee045e",
+"ini": "When resolving combat, blocks are committed",
+"estado": "no_normativa"
+},
+{
+"n": 287,
+"sec": "8.0",
+"pag": 11,
+"h": "02820bdb8ef1",
+"ini": "All blocks in the area remain",
+"estado": "cubierta",
+"pruebas": [
+"L"
+]
+},
+{
+"n": 288,
+"sec": "8.0",
+"pag": 11,
+"h": "14d3907bdb51",
+"ini": "At the end of combat, casualties",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
+]
+},
+{
+"n": 289,
+"sec": "8.0",
+"pag": 11,
+"h": "5731ff1f923c",
+"ini": "Design Note: Because of the timescale",
+"estado": "no_normativa"
+},
+{
+"n": 290,
+"sec": "8.0",
+"pag": 11,
+"h": "63391e5ac577",
+"ini": "Instead, they typically represent weeks-long engagements",
+"estado": "no_normativa"
+},
+{
+"n": 291,
+"sec": "8.1",
+"pag": 11,
+"h": "b0ff0728006f",
+"ini": "Note the following general rules governing",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
+]
+},
+{
+"n": 292,
+"sec": "8.1",
+"pag": 11,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 293,
+"sec": "8.1",
+"pag": 11,
+"h": "d9d82f5da20e",
+"ini": "Each combat follows the following steps,",
+"estado": "cubierta",
+"pruebas": [
+"T:Empates: soviéticos; insurgentes si Warlord comprometido"
+]
+},
+{
+"n": 294,
+"sec": "8.1",
+"pag": 11,
+"h": "da8538914ec3",
+"ini": "If they are defending, the Soviet",
+"estado": "cubierta",
+"pruebas": [
+"T:Minas terrestres y Medios occidentales"
+]
+},
+{
+"n": 295,
+"sec": "8.1",
+"pag": 11,
+"h": "b6af18c7e22d",
+"ini": "strategy card from their hand. b.",
+"estado": "cubierta",
+"pruebas": [
+"T:Minas terrestres y Medios occidentales"
+]
+},
+{
+"n": 296,
+"sec": "8.1",
+"pag": 11,
+"h": "5839c96c5d24",
+"ini": "If the Soviets played Landmines, the",
+"estado": "cubierta",
+"pruebas": [
+"T:Minas terrestres y Medios occidentales"
+]
+},
+{
+"n": 297,
+"sec": "8.1",
+"pag": 11,
+"h": "af90bd577390",
+"ini": "Western Media strategy card from their",
+"estado": "cubierta",
+"pruebas": [
+"T:Minas terrestres y Medios occidentales"
+]
+},
+{
+"n": 298,
+"sec": "8.1",
+"pag": 11,
+"h": "09679fa2bbcd",
+"ini": "At the beginning of combat the",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
+"T:Renuncia del atacante: bloques eliminados, sin robar"
+]
+},
+{
+"n": 299,
+"sec": "8.1",
+"pag": 11,
+"h": "ff6d85fe1928",
+"ini": "has initiative (8.2) and must commit",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
+"T:Renuncia del atacante: bloques eliminados, sin robar"
+]
+},
+{
+"n": 300,
+"sec": "8.1",
+"pag": 11,
+"h": "3bebd93a531c",
+"ini": "If they cannot or choose not",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
+"T:Renuncia del atacante: bloques eliminados, sin robar"
+]
+},
+{
+"n": 301,
+"sec": "8.1",
+"pag": 11,
+"h": "b2f82bfe2e26",
+"ini": "and all their blocks in the",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
+"T:Renuncia del atacante: bloques eliminados, sin robar"
+]
+},
+{
+"n": 302,
+"sec": "8.1",
+"pag": 11,
+"h": "955abc3d24de",
+"ini": "They draw no cards during the",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
+"T:Renuncia del atacante: bloques eliminados, sin robar"
+]
+},
+{
+"n": 303,
+"sec": "8.1",
+"pag": 11,
+"h": "dec214a34ef9",
+"ini": "If they commit a block, their",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
+"T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
+]
+},
+{
+"n": 304,
+"sec": "8.1",
+"pag": 11,
+"h": "fa3b1740abf4",
+"ini": "Challenge card from their hand (8.4).",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
+"T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
+]
+},
+{
+"n": 305,
+"sec": "8.1",
+"pag": 11,
+"h": "5e7f8246bc56",
+"ini": "The Impact total is updated (8.5),",
+"estado": "cubierta",
+"pruebas": [
+"T:Impacto se suma salvo desafío logrado"
+]
+},
+{
+"n": 306,
+"sec": "8.1",
+"pag": 11,
+"h": "e0ccad410f76",
+"ini": "any Loyalty Challenge (8.4). b.",
+"estado": "no_normativa"
+},
+{
+"n": 307,
+"sec": "8.1",
+"pag": 11,
+"h": "736cd70fc8ce",
+"ini": "Initiative is then reassessed, going to",
+"estado": "cubierta",
+"pruebas": [
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
+]
+},
+{
+"n": 308,
+"sec": "8.1",
+"pag": 11,
+"h": "5fd26dbd760e",
+"ini": "currently losing the combat: the side",
+"estado": "cubierta",
+"pruebas": [
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
+]
+},
+{
+"n": 309,
+"sec": "8.1",
+"pag": 11,
+"h": "87d1686c3ce7",
+"ini": "The player now with initiative must",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
+]
+},
+{
+"n": 310,
+"sec": "8.1",
+"pag": 11,
+"h": "e3c55745b44e",
+"ini": "If they pass, move straight to",
+"estado": "cubierta",
+"pruebas": [
+"T:Pasar con empate: pierde pero sin bajas"
+]
+},
+{
+"n": 311,
+"sec": "8.1",
+"pag": 11,
+"h": "dec214a34ef9",
+"ini": "If they commit a block, their",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
+"T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
+]
+},
+{
+"n": 312,
+"sec": "8.1",
+"pag": 11,
+"h": "fa3b1740abf4",
+"ini": "Challenge card from their hand (8.4).",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
+"T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
+]
+},
+{
+"n": 313,
+"sec": "8.1",
+"pag": 11,
+"h": "5e7f8246bc56",
+"ini": "The Impact total is updated (8.5),",
+"estado": "cubierta",
+"pruebas": [
+"T:Impacto se suma salvo desafío logrado"
+]
+},
+{
+"n": 314,
+"sec": "8.1",
+"pag": 11,
+"h": "e9e3315c4294",
+"ini": "any Loyalty Challenge (8.4). d.",
+"estado": "no_normativa"
+},
+{
+"n": 315,
+"sec": "8.1",
+"pag": 11,
+"h": "edf619c19c61",
+"ini": "Repeat steps 2.b and 2.c until",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
+]
+},
+{
+"n": 316,
+"sec": "8.1",
+"pag": 11,
+"h": "2640bb72febc",
+"ini": "The player with the highest Impact",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
+"T:Empates: soviéticos; insurgentes si Warlord comprometido"
+]
+},
+{
+"n": 317,
+"sec": "8.1",
+"pag": 11,
+"h": "05414716716b",
+"ini": "the Soviets unless the Warlord Stronghold",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
+"T:Empates: soviéticos; insurgentes si Warlord comprometido"
+]
+},
+{
+"n": 318,
+"sec": "8.1",
+"pag": 11,
+"h": "cdcdc0ffe7fa",
+"ini": "The losing player reveals all their",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 319,
+"sec": "8.1",
+"pag": 11,
+"h": "8c1b1d963f65",
+"ini": "combat area and takes casualties equal",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 320,
+"sec": "8.1",
+"pag": 11,
+"h": "d4e1c001147b",
+"ini": "The losing player then sets all",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
+]
+},
+{
+"n": 321,
+"sec": "8.1",
+"pag": 11,
+"h": "e67c594623c5",
+"ini": "combat area to Disordered and retreats",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
+]
+},
+{
+"n": 322,
+"sec": "8.1",
+"pag": 11,
+"h": "89d6afdf5db2",
+"ini": "The winning player sets all of",
+"estado": "cubierta",
+"pruebas": [
+"T:Ambush adyacente con enemigos: pasa a Desordenado; ganador Movilizado",
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
+]
+},
+{
+"n": 323,
+"sec": "8.1",
+"pag": 11,
+"h": "95561fa56bf9",
+"ini": "Mobilized, except for blocks Ambushing from",
+"estado": "cubierta",
+"pruebas": [
+"T:Ambush adyacente con enemigos: pasa a Desordenado; ganador Movilizado",
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
+]
+},
+{
+"n": 324,
+"sec": "8.1",
+"pag": 11,
+"h": "db9258e0a23e",
+"ini": "They will now control the combat",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
+"T:Área sin resolver la controla el defensor"
+]
+},
+{
+"n": 325,
+"sec": "8.1",
+"pag": 11,
+"h": "7510add6d892",
+"ini": "If the Insurgent player won, they",
+"estado": "cubierta",
+"pruebas": [
+"T:Artillería capturada tras ganar insurgentes; reposición; Emboscada especial",
+"T:Artillería capturada: el insurgente elige qué Lashkar sustituir (orientaciones distintas)"
+]
+},
+{
+"n": 326,
+"sec": "8.1",
+"pag": 11,
+"h": "e2e93580dab3",
+"ini": "Forces block in the combat area",
+"estado": "cubierta",
+"pruebas": [
+"T:Artillería capturada tras ganar insurgentes; reposición; Emboscada especial",
+"T:Artillería capturada: el insurgente elige qué Lashkar sustituir (orientaciones distintas)"
+]
+},
+{
+"n": 327,
+"sec": "8.1",
+"pag": 11,
+"h": "f7141e490849",
+"ini": "Both players discard all cards played",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
+]
+},
+{
+"n": 328,
+"sec": "8.1",
+"pag": 11,
+"h": "1bacfd6e0300",
+"ini": "may replenish their hands by drawing",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
+]
+},
+{
+"n": 329,
+"sec": "8.1",
+"pag": 12,
+"h": "722257339b99",
+"ini": "12 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 330,
+"sec": "8.1",
+"pag": 12,
+"h": "70a4201521e2",
+"ini": "block of theirs that was eliminated",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
+]
+},
+{
+"n": 331,
+"sec": "8.1",
+"pag": 12,
+"h": "ea3e1e698ab6",
+"ini": "It is never compulsory to draw",
+"estado": "cubierta",
+"pruebas": [
+"T:Nunca es obligatorio robar tras el combate",
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 332,
+"sec": "8.1",
+"pag": 12,
+"h": "ece70406ffc6",
+"ini": "The combat is then complete, leaving",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
+]
+},
+{
+"n": 333,
+"sec": "8.1",
+"pag": 12,
+"h": "601334e35762",
+"ini": "If there are any more areas",
+"estado": "cubierta",
+"pruebas": [
+"T:El activo elige el siguiente combate"
+]
+},
+{
+"n": 334,
+"sec": "8.2",
+"pag": 12,
+"h": "acd3a715a012",
+"ini": "At the start of combat, the",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
+"T:Renuncia del atacante: bloques eliminados, sin robar"
+]
+},
+{
+"n": 335,
+"sec": "8.2",
+"pag": 12,
+"h": "1ad713408b3b",
+"ini": "At all other times the player",
+"estado": "cubierta",
+"pruebas": [
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
+]
+},
+{
+"n": 336,
+"sec": "8.2",
+"pag": 12,
+"h": "ee48168483fd",
+"ini": "The side with the lowest total",
+"estado": "cubierta",
+"pruebas": [
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord",
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
+]
+},
+{
+"n": 337,
+"sec": "8.2",
+"pag": 12,
+"h": "9b08c5e9f4bb",
+"ini": "Example: The Soviets commit the first",
+"estado": "cubierta",
+"pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
+]
+},
+{
+"n": 338,
+"sec": "8.2",
+"pag": 12,
+"h": "0884cd512b94",
+"ini": "Initiative then passes to the Insurgents,",
+"estado": "cubierta",
+"pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
+]
+},
+{
+"n": 339,
+"sec": "8.2",
+"pag": 12,
+"h": "cb02e4c83075",
+"ini": "They commit a Fortified Lashkar (2",
+"estado": "cubierta",
+"pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
+]
+},
+{
+"n": 340,
+"sec": "8.2",
+"pag": 12,
+"h": "fb2d0882c1a8",
+"ini": "The total Impact is now equal,",
+"estado": "cubierta",
+"pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
+]
+},
+{
+"n": 341,
+"sec": "8.2",
+"pag": 12,
+"h": "39fcf7f6d125",
+"ini": "The player with the initiative must",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
+]
+},
+{
+"n": 342,
+"sec": "8.2",
+"pag": 12,
+"h": "6a09775a1f4e",
+"ini": "If they pass, the combat ends",
+"estado": "cubierta",
+"pruebas": [
+"T:Pasar con empate: pierde pero sin bajas"
+]
+},
+{
+"n": 343,
+"sec": "8.2",
+"pag": 12,
+"h": "9cdfdaf9d7fa",
+"ini": "This means that combat ends as",
+"estado": "cubierta",
+"pruebas": [
+"T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
+]
+},
+{
+"n": 344,
+"sec": "8.2",
+"pag": 12,
+"h": "655b4d7beba4",
+"ini": "Combat can end with the Impact",
+"estado": "cubierta",
+"pruebas": [
+"T:Pasar con empate: pierde pero sin bajas"
+]
+},
+{
+"n": 345,
+"sec": "8.2",
+"pag": 12,
+"h": "d502c9fb191a",
+"ini": "In this case, the passing player",
+"estado": "cubierta",
+"pruebas": [
+"T:Pasar con empate: pierde pero sin bajas"
+]
+},
+{
+"n": 346,
+"sec": "8.3",
+"pag": 12,
+"h": "1fa056f42854",
+"ini": "Blocks are typically committed to combat",
+"estado": "cubierta",
+"pruebas": [
+"T:Compromiso con cartas coincidentes"
+]
+},
+{
+"n": 347,
+"sec": "8.3",
+"pag": 12,
+"h": "b0efbfc38266",
+"ini": "The card used to commit a",
+"estado": "cubierta",
+"pruebas": [
+"T:Compromiso con cartas coincidentes"
+]
+},
+{
+"n": 348,
+"sec": "8.3",
+"pag": 12,
+"h": "1da1bd5558de",
+"ini": "A block can only be committed",
+"estado": "cubierta",
+"pruebas": [
+"T:Compromiso con cartas coincidentes"
+]
+},
+{
+"n": 349,
+"sec": "8.3",
+"pag": 12,
+"h": "95cb7f8a5974",
+"ini": "The card used to commit a",
+"estado": "cubierta",
+"pruebas": [
+"T:Compromiso con cartas coincidentes"
+]
+},
+{
+"n": 350,
+"sec": "8.3",
+"pag": 12,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 351,
+"sec": "8.3",
+"pag": 12,
+"h": "feaed530945a",
+"ini": "There are no dedicated Captured Artillery",
+"estado": "cubierta",
+"pruebas": [
+"D:Compromiso"
+]
+},
+{
+"n": 352,
+"sec": "8.3",
+"pag": 12,
+"h": "0c3778dc9da1",
+"ini": "These units are taken to be",
+"estado": "cubierta",
+"pruebas": [
+"D:Compromiso"
+]
+},
+{
+"n": 353,
+"sec": "8.3",
+"pag": 12,
+"h": "48b256fdfff5",
+"ini": "Thus, during combat, the Insurgent player",
+"estado": "cubierta",
+"pruebas": [
+"D:Compromiso"
+]
+},
+{
+"n": 354,
+"sec": "8.3",
+"pag": 12,
+"h": "8bae1d450c1c",
+"ini": "Similarly, for the Soviets, the Spetsnaz",
+"estado": "cubierta",
+"pruebas": [
+"D:Compromiso"
+]
+},
+{
+"n": 355,
+"sec": "8.3",
+"pag": 12,
+"h": "8fdcd6286ca7",
+"ini": "Committed blocks should be tipped so",
+"estado": "no_normativa"
+},
+{
+"n": 356,
+"sec": "8.3",
+"pag": 12,
+"h": "ab4850b837ed",
+"ini": "When a block is committed to",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 357,
+"sec": "8.3",
+"pag": 12,
+"h": "3d3af71b0377",
+"ini": "Adjust the owning player’s Impact counter",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 358,
+"sec": "8.3",
+"pag": 12,
+"h": "60b6767d614b",
+"ini": "When committing a block, it’s crucial",
+"estado": "no_normativa"
+},
+{
+"n": 359,
+"sec": "8.3",
+"pag": 12,
+"h": "f3c2d3da3823",
+"ini": "Fire Support 3 Disordered 1",
+"estado": "no_normativa"
+},
+{
+"n": 360,
+"sec": "8.3",
+"pag": 12,
+"h": "5d391267187b",
+"ini": "IF only Armor in group: +1",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 361,
+"sec": "8.3",
+"pag": 12,
+"h": "eac4891c5287",
+"ini": "Cannot be targeted by ‘Defectors’ Each",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 362,
+"sec": "8.3",
+"pag": 12,
+"h": "c640f7541678",
+"ini": "The Soviet player could play a",
+"estado": "no_normativa"
+},
+{
+"n": 363,
+"sec": "8.3",
+"pag": 12,
+"h": "94f675cef6d7",
+"ini": "In this case, because the block",
+"estado": "no_normativa"
+},
+{
+"n": 364,
+"sec": "8.3",
+"pag": 12,
+"h": "83071bc79a89",
+"ini": "the Soviet player would move their",
+"estado": "no_normativa"
+},
+{
+"n": 365,
+"sec": "8.3",
+"pag": 12,
+"h": "12d1ae58ad60",
+"ini": "up three spaces on the Combat",
+"estado": "no_normativa"
+},
+{
+"n": 366,
+"sec": "8.3.1",
+"pag": 12,
+"h": "ddc57d0af49a",
+"ini": "Certain types of blocks may be",
+"estado": "no_normativa"
+},
+{
+"n": 367,
+"sec": "8.3.1",
+"pag": 12,
+"h": "b71becf19bec",
+"ini": "If the Warlord Stronghold is in",
+"estado": "cubierta",
+"pruebas": [
+"T:Warlord y DRAF en Ciudad se comprometen sin carta"
+]
+},
+{
+"n": 368,
+"sec": "8.3.1",
+"pag": 12,
+"h": "b6b1950cc4a3",
+"ini": "It always has an Impact value",
+"estado": "cubierta",
+"pruebas": [
+"T:Empates: soviéticos; insurgentes si Warlord comprometido",
+"T:Warlord y DRAF en Ciudad se comprometen sin carta"
+]
+},
+{
+"n": 369,
+"sec": "8.3.1",
+"pag": 12,
+"h": "1e8c73c8369d",
+"ini": "It cannot retreat after combat and",
+"estado": "cubierta",
+"pruebas": [
+"D:war",
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
+]
+},
+{
+"n": 370,
+"sec": "8.3.1",
+"pag": 12,
+"h": "41e524565bc1",
+"ini": "8.3.1.2 DRAF Defending a City",
+"estado": "no_normativa"
+},
+{
+"n": 371,
+"sec": "8.3.1",
+"pag": 12,
+"h": "2c90c8448cb6",
+"ini": "If the combat is taking place",
+"estado": "cubierta",
+"pruebas": [
+"D:war",
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
+]
+},
+{
+"n": 372,
+"sec": "8.3.1",
+"pag": 13,
+"h": "8285691e63d2",
+"ini": "13 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 373,
+"sec": "8.3.1",
+"pag": 13,
+"h": "58b77f3ee3fc",
+"ini": "The defender can commit blocks set",
+"estado": "cubierta",
+"pruebas": [
+"D:war",
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
+]
+},
+{
+"n": 374,
+"sec": "8.3.1",
+"pag": 13,
+"h": "962d980e01f7",
+"ini": "Block orientation Block location Card Required",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 375,
+"sec": "8.3.1",
+"pag": 13,
+"h": "142f797150e6",
+"ini": "Ambush Adjacent to Combat Area Yes",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 376,
+"sec": "8.3.1",
+"pag": 13,
+"h": "79edf14209df",
+"ini": "A block in the combat area",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 377,
+"sec": "8.3.1",
+"pag": 13,
+"h": "faba77b700df",
+"ini": "This will only be possible when",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 378,
+"sec": "8.3.1",
+"pag": 13,
+"h": "659884a49af8",
+"ini": "A defending player with the initiative",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 379,
+"sec": "8.3.1",
+"pag": 13,
+"h": "36beac94c8ad",
+"ini": "The block is then committed in",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera",
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
+]
+},
+{
+"n": 380,
+"sec": "8.3.1",
+"pag": 13,
+"h": "8c25e68fc727",
+"ini": "The attacking player can never commit",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 381,
+"sec": "8.3.1",
+"pag": 13,
+"h": "717e87c837a0",
+"ini": "Blocks committed to combat from adjacent",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 382,
+"sec": "8.3.1",
+"pag": 13,
+"h": "5ef87be4fa96",
+"ini": "Blocks in adjacent areas containing enemy",
+"estado": "cubierta",
+"pruebas": [
+"T:Ambush adyacente con enemigos: pasa a Desordenado; ganador Movilizado"
+]
+},
+{
+"n": 383,
+"sec": "8.3.1",
+"pag": 13,
+"h": "57c388dc8b9e",
+"ini": "There are two special cases that",
+"estado": "cubierta",
+"pruebas": [
+"T:Lashkar emboscada: cada par aporta 3",
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
+]
+},
+{
+"n": 384,
+"sec": "8.3.1",
+"pag": 13,
+"h": "52cfe3e46e1e",
+"ini": "Example: The Insurgent player commits one",
+"estado": "cubierta",
+"pruebas": [
+"D:Lashkar en Emboscada"
+]
+},
+{
+"n": 385,
+"sec": "8.3.1",
+"pag": 13,
+"h": "d66de2b4a703",
+"ini": "This increases their Impact total by",
+"estado": "cubierta",
+"pruebas": [
+"D:Lashkar en Emboscada"
+]
+},
+{
+"n": 386,
+"sec": "8.3.1",
+"pag": 13,
+"h": "3746dd10e382",
+"ini": "They still have the initiative and",
+"estado": "cubierta",
+"pruebas": [
+"D:Lashkar en Emboscada"
+]
+},
+{
+"n": 387,
+"sec": "8.3.1",
+"pag": 13,
+"h": "d17b432f9db3",
+"ini": "Committing a third Lashkar (Ambush) would",
+"estado": "cubierta",
+"pruebas": [
+"D:Lashkar en Emboscada"
+]
+},
+{
+"n": 388,
+"sec": "8.3.1",
+"pag": 13,
+"h": "a24ad5dea29d",
+"ini": "• Mujahideen (both Sunni and Shia)",
+"estado": "cubierta",
+"pruebas": [
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
+]
+},
+{
+"n": 389,
+"sec": "8.3.1",
+"pag": 13,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 390,
+"sec": "8.3.1",
+"pag": 13,
+"h": "1edc79dc1c75",
+"ini": "Design Note: The Mujahideen here represent",
+"estado": "cubierta",
+"pruebas": [
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
+]
+},
+{
+"n": 391,
+"sec": "8.3.1",
+"pag": 13,
+"h": "088b89b1a572",
+"ini": "This variable ambushing impact value simulates",
+"estado": "cubierta",
+"pruebas": [
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
+]
+},
+{
+"n": 392,
+"sec": "8.3.1",
+"pag": 13,
+"h": "8f33409abe3e",
+"ini": "The attacker can commit blocks set",
+"estado": "cubierta",
+"pruebas": [
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
+]
+},
+{
+"n": 393,
+"sec": "8.3.1",
+"pag": 13,
+"h": "d47a98b91344",
+"ini": "Defending blocks set to Fire Support",
+"estado": "cubierta",
+"pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
+]
+},
+{
+"n": 394,
+"sec": "8.3.1",
+"pag": 13,
+"h": "164bd0632510",
+"ini": "Attacking blocks in the combat area",
+"estado": "no_normativa"
+},
+{
+"n": 395,
+"sec": "8.3.1",
+"pag": 13,
+"h": "962d980e01f7",
+"ini": "Block orientation Block location Card Required",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
+]
+},
+{
+"n": 396,
+"sec": "8.3.1",
+"pag": 13,
+"h": "2275051b9281",
+"ini": "Fire Support Combat Area Yes",
+"estado": "no_normativa"
+},
+{
+"n": 397,
+"sec": "8.3.1",
+"pag": 13,
+"h": "151fea7b5d8d",
+"ini": "An attacking player with the initiative",
+"estado": "cubierta",
+"pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
+]
+},
+{
+"n": 398,
+"sec": "8.3.1",
+"pag": 13,
+"h": "36beac94c8ad",
+"ini": "The block is then committed in",
+"estado": "cubierta",
+"pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera",
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
+]
+},
+{
+"n": 399,
+"sec": "8.3.1",
+"pag": 13,
+"h": "d651d8df5b94",
+"ini": "The defending player can never commit",
+"estado": "cubierta",
+"pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
+]
+},
+{
+"n": 400,
+"sec": "8.4",
+"pag": 13,
+"h": "5992eb457577",
+"ini": "Immediately after a player commits a",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF"
+]
+},
+{
+"n": 401,
+"sec": "8.4",
+"pag": 13,
+"h": "609263ec137c",
+"ini": "This oppor- tunity arises after the",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF"
+]
+},
+{
+"n": 402,
+"sec": "8.4",
+"pag": 13,
+"h": "2a9d8ec1b3ea",
+"ini": "The way Loyalty Challenges are initiated",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF"
+]
+},
+{
+"n": 403,
+"sec": "8.4",
+"pag": 13,
+"h": "964dc4e9663d",
+"ini": "In either case, if the challenged",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
+"T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
+]
+},
+{
+"n": 404,
+"sec": "8.4",
+"pag": 13,
+"h": "317d50b89cf1",
+"ini": "The revealed card isn’t considered played",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
+"T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
+]
+},
+{
+"n": 405,
+"sec": "8.4",
+"pag": 14,
+"h": "62c97ec33d42",
+"ini": "14 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 406,
+"sec": "8.4",
+"pag": 14,
+"h": "3dcd06be6154",
+"ini": "The Soviet strategy card Russian Determination",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
+"T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
+]
+},
+{
+"n": 407,
+"sec": "8.4",
+"pag": 14,
+"h": "47e9ab2e1afd",
+"ini": "If the player with the initiative",
+"estado": "cubierta",
+"pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF"
+]
+},
+{
+"n": 408,
+"sec": "8.4",
+"pag": 14,
+"h": "1d48f7755159",
+"ini": "The effect of a successful Loyalty",
+"estado": "cubierta",
+"pruebas": [
+"T:Desertores: DRAF eliminado / Infantería desordenada; muyahidín aleatorio; Blindado/Spetsnaz inmunes"
+]
+},
+{
+"n": 409,
+"sec": "8.4",
+"pag": 14,
+"h": "6a8706777186",
+"ini": "In either case, a randomly selected",
+"estado": "cubierta",
+"pruebas": [
+"T:Desertores: DRAF eliminado / Infantería desordenada; muyahidín aleatorio; Blindado/Spetsnaz inmunes"
+]
+},
+{
+"n": 410,
+"sec": "8.4",
+"pag": 14,
+"h": "04ec73385aac",
+"ini": "These outcomes are summarized on the",
+"estado": "cubierta",
+"pruebas": [
+"T:Impacto se suma salvo desafío logrado",
+"T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)",
+"T:Desertores: DRAF eliminado / Infantería desordenada; muyahidín aleatorio; Blindado/Spetsnaz inmunes",
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
+"T:Desertores se retiran por Infantería eliminada"
+]
+},
+{
+"n": 411,
+"sec": "8.4",
+"pag": 14,
+"h": "1e42e1633659",
+"ini": "After resolving the Loyalty Challenge, play",
+"estado": "cubierta",
+"pruebas": [
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
+]
+},
+{
+"n": 412,
+"sec": "8.4",
+"pag": 14,
+"h": "dd243d9a4b5e",
+"ini": "Design Note: During the war, defections",
+"estado": "no_normativa"
+},
+{
+"n": 413,
+"sec": "8.4",
+"pag": 14,
+"h": "0f862f5f8628",
+"ini": "For many, the DRA offered a",
+"estado": "no_normativa"
+},
+{
+"n": 414,
+"sec": "8.4",
+"pag": 14,
+"h": "174fa7b3853a",
+"ini": "There were also cases, although far",
+"estado": "no_normativa"
+},
+{
+"n": 415,
+"sec": "8.4",
+"pag": 14,
+"h": "657509904f00",
+"ini": "Mean- while, the Soviets and DRA",
+"estado": "no_normativa"
+},
+{
+"n": 416,
+"sec": "8.4",
+"pag": 14,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 417,
+"sec": "8.5",
+"pag": 14,
+"h": "1afca9d9881a",
+"ini": "Impact is the measurement of effectiveness",
+"estado": "no_normativa"
+},
+{
+"n": 418,
+"sec": "8.5",
+"pag": 14,
+"h": "9d2ded4bf2a8",
+"ini": "Impact is recorded on the Combat",
+"estado": "no_normativa"
+},
+{
+"n": 419,
+"sec": "8.5",
+"pag": 14,
+"h": "9c4dba835561",
+"ini": "Each player keeps track of their",
+"estado": "no_normativa"
+},
+{
+"n": 420,
+"sec": "8.5",
+"pag": 14,
+"h": "0b4f918359d0",
+"ini": "After a player commits a block,",
+"estado": "cubierta",
+"pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
+]
+},
+{
+"n": 421,
+"sec": "8.5",
+"pag": 14,
+"h": "f4fdbc6610d1",
+"ini": "However, if their opponent reacts with",
+"estado": "cubierta",
+"pruebas": [
+"T:Impacto se suma salvo desafío logrado"
+]
+},
+{
+"n": 422,
+"sec": "8.5",
+"pag": 14,
+"h": "1d3b48f03d94",
+"ini": "A player is winning a combat",
+"estado": "cubierta",
+"pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa",
+"T:Empates: soviéticos; insurgentes si Warlord comprometido",
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
+]
+},
+{
+"n": 423,
+"sec": "8.5",
+"pag": 14,
+"h": "cb9073a4f2c1",
+"ini": "If their Impact totals are tied,",
+"estado": "cubierta",
+"pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa",
+"T:Empates: soviéticos; insurgentes si Warlord comprometido",
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
+]
+},
+{
+"n": 424,
+"sec": "8.5",
+"pag": 14,
+"h": "6c34f61278e7",
+"ini": "The player who is not winning",
+"estado": "cubierta",
+"pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa",
+"T:Empates: soviéticos; insurgentes si Warlord comprometido",
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
+]
+},
+{
+"n": 425,
+"sec": "8.6",
+"pag": 14,
+"h": "55b7549bf23b",
+"ini": "When the player with the initiative",
+"estado": "cubierta",
+"pruebas": [
+"T:Pasar con empate: pierde pero sin bajas"
+]
+},
+{
+"n": 426,
+"sec": "8.6",
+"pag": 14,
+"h": "42c14e0525e4",
+"ini": "The player with the highest Impact",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
+]
+},
+{
+"n": 427,
+"sec": "8.6.1",
+"pag": 14,
+"h": "028a32b1e37f",
+"ini": "The losing player must reveal all",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 428,
+"sec": "8.6.1",
+"pag": 14,
+"h": "5036bb025c1e",
+"ini": "All revealed Rumors blocks are also",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores",
+"T:Rumores: soviético se mueve como Blindado y vuelve a la sede si se retira"
+]
+},
+{
+"n": 429,
+"sec": "8.6.1",
+"pag": 14,
+"h": "8c37ac5cd551",
+"ini": "The losing player must prioritize removing",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 430,
+"sec": "8.6.1",
+"pag": 14,
+"h": "9795528a36d3",
+"ini": "Disordered blocks in the combat area",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 431,
+"sec": "8.6.1",
+"pag": 14,
+"h": "cef224c4adb9",
+"ini": "Committed Fortified blocks in the combat",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 432,
+"sec": "8.6.1",
+"pag": 14,
+"h": "ebc319d7f7c5",
+"ini": "Other committed blocks in the combat",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 433,
+"sec": "8.6.1",
+"pag": 14,
+"h": "b665b91bad57",
+"ini": "Committed blocks in adjacent areas",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 434,
+"sec": "8.6.1",
+"pag": 14,
+"h": "8cad9130d869",
+"ini": "Uncommitted blocks in the combat area",
+"estado": "cubierta",
+"pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 435,
+"sec": "8.6.1",
+"pag": 14,
+"h": "d166f8daa031",
+"ini": "They stop removing casualties as soon",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 436,
+"sec": "8.6.1",
+"pag": 14,
+"h": "2eb57c0bacf3",
+"ini": "If there are still further casualties",
+"estado": "cubierta",
+"pruebas": [
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 437,
+"sec": "8.6.1",
+"pag": 14,
+"h": "1ebc8e45bc41",
+"ini": "For the purposes of taking casualties,",
+"estado": "cubierta",
+"pruebas": [
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
+]
+},
+{
+"n": 438,
+"sec": "8.6.1",
+"pag": 14,
+"h": "4a4a7e3d68c4",
+"ini": "Each Lashkar set to Ambush only",
+"estado": "cubierta",
+"pruebas": [
+"T:Lashkar emboscada: cada par aporta 3",
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
+]
+},
+{
+"n": 439,
+"sec": "8.6.1",
+"pag": 15,
+"h": "fe6abb5f8ae1",
+"ini": "15 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 440,
+"sec": "8.6.1",
+"pag": 15,
+"h": "955ca40644a5",
+"ini": "Anytime the Warlord Stronghold is eliminated",
+"estado": "cubierta",
+"pruebas": [
+"T:Warlord eliminado: Control +1; Señores de la guerra tribales lo cancela"
+]
+},
+{
+"n": 441,
+"sec": "8.6.1",
+"pag": 15,
+"h": "e204fb3a7c3a",
+"ini": "Anytime a Soviet Infantry, Soviet Armor,",
+"estado": "cubierta",
+"pruebas": [
+"T:Guerreros de Dios: el muyahidín se ELIMINA (cuenta como baja para la reposición) y su impacto se suma otra vez",
+"T:Orden de bajas y valores"
+]
+},
+{
+"n": 442,
+"sec": "8.6.1",
+"pag": 15,
+"h": "5b85e3081b1f",
+"ini": "Either effect may result in the",
+"estado": "cubierta",
+"pruebas": [
+"T:Muerte súbita: Kabul insurgente o Afganistán sin insurgentes"
+]
+},
+{
+"n": 443,
+"sec": "8.6.2",
+"pag": 15,
+"h": "07bef7fc037a",
+"ini": "After all casualties have been taken,",
+"estado": "cubierta",
+"pruebas": [
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
+]
+},
+{
+"n": 444,
+"sec": "8.6.2",
+"pag": 15,
+"h": "8ece4bc55232",
+"ini": "Blocks may only retreat to areas",
+"estado": "cubierta",
+"pruebas": [
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
+]
+},
+{
+"n": 445,
+"sec": "8.6.2",
+"pag": 15,
+"h": "ffbac242d5b6",
+"ini": "If the defender lost the combat,",
+"estado": "cubierta",
+"pruebas": [
+"D:Retirada"
+]
+},
+{
+"n": 446,
+"sec": "8.6.2",
+"pag": 15,
+"h": "d52e36c756f2",
+"ini": "There are further restrictions on how",
+"estado": "cubierta",
+"pruebas": [
+"T:Retirada: topes por tipo de frontera y restricciones"
+]
+},
+{
+"n": 447,
+"sec": "8.6.2",
+"pag": 15,
+"h": "9fa5d611516a",
+"ini": "Additionally, whether attacker or defender, blocks",
+"estado": "cubierta",
+"pruebas": [
+"T:Retirada: topes por tipo de frontera y restricciones"
+]
+},
+{
+"n": 448,
+"sec": "8.6.2",
+"pag": 15,
+"h": "b86ab342ab9b",
+"ini": "i. an area with enemy blocks",
+"estado": "cubierta",
+"pruebas": [
+"T:Retirada: topes por tipo de frontera y restricciones"
+]
+},
+{
+"n": 449,
+"sec": "8.6.2",
+"pag": 15,
+"h": "5de9c784e403",
+"ini": "Insurgent blocks can never retreat into",
+"estado": "cubierta",
+"pruebas": [
+"D:Retirada"
+]
+},
+{
+"n": 450,
+"sec": "8.6.2",
+"pag": 15,
+"h": "acd1a2368c9a",
+"ini": "USSR area (even if already occupied",
+"estado": "cubierta",
+"pruebas": [
+"D:Retirada"
+]
+},
+{
+"n": 451,
+"sec": "8.6.2",
+"pag": 15,
+"h": "91aed558331f",
+"ini": "The Warlord Stronghold may never retreat",
+"estado": "cubierta",
+"pruebas": [
+"D:war"
+]
+},
+{
+"n": 452,
+"sec": "8.6.2",
+"pag": 15,
+"h": "48f0b3c69d9d",
+"ini": "The losing player may otherwise choose",
+"estado": "cubierta",
+"pruebas": [
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
+]
+},
+{
+"n": 453,
+"sec": "8.6.3",
+"pag": 15,
+"h": "f75c6fc59e4d",
+"ini": "Blocks committed to the combat by",
+"estado": "cubierta",
+"pruebas": [
+"T:Ambush adyacente con enemigos: pasa a Desordenado; ganador Movilizado",
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
+]
+},
+{
+"n": 454,
+"sec": "8.6.3",
+"pag": 15,
+"h": "49e26e6840db",
+"ini": "All other blocks committed to the",
+"estado": "cubierta",
+"pruebas": [
+"T:Ambush adyacente con enemigos: pasa a Desordenado; ganador Movilizado",
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
+]
+},
+{
+"n": 455,
+"sec": "8.6.3",
+"pag": 15,
+"h": "89e276f8558d",
+"ini": "The winning player will now control",
+"estado": "cubierta",
+"pruebas": [
+"T:Área sin resolver la controla el defensor"
+]
+},
+{
+"n": 456,
+"sec": "8.6.3",
+"pag": 15,
+"h": "b12a8ca8f46c",
+"ini": "Design Note: Some might wonder ‘why",
+"estado": "no_normativa"
+},
+{
+"n": 457,
+"sec": "8.6.3",
+"pag": 15,
+"h": "22bbb884379d",
+"ini": "Moreover, if a victorious defender’s committed",
+"estado": "no_normativa"
+},
+{
+"n": 458,
+"sec": "8.6.3",
+"pag": 15,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 459,
+"sec": "8.6.4",
+"pag": 15,
+"h": "9af7675145d2",
+"ini": "If the Insurgent player won the",
+"estado": "cubierta",
+"pruebas": [
+"T:Artillería capturada tras ganar insurgentes; reposición; Emboscada especial",
+"T:Artillería capturada: el insurgente elige qué Lashkar sustituir (orientaciones distintas)"
+]
+},
+{
+"n": 460,
+"sec": "8.6.4",
+"pag": 15,
+"h": "3521770cf510",
+"ini": "Design Note: This simulates not only",
+"estado": "no_normativa"
+},
+{
+"n": 461,
+"sec": "8.6.5",
+"pag": 15,
+"h": "b42d720937de",
+"ini": "Hand replenishment occurs as the final",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
+]
+},
+{
+"n": 462,
+"sec": "8.6.5",
+"pag": 15,
+"h": "26eba79ab23e",
+"ini": "Both players count all cards they",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
+]
+},
+{
+"n": 463,
+"sec": "8.6.5",
+"pag": 15,
+"h": "676f9e865b5b",
+"ini": "This includes all cards used to",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
+]
+},
+{
+"n": 464,
+"sec": "8.6.5",
+"pag": 15,
+"h": "32a5c5a4176d",
+"ini": "Each player then moves the cards",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
+]
+},
+{
+"n": 465,
+"sec": "8.6.5",
+"pag": 15,
+"h": "aa07914d1810",
+"ini": "If either player exhausts their deck",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 466,
+"sec": "8.6.5",
+"pag": 15,
+"h": "dfb3d574a3fb",
+"ini": "If both players exhaust their deck",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 467,
+"sec": "8.6.5",
+"pag": 15,
+"h": "7dab92f20c8c",
+"ini": "The combat area is controlled by",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 468,
+"sec": "8.6.5",
+"pag": 15,
+"h": "d6e8b79b8d53",
+"ini": "A player cannot draw a card",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
+]
+},
+{
+"n": 469,
+"sec": "9.0",
+"pag": 15,
+"h": "64a12e391d76",
+"ini": "Strategy cards provide players with unique",
+"estado": "no_normativa"
+},
+{
+"n": 470,
+"sec": "9.0",
+"pag": 15,
+"h": "f9c551fd20ec",
+"ini": "Each player will start with one",
+"estado": "cubierta",
+"pruebas": [
+"T:Preparación soviética",
+"T:Preparación insurgente"
+]
+},
+{
+"n": 471,
+"sec": "9.0",
+"pag": 15,
+"h": "7fae57378c5a",
+"ini": "The effect of each strategy card",
+"estado": "no_normativa"
+},
+{
+"n": 472,
+"sec": "9.0",
+"pag": 15,
+"h": "2faf1931d8ee",
+"ini": "The rest of this section outlines",
+"estado": "no_normativa"
+},
+{
+"n": 473,
+"sec": "9.0",
+"pag": 15,
+"h": "fdf21a2885cd",
+"ini": "Design Note: These cards are powerful",
+"estado": "no_normativa"
+},
+{
+"n": 474,
+"sec": "9.0",
+"pag": 15,
+"h": "91525261f90a",
+"ini": "For instance, the Soviets used their",
+"estado": "no_normativa"
+},
+{
+"n": 475,
+"sec": "9.0",
+"pag": 15,
+"h": "6b165cd90bfb",
+"ini": "So when the Soviets play the",
+"estado": "no_normativa"
+},
+{
+"n": 476,
+"sec": "9.0",
+"pag": 15,
+"h": "eecb75a5e458",
+"ini": "Similarly with Spetsnaz, CIA Intervention, etc.",
+"estado": "no_normativa"
+},
+{
+"n": 477,
+"sec": "9.0",
+"pag": 16,
+"h": "e20b099063dd",
+"ini": "16 BEAR TRAP — RULES OF",
+"estado": "no_normativa"
+},
+{
+"n": 478,
+"sec": "9.1",
+"pag": 16,
+"h": "8f974efe5e94",
+"ini": "Some strategy cards are played actively",
+"estado": "cubierta",
+"pruebas": [
+"T:Cartas activas: se juegan en turno de Estrategia y van al descarte"
+]
+},
+{
+"n": 479,
+"sec": "9.1",
+"pag": 16,
+"h": "29e774582d84",
+"ini": "When such a card is played",
+"estado": "cubierta",
+"pruebas": [
+"T:Cartas activas: se juegan en turno de Estrategia y van al descarte"
+]
+},
+{
+"n": 480,
+"sec": "9.1",
+"pag": 16,
+"h": "3d194251da56",
+"ini": "An active strategy card may also",
+"estado": "cubierta",
+"pruebas": [
+"T:Cartas activas: se juegan en turno de Estrategia y van al descarte"
+]
+},
+{
+"n": 481,
+"sec": "9.1",
+"pag": 16,
+"h": "e597cd333b69",
+"ini": "The strategy cards with active effects",
+"estado": "no_normativa"
+},
+{
+"n": 482,
+"sec": "9.2",
+"pag": 16,
+"h": "d1b94d54e6de",
+"ini": "Some strategy cards are played reactively,",
+"estado": "cubierta",
+"pruebas": [
+"T:Reactivas: Medios occidentales / Minas / Determinación rusa sólo ante su disparador"
+]
+},
+{
+"n": 483,
+"sec": "9.2",
+"pag": 16,
+"h": "a124a2bc8f90",
+"ini": "When such a card is played",
+"estado": "cubierta",
+"pruebas": [
+"T:Reactivas: Medios occidentales / Minas / Determinación rusa sólo ante su disparador"
+]
+},
+{
+"n": 484,
+"sec": "9.2",
+"pag": 16,
+"h": "c8b70e5ab02f",
+"ini": "A reactive strategy card may also",
+"estado": "cubierta",
+"pruebas": [
+"T:Reactivas: Medios occidentales / Minas / Determinación rusa sólo ante su disparador"
+]
+},
+{
+"n": 485,
+"sec": "9.2",
+"pag": 16,
+"h": "3c61e9580e94",
+"ini": "The strategy cards with reactive effects,",
+"estado": "no_normativa"
+},
+{
+"n": 486,
+"sec": "9.3",
+"pag": 16,
+"h": "f054d1c34808",
+"ini": "Through the resolution of the Normative",
+"estado": "cubierta",
+"pruebas": [
+"T:Devastación: un Pueblo devastado ya no es Pueblo",
+"T:Pakistán: +1 por devastación en cada área"
+]
+},
+{
+"n": 487,
+"sec": "9.3",
+"pag": 16,
+"h": "2581271f03fe",
+"ini": "Areas with a Devastation counter are",
+"estado": "cubierta",
+"pruebas": [
+"T:Devastación: un Pueblo devastado ya no es Pueblo",
+"T:Pakistán: +1 por devastación en cada área"
+]
+},
+{
+"n": 488,
+"sec": "10.0",
+"pag": 16,
+"h": "12497786030a",
+"ini": "Whenever a player needs to draw",
+"estado": "cubierta",
+"pruebas": [
+"T:Mazo vacío al robar: Ginebra"
+]
+},
+{
+"n": 489,
+"sec": "10.0",
+"pag": 16,
+"h": "bdcbc425c8c6",
+"ini": "The Insurgent player must reveal and",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: se elimina Rumores insurgentes de la URSS"
+]
+},
+{
+"n": 490,
+"sec": "10.0",
+"pag": 16,
+"h": "66ec56bdd3a6",
+"ini": "Check if the Soviet player controls",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: +4 Control con autopista conectada; si no, −1"
+]
+},
+{
+"n": 491,
+"sec": "10.0",
+"pag": 16,
+"h": "b17f3b1e0882",
+"ini": "If so, increase Soviet Control by",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: +4 Control con autopista conectada; si no, −1"
+]
+},
+{
+"n": 492,
+"sec": "10.0",
+"pag": 16,
+"h": "a2a4f2b3dba0",
+"ini": "If Soviet Control is now at",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 493,
+"sec": "10.0",
+"pag": 16,
+"h": "fcba8afc4149",
+"ini": "© 2026 GMT Games, LLC",
+"estado": "no_normativa"
+},
+{
+"n": 494,
+"sec": "10.0",
+"pag": 16,
+"h": "88f556074003",
+"ini": "Increase Soviet Fatigue by 1 for",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: Fatiga por cada ciudad controlada por insurgentes y +1 por URSS"
+]
+},
+{
+"n": 495,
+"sec": "10.0",
+"pag": 16,
+"h": "9322dee0ce8d",
+"ini": "If Soviet Fatigue is now at",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: Fatiga por cada ciudad controlada por insurgentes y +1 por URSS"
+]
+},
+{
+"n": 496,
+"sec": "10.0",
+"pag": 16,
+"h": "cf2e722826e9",
+"ini": "Advance the Geneva Talks counter by",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 497,
+"sec": "10.0",
+"pag": 16,
+"h": "5ea59a886795",
+"ini": "If it’s now on the 7",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: contador, 7.ª termina; mayor marcador gana"
+]
+},
+{
+"n": 498,
+"sec": "10.0",
+"pag": 16,
+"h": "213197835cf0",
+"ini": "Otherwise, continue the Geneva Talks process.",
+"estado": "no_normativa"
+},
+{
+"n": 499,
+"sec": "10.0",
+"pag": 16,
+"h": "aa78b950bd22",
+"ini": "Soviet Geneva Talks only: From each",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra soviética: revela y retira una unidad por ciudad; DRAF desordena la mitad"
+]
+},
+{
+"n": 500,
+"sec": "10.0",
+"pag": 16,
+"h": "2e50ffe923f6",
+"ini": "The revealed block is then moved",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra soviética: revela y retira una unidad por ciudad; DRAF desordena la mitad"
+]
+},
+{
+"n": 501,
+"sec": "10.0",
+"pag": 16,
+"h": "1cdf18ee01b9",
+"ini": "If a Soviet-controlled City has no",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra soviética: revela y retira una unidad por ciudad; DRAF desordena la mitad"
+]
+},
+{
+"n": 502,
+"sec": "10.0",
+"pag": 16,
+"h": "3b31bb12f634",
+"ini": "Insurgent Geneva Talks only: If the",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra insurgente: Fortaleza del señor de la guerra y Rumores en áreas controladas"
+]
+},
+{
+"n": 503,
+"sec": "10.0",
+"pag": 16,
+"h": "7f5706fdc3d9",
+"ini": "The Insurgent player may also place",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra insurgente: Fortaleza del señor de la guerra y Rumores en áreas controladas"
+]
+},
+{
+"n": 504,
+"sec": "10.0",
+"pag": 16,
+"h": "905ba658b1f3",
+"ini": "The player resolving the Geneva Talks",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra soviética: 2 cartas iguales de la reserva",
+"T:Ginebra insurgente: hasta 2 cartas distintas"
+]
+},
+{
+"n": 505,
+"sec": "10.0",
+"pag": 16,
+"h": "925455f38f5d",
+"ini": "The Insurgent player must choose two",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra soviética: 2 cartas iguales de la reserva",
+"T:Ginebra insurgente: hasta 2 cartas distintas"
+]
+},
+{
+"n": 506,
+"sec": "10.0",
+"pag": 16,
+"h": "4faebfc52dcb",
+"ini": "The player then reshuffles their discard",
+"estado": "cubierta",
+"pruebas": [
+"T:Ginebra: mazo = mazo + descarte + cartas nuevas, barajado"
+]
+},
+{
+"n": 507,
+"sec": "10.0",
+"pag": 16,
+"h": "26f089c94a85",
+"ini": "Design Note: The requirement for the",
+"estado": "no_normativa"
+},
+{
+"n": 508,
+"sec": "10.0",
+"pag": 16,
+"h": "371c56b68b21",
+"ini": "In contrast, the Insurgents are a",
+"estado": "no_normativa"
+},
+{
+"n": 509,
+"sec": "10.0",
+"pag": 16,
+"h": "25a2ca9dfc85",
+"ini": "Both players may go through the",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 510,
+"sec": "10.0",
+"pag": 16,
+"h": "2c3ef0f649ec",
+"ini": "This would count as two Geneva",
+"estado": "cubierta",
+"pruebas": [
+"T:Robo con mazo vacío durante el combate provoca Ginebra"
+]
+},
+{
+"n": 511,
+"sec": "10.0",
+"pag": 16,
+"h": "d58e36e2700c",
+"ini": "Design Note: After the adoption of",
+"estado": "no_normativa"
+},
+{
+"n": 512,
+"sec": "10.0",
+"pag": 16,
+"h": "f1c8dbf28ce6",
+"ini": "Beginning in June 1982, and continuing",
+"estado": "no_normativa"
+},
+{
+"n": 513,
+"sec": "10.0",
+"pag": 16,
+"h": "dea81871988f",
+"ini": "The timing of these talks is",
+"estado": "no_normativa"
+},
+{
+"n": 514,
+"sec": "10.0",
+"pag": 16,
+"h": "653a9a95d1a7",
+"ini": "While other events are also simulated",
+"estado": "no_normativa"
+},
+{
+"n": 515,
+"sec": "10.0",
+"pag": 16,
+"h": "2803ce2ac38b",
+"ini": "Each time a player plays through",
+"estado": "no_normativa"
+}
+]
+}

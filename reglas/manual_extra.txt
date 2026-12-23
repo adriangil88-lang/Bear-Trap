@@ -1,0 +1,15 @@
+# Fragmentos sin equivalente en el mapa viejo (índice nuevo): clave = (sección, inicio del texto normalizado) -> códigos
+2.1|Both players also have Rumors|C5
+2.1|They must be immediately removed from play|C62,C5
+2.1|The Soviet Rumors block starts the game|C5
+2.1|All blocks, whenever removed or eliminated|C62
+2.1|A block must be revealed to the other player|L
+2.1|Which blocks, and how many of each type|L
+2.2.1|IF eliminated: Soviet Fatigue not increased|D:Categorías de bajas
+5.1|They will not be available|C101
+5.2|They will not be available|C102
+5.1|Do not reveal the chosen pair|L
+8.0|All blocks in the area remain|L
+8.3.1|If the Warlord Stronghold is in|C23
+7.2|However, overrunning is not|C88
+9.0|Each player will start with one|C101,C102

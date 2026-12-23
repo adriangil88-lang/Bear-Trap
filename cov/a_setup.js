@@ -105,3 +105,7 @@ T([154,155,158,162],'Activación: quedarse, moverse o cambiar orientación',asyn
   const d=log.find(x=>x.kind==='act_do');A(d.opts.includes('move')&&d.opts.includes('orient')&&d.opts.includes('stay'));
 });
 module.exports={};
+T([1911],'El Fortín del señor de la guerra nunca se activa (3.1.2)',async()=>{
+  const g=scene({});g.gcount={S:0,I:0};put(g,'war','z01');const m=put(g,'lash','z01');
+  eq(g.activatable(I,'z01').length,1,'sólo el Lashkar');A(!g.activatable(I,'z01').some(b=>b.type==='war'),'el Fortín no se activa');
+});

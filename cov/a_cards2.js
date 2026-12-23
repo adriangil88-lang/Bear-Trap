@@ -41,3 +41,17 @@ T([1908],'Spetsnaz reactivo: un Pueblo vacío es de control insurgente y no es d
   const t=nbs[0];if(!t)return;const C={area,committed:new Set()};
   A(!g.spetsnazDestinations(C).includes(t),'pueblo vacío insurgente excluido');put(g,'inf',t);A(g.spetsnazDestinations(C).includes(t),'con un bloque soviético sí');
 });
+T([1909],'Campos de entrenamiento iraníes: 2 muyahidín chiíes en Irán y 1 en Hazarajat, Movilizados',async()=>{
+  const g=scene({});g.agents.S=mkAgent({});g.agents.I=mkAgent({});await run(g,()=>g.sa_iran());
+  const n=a=>g.blocksIn(a,I).filter(b=>b.type==='shi');eq(n('iran').length,2,'Irán');eq(n('hazarajat').length,1,'Hazarajat');
+  A([...n('iran'),...n('hazarajat')].every(b=>b.orient==='mob'),'Movilizados');
+});
+T([1910],'León del Panjshir: aparece un muyahidín desordenado; opción A = sin reabastecer y turno extra; opción B = descarte soviético',async()=>{
+  for(const op of ['a','b']){
+    const g=scene({});g.agents.S=mkAgent({});g.agents.I=mkAgent({lion_opt:byK(op)});cards(g,'S',['INF','INF','INF','ARM','ARM','ARM']);
+    await run(g,()=>g.sa_lion());
+    const m=g.blocksIn('panjshir',I);eq(m.length,1,'un bloque en el Panjshir');A(['sun','shi'].includes(m[0].type)&&m[0].orient==='dis','muyahidín desordenado');
+    if(op==='a'){A(g.noResupply.S,'los soviéticos no reabastecen');A(g.again,'turno inmediato extra');eq(g.hand.S.length,6)}
+    else{eq(g.hand.S.length,5,'descartan min(bloques en el Panjshir, mitad de la mano)=1');A(!g.noResupply.S)}
+  }
+});

@@ -255,3 +255,22 @@ Método distinto: en vez de comprobar el motor, comprueba **la propia batería d
 ### Oráculo 21 — segunda ronda (cierre de huecos)
 Se cerraron con pruebas dirigidas los huecos marcados: reparto de Rumores y Lashkar al reforzar (pueblos ofrecidos, límite de bloques, colocación real o «No colocar»); Artillería capturada (sólo con Lashkar en el área y Artillería en la reserva; el Lashkar vuelve a la reserva y la Artillería queda Desordenada); «Guerreros de Dios» (carta + muyahidín comprometido) y «Spetsnaz» (carta, sólo soviéticos, destinos y colocación en Emboscada); «Renunciar» sólo para el atacante en la primera ronda y «Pasar» en el resto; los insurgentes no entran en áreas soviéticas (`noEnterSov`); activación restringida de Reconciliación Nacional; áreas por activación (1/3/6); `commitBlock` (DRAF de ciudad, Guerreros, Lashkar en Emboscada 1-2-1-2); Guerreros perdedores eliminados; 2×cartas del turno 1 de ambos bandos y escenario introductorio (exactamente 2 Spetsnaz y 1 CIA + 1 Campos paquistaníes); fin del combate (Desertores retirados, sin robo al renunciar o sin cartas ni bajas); `ask` con una sola opción; HQ siempre soviético; `markContact`; «Detener» sólo tras el primer paso.
 Mediciones con semillas nuevas (60 mutantes, batería profunda): semilla 6 → 75 %, semilla 7 → 66,7 % → 75 %, semilla 8 → 73,3 %. Los supervivientes alcanzables se cubrieron o se clasificaron en `EQUIV` (50 entradas, `EQUIV:` equivalentes y `HUECO:` límites declarados). Las semillas siguientes pueden mostrar más supervivientes sin clasificar; el oráculo termina con error si los hay.
+
+## Oráculo 22 — índice frase a frase del reglamento contra las pruebas (2026-12-23)
+
+**Qué es.** Un índice automático y verificable: `reglas/reglas_indice.json` lista las 516 frases del reglamento (págs. 1–16, sin el solitario) con su huella, sección y página, y las clasifica en *cubierta* (nombra las pruebas que la vigilan), *no normativa* (ejemplos, notas de diseño, componentes, pies de página) o *hueco* (normativa sin prueba). `node audit_indice_reglas.js` lo comprueba sin intervención humana:
+- toda frase tiene estado y toda «cubierta» nombra al menos una prueba;
+- cada prueba de `cov/` citada **existe y pasa** (124 pruebas); cada comprobación dirigida (`audit_dirigidas.js`) o oráculo (`audit_victory.js`, `audit_logleak.js`) citado existe;
+- el reglamento no ha cambiado: se vuelve a extraer del PDF con `reglas/extraer.py` (PyMuPDF, por columnas) y se compara frase a frase por huella; una frase nueva o distinta aparece **sin clasificar** y da error (código 1);
+- autoprueba: se estropea una copia del índice de 8 formas (sin estado, sin pruebas, prueba inexistente, dirigida inexistente, frase borrada, huella cambiada, prueba que falla, hueco sin nota) y cada una debe detectarse.
+
+**Resultado.** 516 frases: 340 normativas, todas cubiertas (0 huecos), 176 no normativas; 107 de las 124 pruebas de `cov/` están ancladas a alguna frase (las 17 restantes verifican texto de las cartas del *Playbook*, no del reglamento). Por sección: 2.0 → 43, 3.0 → 16, 4.0 → 10, 5.0 → 24, 6.0 → 36, 7.0 → 32, 8.0 → 151, 9.0 → 9, 10.0 → 19 frases cubiertas.
+
+**Huecos reales encontrados y cerrados al construirlo** (3 pruebas nuevas en `cov/`, ahora 124): *Campos de entrenamiento iraníes* (2 chiíes en Irán + 1 en Hazarajat), *León del Panjshir* (muyahidín desordenado y las dos opciones) y *el Fortín del señor de la guerra nunca se activa* (3.1.2).
+
+**Límites incluidos en el propio oráculo (`F.limites`).**
+- La asignación frase→prueba se hizo leyendo el reglamento frase a frase (juicio humano/IA): el oráculo garantiza que la prueba existe, pasa y no se pierde, no que sea la más estricta posible (eso lo mide la mutación, oráculo 21).
+- La clasificación «no normativa» es manual; se lista por sección.
+- 241 de las 340 frases cubiertas dependen de una sola comprobación.
+- Si el PDF no está disponible (en el repositorio entregado no se incluye por ser material con derechos), se verifican las pruebas citadas pero no que el reglamento siga igual; con `BT_RULEBOOK=ruta.pdf` se activa.
+- La numeración antigua de `cov/` (ids de frase de una extracción previa) no se reutiliza: este índice es independiente de ella.
