@@ -205,11 +205,13 @@ async function juego(seed,sc='standard'){const rr=makeRng(seed+5);const ag=()=>(
      if(gen&&gen.opt!=='none'&&(n0-n1!==2))bad('Cartas turno 1','«Añadir 2×» debe retirar 2 cartas de la reserva soviética (seed '+seed+'): '+(n0-n1));
      const s0=[...trazas[0].hand.S,...trazas[0].deck.S,...trazas[0].disc.S,...trazas[0].cdisc.S].length,s1=[...trazas[1].hand.S,...trazas[1].deck.S,...trazas[1].disc.S,...trazas[1].cdisc.S].length;
      if(gen&&gen.opt!=='none'&&s1-s0!==2)bad('Cartas turno 1','«Añadir 2×» debe sumar 2 cartas al mazo soviético (seed '+seed+'): '+(s1-s0));
+     const i0=[...trazas[0].hand.I,...trazas[0].deck.I,...trazas[0].disc.I,...trazas[0].cdisc.I].length,i1=[...trazas[1].hand.I,...trazas[1].deck.I,...trazas[1].disc.I,...trazas[1].cdisc.I].length;
+     if(i1-i0!==2&&i1-i0!==0)bad('Cartas turno 1','«Añadir 2×» debe sumar 2 cartas insurgentes (seed '+seed+'): '+(i1-i0));if(i1-i0===2&&trazas[0].spool.I.length-trazas[1].spool.I.length!==2)bad('Cartas turno 1','la reserva insurgente debe bajar en 2');
      if(!gen)bad('Cartas turno 1','no se llegó a la decisión gen_cards (seed '+seed+')') } }
 
  // O. Refuerzos (turno): oferta de «rs_place» insurgente (muyahidín: ≥3 cartas, reserva de Mujahidín y un área afgana con bloque insurgente; Lashkar: ≥1 carta, reserva Lashkar/Rumores y un pueblo; «No colocar» siempre) y «rs_draf» soviético
  //    (colocar DRAF descartando una carta): el efecto debe ser exactamente +1 DRAF en el área y −1 carta si se elige «place», y nada si se elige «no». Comprobado en partidas aleatorias.
- { let nPlace=0,nDraf=0,nPlaceHechos=0;
+ { let nPlace=0,nDraf=0,nPlaceHechos=0,nLash=0,nTown=0;let pendTown=null,lashSes=null;
    for(let seed=1;seed<=14;seed++){const rr=makeRng(seed*7+1);let asks=0;let pendiente=null;
      const ag=side=>({async ask(g,r){
          if(pendiente){const p=pendiente;pendiente=null;const dH=p.h-g.hand.S.length,dD=g.at[p.area].filter(i=>g.blocks[i].type==='draf'&&g.blocks[i].side==='S').length-p.d;
@@ -218,11 +220,15 @@ async function juego(seed,sc='standard'){const rr=makeRng(seed+5);const ag=()=>(
          if(r.kind==='rs_place'){nPlace++;const hI=g.hand.I.length;const poolM=g.pool('I',['sun','shi']).length,poolL=g.pool('I',['lash','irum']).length;
            const afg=AREAS.some(a=>AREA[a].country==='AF'&&g.at[a].some(i=>g.blocks[i].side==='I')&&!(g.noEnterSov&&g.controlOf(a)==='S'));const pueblo=Object.keys(AREA).some(t=>g.isTown(t));
            const esp=[(hI>=3&&poolM>0&&afg)?'muj':null,(hI>=1&&poolL>0&&pueblo)?'lash':null,'none'].filter(Boolean).join(',');const got=r.options.map(o=>o.k).join(',');if(esp!==got)bad('Refuerzos rs_place','mano='+hI+' reservaMuj='+poolM+' reservaLash='+poolL+': esperado «'+esp+'», motor «'+got+'»')}
+         if(pendTown){const p=pendTown;pendTown=null;const b=g.blocks[p.id];if(p.k==='skip'?b.loc===p.to:b.loc!==p.to)bad('Refuerzo Lashkar','bloque '+p.type+' '+(p.k==='skip'?'«No colocar» pero se movió':'debía quedar en '+p.to+' y está en '+b.loc))}
+         if(r.kind==='rs_town'&&lashSes){nTown++;lashSes.asks++;const libres=Object.keys(AREA).filter(t=>g.isTown(t)&&!(g.noEnterSov&&g.controlOf(t)==='S')&&!lashSes.placed.has(t));const esp=libres.concat(['skip']).sort().join(',');const got=r.options.map(o=>o.k).sort().join(',');
+           if(esp!==got)bad('Refuerzo Lashkar','pueblos ofrecidos: esperado «'+esp+'», motor «'+got+'»');const lim=lashSes.rum+Math.ceil(lashSes.las/2);if(lashSes.asks>lim)bad('Refuerzo Lashkar','más preguntas ('+lashSes.asks+') que Rumores+mitad de Lashkar ('+lim+')');
+           const i=Math.floor(rr()*r.options.length);const k=r.options[i].k;if(k!=='skip')lashSes.placed.add(k);pendTown={id:r.block,type:r.type,k,to:k==='skip'?g.blocks[r.block].loc:k};return i}
          if(r.kind==='rs_draf'){nDraf++;const place=rr()<0.5;const i=r.options.findIndex(o=>o.k===(place?'place':'no'));pendiente={place,area:r.ctx.area,h:g.hand.S.length,d:g.at[r.ctx.area].filter(j=>g.blocks[j].type==='draf'&&g.blocks[j].side==='S').length};
            if(i>=0)return i}
-         return Math.floor(rr()*r.options.length)},async multi(g,r){return r.items.slice(0,r.min)},async notify(){}});
+         return Math.floor(rr()*r.options.length)},async multi(g,r){if(r.kind==='rs_lash_disc'){nLash++;lashSes={placed:new Set(),asks:0,hand:g.hand.I.length,rum:g.pool('I',['irum']).length,las:g.pool('I',['lash']).length}}return r.items.slice(0,r.min)},async notify(){}});
      const g=new Game({seed,scenario:'standard',agents:{S:ag('S'),I:ag('I')}});try{await g.run()}catch(e){if(!(e instanceof Stop)&&!/GameEnd|fin/.test(e.constructor.name+e.message))throw e}}
-   if(nPlace<10||nDraf<10)bad('Refuerzos','pocas muestras: rs_place '+nPlace+', rs_draf '+nDraf) }
+   if(nPlace<10||nDraf<10||nTown<5)bad('Refuerzos','pocas muestras: rs_place '+nPlace+', rs_draf '+nDraf+', rs_town '+nTown) }
 
  // P. Opciones de compromiso de bloques en combate (8.3-8.4): sin carta sólo se pueden comprometer Guerreros de Dios/«war», Lashkar o bloques en Emboscada del DEFENSOR (gratis) y el DRAF soviético
  //    que defiende una ciudad (una vez); los bloques ya comprometidos no se ofrecen; los bloques insurgentes «Fuego» de áreas adyacentes se ofrecen sólo al ATACANTE y no a través de frontera difícil.
@@ -286,6 +292,107 @@ async function juego(seed,sc='standard'){const rr=makeRng(seed+5);const ag=()=>(
      for(const [side,t] of [['S','draf'],['S','inf'],['I','sun']]){const g=scene({});const C=mkC(g,a,side==='S'?'I':'S');const b=put(g,t,a);const o=g.retreatOptions(C,side,b,{}).map(x=>x.area);const hay=nbs.some(([x])=>o.includes(x));
        const esp=(side==='S'&&t==='inf');n++;if(hay&&!esp)bad('Retirada','«'+t+'» ('+side+') no puede retirarse a la URSS desde '+a+': '+o.join(','));if(!hay&&esp)bad('Retirada','la Infantería soviética sí puede retirarse a la URSS desde '+a+': '+o.join(','))}}
    if(n<3)bad('Retirada','sin áreas fronterizas con la URSS para probar') }
+
+ // W. Reconciliación Nacional (turno restringido, cualquier número de áreas): se ofrecen todas las áreas activables aún no elegidas más «Hecho», hasta elegir «Hecho»
+ { const g=scene({});cards(g,'S',['pnr']);put(g,'arm','z20');put(g,'inf','kabul');put(g,'inf','z21');put(g,'inf','z10');put(g,'sun','z10');put(g,'sun','z21');put(g,'sun','z20');let n=0,vistos=[],stop=false;
+   g.agents.S.ask=async(gg,r)=>{if(stop)throw new Stop();if(r.kind==='pnr_arm')return 0;if(r.kind==='act_area'){n++;const esp=AREAS.filter(a=>!r.ctx.chosen.includes(a)&&gg.activatable('S',a).length>0).concat(['done']).sort().join(',');const got=r.options.map(o=>o.k).sort().join(',');
+       if(esp!==got)bad('Reconciliación Nacional','áreas ofrecidas: esperado «'+esp+'», motor «'+got+'»');if(n<=2){const i=r.options.findIndex(o=>o.k!=='done');return i}const i=r.options.findIndex(o=>o.k==='done');stop=true;return i}return 0};
+   g.agents.I.ask=async()=>0;try{await g.sa_pnr()}catch(e){if(!(e instanceof Stop))bad('Reconciliación Nacional',e.message)}
+   if(n<3)bad('Reconciliación Nacional','se esperaban ≥3 preguntas de área (2 elegidas + «Hecho») y hubo '+n) }
+ // V. «Los insurgentes no entran en áreas controladas por los soviéticos» (noEnterSov): los pasos de un grupo insurgente excluyen esas áreas; los soviéticos no se ven afectados
+ { let nex=0;for(const side of ['I','S']){for(const a of AREAS){const mk=ns=>{const g=scene({});g.noEnterSov=ns;g.restricted=false;g.handled=new Set();g.actType='normal';const b=put(g,side==='I'?'sun':'inf',a);const gp=g.groupProps(side,[b]);return {g,o:g.stepOptions(side,[b],gp,[a],false,a).map(x=>x.to).filter(Boolean).sort()}};
+       const x=mk(false),y=mk(true);const esp=side==='I'?x.o.filter(t=>x.g.controlOf(t)!=='S'):x.o;if(side==='I'&&x.o.length!==esp.length)nex++;
+       if(JSON.stringify(y.o)!==JSON.stringify(esp))bad('noEnterSov',side+' en '+a+': esperado '+esp+', motor '+y.o)}}
+   if(nex<1)bad('noEnterSov','ningún caso con un área controlada por los soviéticos junto a un grupo insurgente') }
+ // U. Opciones de cada ronda de combate (partidas aleatorias): la última opción es «Renunciar» sólo para el ATACANTE en la primera ronda y «Pasar» en el resto; «Guerreros de Dios» exige la carta y un muyahidín comprometido (sólo insurgentes); «Spetsnaz» exige la carta (sólo soviéticos); y la Artillería capturada sólo tras ganar el insurgente
+ { let nc=0,nw=0,nsp=0,nart=0,nconc=0,npass=0;
+   for(let seed=1;seed<=14;seed++){const rr=makeRng(seed*13+5);let asks=0,pend=null;
+     const ag=()=>({async ask(g,r){
+         if(pend){const p=pend;pend=null;const t=g.blocks[p.tgt];if(p.yes){if(t.loc!=='pool')bad('Artillería capturada','el Lashkar sustituido debe volver a la reserva: '+t.loc);if(!g.at[p.area].some(i=>g.blocks[i].type==='art'&&g.blocks[i].orient==='dis'))bad('Artillería capturada','la Artillería debe quedar Desordenada en el área')}else if(t.loc==='pool')bad('Artillería capturada','«No sustituir» no mueve el Lashkar')}
+         if(++asks>2500)throw new Stop();
+         if(r.kind==='combat_commit'){nc++;const side=r.ctx.C.init,last=r.options[r.options.length-1].k;const kinds=r.options.map(o=>o.k);const esperadoUlt=(r.ctx.first&&side===r.ctx.C.att)?'concede':'pass';
+           if(last!==esperadoUlt)bad('Ronda de combate','última opción «'+last+'», esperado «'+esperadoUlt+'» (primera='+r.ctx.first+', turno '+side+', atacante '+r.ctx.C.att+')');if(last==='concede')nconc++;else npass++;
+           const comp=r.ctx.C.committed.map(id=>g.blocks[id]).filter(b=>b.side==='I'&&(b.type==='sun'||b.type==='shi')&&b.loc!=='pool').length;
+           const hw=g.hand.I.some(c=>String(c.k).toLowerCase()==='warriors'),hs=g.hand.S.some(c=>String(c.k).toLowerCase()==='spetsnaz');
+           const eW=side==='I'&&hw&&comp>0;
+           if(kinds.includes('warriors')!==eW)bad('Ronda de combate','«Guerreros de Dios» '+(kinds.includes('warriors')?'ofrecido':'no ofrecido')+' con carta='+hw+' muyahidines comprometidos='+comp+' turno '+side);if(kinds.includes('warriors'))nw++;
+           if(kinds.includes('spetsnaz')&&(side!=='S'||!hs))bad('Ronda de combate','«Spetsnaz» ofrecido sin carta o a los insurgentes');if(kinds.includes('spetsnaz'))nsp++}
+         if(r.kind==='art_swap'){nart++;const area=r.ctx.area;const las=g.blocksIn(area,'I').filter(b=>b.type==='lash');if(!las.length||!g.pool('I',['art']).length)bad('Artillería capturada','se ofrece sin Lashkar en el área o sin Artillería en la reserva');
+           const yes=rr()<0.5;pend={yes,area,tgt:las[0].id};if(las.length>1)pend=null;return r.options.findIndex(o=>o.k===(yes?'yes':'no'))}
+         return Math.floor(rr()*r.options.length)},async multi(g,r){return r.items.slice(0,r.min)},async notify(){}});
+     const g=new Game({seed,scenario:'standard',agents:{S:ag(),I:ag()}});try{await g.run()}catch(e){if(!(e instanceof Stop)&&!/GameEnd|FIN DE/.test(e.constructor.name+e.message))throw e}}
+   if(nc<50||nconc<5||npass<5)bad('Ronda de combate','pocas muestras: rondas '+nc+', renunciar '+nconc+', pasar '+npass) }
+
+ // U2. Combate guiado: «Guerreros de Dios» sólo con la carta y un muyahidín insurgente comprometido; «Spetsnaz» sólo para los soviéticos con la carta; Artillería capturada tras ganar el insurgente
+ { let nW=0,nWo=0;
+   for(const warr of [false,true])for(const pol of ['commit','pass'])for(const att of ['S','I'])for(const spz of [false,true]){
+     const g=scene({});cards(g,'S',spz?['spetsnaz']:[]);cards(g,'I',warr?['warriors']:[]);const area='z20';put(g,'inf',area);put(g,'inf',area);put(g,'sun',area);put(g,'sun',area);put(g,'lash',area);{const nb=Object.entries(ADJ[area]).find(([x,t])=>t!=='impassable'&&t!=='difficult'&&AREA[x].country==='AF');if(nb){put(g,'sun',nb[0],'fire');put(g,'sun',nb[0],'fire')}}
+     const mk=side=>async(gg,r)=>{if(r.kind!=='combat_commit')return 0;const C=r.ctx.C,ks=r.options.map(o=>o.k);const last=ks[ks.length-1];
+       const comp=C.committed.map(id=>gg.blocks[id]).filter(b=>b.side==='I'&&(b.type==='sun'||b.type==='shi')&&b.loc!=='pool').length;const eW=C.init==='I'&&warr&&comp>0;
+       if(ks.includes('warriors')!==eW)bad('Guerreros de Dios','ofrecido='+ks.includes('warriors')+' con carta='+warr+', muyahidines comprometidos='+comp+', turno '+C.init);if(ks.includes('warriors'))nW++;else if(C.init==='I'&&warr)nWo++;
+       if(ks.includes('spetsnaz')&&(!spz||C.init!=='S'))bad('Spetsnaz','ofrecido sin la carta o a los insurgentes (carta='+spz+', turno '+C.init+')');if(spz&&C.init==='S'&&!ks.includes('spetsnaz')&&gg.spetsnazDestinations(C).length)bad('Spetsnaz','con la carta y destinos no se ofrece');
+       if(last!==((r.ctx.first&&C.init===C.att)?'concede':'pass'))bad('Ronda de combate','última opción «'+last+'» (primera='+r.ctx.first+')');
+       if(pol==='commit'){const i=ks.findIndex(k=>!['pass','concede','warriors','spetsnaz'].includes(k));if(i>=0)return i}return ks.length-1};
+     g.agents.S.ask=mk('S');g.agents.I.ask=mk('I');try{await g.combat(area,att)}catch(e){if(!/FIN DE|GameEnd/.test(e.constructor.name+e.message))bad('Combate guiado',e.message)}}
+   if(nW<1||nWo<1)bad('Guerreros de Dios','el escenario guiado no produjo casos (ofrecido '+nW+', no ofrecido '+nWo+')') }
+ // U3. Artillería capturada: tras ganar el insurgente con un Lashkar en el área y Artillería en la reserva se ofrece sustituir; si no hay Lashkar o no queda Artillería, no se ofrece
+ for(const [lash,art] of [[true,true],[false,true],[true,false]]){const g=scene({});cards(g,'S',[]);cards(g,'I',[]);const area='z20';put(g,'inf',area);put(g,'sun',area);put(g,'sun',area);if(lash)put(g,'lash',area);
+   if(!art)for(const b of g.find('art'))if(b.loc==='pool')g.moveBlock(b.id,'elim');
+   let ofr=0;const C=mkC(g,area,'S');g.C=C;g.elimThisCombat=C.elim;g.infElimThisCombat=0;C.imp={S:0,I:5};
+   g.agents.S.ask=async()=>0;g.agents.I.ask=async(gg,r)=>{if(r.kind==='art_swap'){ofr++;return 0}return 0};
+   try{await g.resolveCombat(C)}catch(e){if(!/FIN DE|GameEnd/.test(e.constructor.name+e.message))bad('Artillería capturada',e.message)}
+   if(C.winner!=='I'){bad('Artillería capturada','preparación: debía ganar el insurgente');continue}
+   const esp=(lash&&art&&g.blocksIn(area,'I').length>0)?1:0;
+   if(ofr!==esp&&!(esp===1&&ofr===0&&!g.blocksIn(area,'I').some(b=>b.type==='lash')&&false))bad('Artillería capturada','Lashkar='+lash+' Artillería en reserva='+art+': ofertas '+ofr+', esperado '+esp)}
+
+ // X. Spetsnaz en combate (carta): sólo con el bloque Spetsnaz disponible (en reserva/mapa y no comprometido) y a un área adyacente no imposible, donde los soviéticos puedan estar y que no controlen los insurgentes; se coloca en Emboscada y la carta se descarta
+ { for(const a of ['z20','kabul','panjshir','herat']){for(const est of ['aside','comprometido','elim','mapa']){const g=scene({});const C=mkC(g,a,'S');cards(g,'S',['spetsnaz']);const z=g.find('spz')[0];
+       if(est==='elim')g.moveBlock(z.id,'elim');if(est==='comprometido'){C.committed.add(z.id)}if(est==='mapa')g.moveBlock(z.id,'z21');
+       const got=g.spetsnazDestinations(C).sort();const disp=est==='aside'||est==='mapa';
+       const esp=disp?Object.entries(ADJ[a]).filter(([nb,t])=>t!=='impassable'&&g.controlOf(nb)!=='I'&&(AREA[nb].country==='AF'||AREA[nb].kind==='ssr')).map(x=>x[0]).sort():[];
+       if(JSON.stringify(got)!==JSON.stringify(esp))bad('Spetsnaz','desde '+a+' con el bloque '+est+': destinos esperados «'+esp+'», motor «'+got+'»')}}
+   const g=scene({});cards(g,'S',['spetsnaz']);const C=mkC(g,'z20','S');const ds=g.spetsnazDestinations(C);if(!ds.length)bad('Spetsnaz','sin destinos en z20');else{
+     g.agents.S.ask=async(gg,r)=>r.kind==='spetsnaz_dest'?r.options.findIndex(o=>o.k===ds[ds.length-1]):0;await g.playSpetsnazCombat(C);const z=g.find('spz')[0];
+     if(z.loc!==ds[ds.length-1]||z.orient!=='amb')bad('Spetsnaz','debe quedar en '+ds[ds.length-1]+' en Emboscada: '+z.loc+' '+z.orient);if(g.hand.S.some(c=>c.k==='spetsnaz'))bad('Spetsnaz','la carta se descarta') } }
+
+ // Y. Varios pequeños: ask con una sola opción (sin «force» no se pregunta; con «force» sí); HQ siempre soviético; markContact; recuento de eliminados del combate; «Detener» sólo tras el primer paso; bloques perdedores que se retiran quedan Desordenados; sin cartas ni bajas no se roba
+ { const g=scene({});let nA=0;g.agents.S.ask=async()=>{nA++;return 0};const r1=await g.ask('S','prueba',[{k:'a'}]);const r2=await g.ask('S','prueba',[{k:'a'}],{force:1});
+   if(nA!==1||r1!==0||r2!==0)bad('ask','una sola opción: sin force no se pregunta y con force sí (preguntas '+nA+')');
+   if(g.controlOf('hq')!=='S')bad('Control','el HQ siempre es soviético');
+   const g2=scene({});g2.elimThisCombat={S:0,I:0};const x=put(g2,'inf','z20'),y=put(g2,'sun','z20');g2.eliminate(x.id,'combat');g2.eliminate(y.id,'combat');if(g2.elimThisCombat.S!==1||g2.elimThisCombat.I!==1)bad('Eliminados del combate','cuenta S/I '+JSON.stringify(g2.elimThisCombat)+', esperado 1/1');
+   const g3=scene({});g3.elimThisCombat={S:0,I:0};const z=put(g3,'inf','z20');g3.eliminate(z.id,'combat',{cnt:false});if(g3.elimThisCombat.S!==0)bad('Eliminados del combate','cnt:false no cuenta');
+   for(const [bs,ds,esp] of [[['inf'],['sun'],true],[['inf'],[],false],[[],['sun'],false]]){const g4=scene({});const a='z20';for(const t of bs)put(g4,t,a);for(const t of ds)put(g4,t,a);g4.markContact(a,'S');if(g4.pending.has(a)!==esp)bad('markContact','S:'+bs+' I:'+ds+' → pendiente='+g4.pending.has(a)+', esperado '+esp)} }
+ // Y2. En moveGroup «Detener» no aparece en el primer paso y sí en los siguientes; entrar en un área enemiga deja combate pendiente
+ { const g=scene({});const a='z20';put(g,'inf',a);const grp=[g.at[a].map(i=>g.blocks[i]).find(b=>b.type==='inf')];g.restricted=false;g.handled=new Set();g.actType='normal';const vistos=[];
+   g.agents.S.ask=async(gg,r)=>{if(r.kind==='move_step'){vistos.push(r.options.some(o=>o.k==='stop'));if(vistos.length===1){const i=r.options.findIndex(o=>o.k==='step');return i}const st=r.options.findIndex(o=>o.k==='stop');return st>=0?st:0}return 0};
+   try{await g.moveGroup('S',grp,a)}catch(e){bad('moveGroup',e.message)}if(vistos[0]!==false)bad('moveGroup','«Detener» no debe ofrecerse antes del primer paso');if(vistos.length>1&&vistos[1]!==true)bad('moveGroup','«Detener» debe ofrecerse tras el primer paso') }
+ // Z. Retirada tras perder: los bloques que se quedan en el área (no «Guerreros») quedan Desordenados
+ { const g=scene({});put(g,'draf','z20');put(g,'draf','z20');put(g,'lash','z20');put(g,'lash','z20');cards(g,'S',[]);cards(g,'I',[]);const C=mkC(g,'z20','S');C.imp={S:0,I:1};C.init='S';
+   try{await g.resolveCombat(C)}catch(e){}if(C.winner!=='I')bad('Retirada','preparación');else for(const b of Object.values(g.blocks).filter(x=>x.side==='S'&&AREA[x.loc]&&x.type==='draf')){const d=b.loc==='z20';if(d&&b.orient!=='dis')bad('Retirada','los bloques perdedores que permanecen en el área quedan Desordenados: '+b.type+' '+b.orient);} }
+ { const g=scene({});const C=mkC(g,'z20','S');cards(g,'I',[]);cards(g,'S',[]);deckN(g,'S',10,'INF');deckN(g,'I',10,'SUN');let q=0;g.agents.S.ask=async(gg,r)=>{if(r.options.some(o=>o.k==='n'))q++;return 0};g.agents.I.ask=g.agents.S.ask;await g.combatEnd(C,{skipResolve:true,conceded:false});if(q!==0)bad('combatEnd','sin cartas jugadas ni bajas no se roba ('+q+')') }
+
+ { // N2. Introductorio: tras generar cartas, los soviéticos tienen exactamente 2 Spetsnaz y los insurgentes exactamente 1 CIA y 1 Campos paquistaníes entre mano y mazo
+   const ag=()=>({async ask(g,r){if(r.kind==='turntype'&&g.__intro)throw new Stop();return 0},async multi(g,r){return r.items.slice(0,r.min)},async notify(g,s,i){if(i&&/Spetsnaz/.test(i.text||''))g.__intro=true}});
+   const g=new Game({seed:11,scenario:'intro',agents:{S:ag(),I:ag()}});try{await g.run()}catch(e){if(!(e instanceof Stop))throw e}
+   const z=(side,k)=>[...g.hand[side],...g.deck[side]].filter(c=>c.k===k).length;
+   if(!g.__intro)bad('Intro: cartas','no se llegó a la generación de cartas');else{if(z('S','spetsnaz')!==2)bad('Intro: cartas','Spetsnaz soviéticos en mano+mazo: '+z('S','spetsnaz')+', esperado 2');if(z('I','cia')!==1||z('I','pakistan')!==1)bad('Intro: cartas','CIA/Pakistán insurgentes: '+z('I','cia')+'/'+z('I','pakistan')+', esperado 1/1')} }
+
+ // Q2. Número de áreas por activación: Urgente según carta (1), Esencial 1, Restringida hasta 3, Mayor hasta 6 (4.1)
+ for(const [tipo,max] of [['essential',1],['restricted',3],['major',6]]){const g=scene({});cards(g,'S',['INF','INF','INF']);const as=['z20','z21','z10','z09','z07','z15','z22','kabul','herat'];for(const a of as)put(g,'inf',a);let n=0,fin=false;
+   g.agents.S.ask=async(gg,r)=>{if(fin)throw new Stop();if(r.kind==='acttype')return r.options.findIndex(o=>o.k===tipo);if(r.kind==='act_area'){n++;const i=r.options.findIndex(o=>o.k!=='done');return i>=0?i:0}fin=true;return 0};
+   g.agents.S.multi=async(gg,r)=>r.items.slice(0,r.min);try{await g.activationTurn('S')}catch(e){if(!(e instanceof Stop))bad('Activación',e.message)}
+   if(n!==max)bad('Activación',tipo+': áreas elegibles '+n+', esperado '+max)}
+
+ // Z2. Guerreros de Dios («war») que pierden el combate se eliminan; DRAF de ciudad: elegir comprometerlo marca drafCity (una vez por combate)
+ { const g=scene({});put(g,'sun','z20');put(g,'war','z20');cards(g,'S',[]);cards(g,'I',[]);put(g,'inf','z21');const C=mkC(g,'z20','S');C.imp={S:5,I:0};C.init='I';C.committed.add(g.find('war')[0].id);
+   try{await g.resolveCombat(C)}catch(e){if(!/FIN DE|GameEnd/.test(e.constructor.name+e.message))bad('war',e.message)}
+   if(C.winner!=='S')bad('Guerreros','preparación: debía ganar el soviético');else if(g.find('war').some(b=>AREA[b.loc]))bad('Guerreros','los Guerreros de Dios del perdedor deben eliminarse: '+g.find('war').map(b=>b.loc)) }
+ { // commitBlock: DRAF de ciudad marca drafCity; Guerreros marcan warlord; Lashkar en Emboscada vale 1, 2, 1, 2… (cada pareja 1+2); el Impacto comprometido queda registrado
+   const city=AREAS.find(a=>AREA[a].kind==='city'&&a!=='hq');const g=scene({});cards(g,'S',[]);cards(g,'I',[]);const C=mkC(g,city,'I');const d=put(g,'draf',city);const o=g.commitOptions(C,'S').find(x=>x.drafCity);if(!o)bad('DRAF de ciudad','no se ofrece comprometer el DRAF de la ciudad');
+   else{await g.commitBlock(C,'S',o);if(!C.drafCity)bad('DRAF de ciudad','al comprometerlo debe marcarse C.drafCity');if(!C.committed.has(d.id))bad('DRAF de ciudad','el bloque queda comprometido');if(C.cimp[d.id]===undefined)bad('DRAF de ciudad','se registra su Impacto')}
+   const g2=scene({});const C2=mkC(g2,'z20','S');const w=put(g2,'war','z20');await g2.commitBlock(C2,'I',{block:w.id,how:'free'});if(!C2.warlord)bad('Guerreros','comprometer un Guerrero marca warlord');
+   const g3=scene({});const C3=mkC(g3,'z20','S');const vals=[];for(let k=0;k<4;k++){const l=put(g3,'lash','z20','amb');await g3.commitBlock(C3,'I',{block:l.id,how:'free'});vals.push(C3.cimp[l.id])}
+   if(vals.join()!=='1,2,1,2')bad('Lashkar en Emboscada','valores comprometidos '+vals+', esperado 1,2,1,2') }
  // C6. IA: decisiones con prior propio que la batería no alcanzaba (reacción Guerreros de Dios; fin de Desorden normativo) y desincronización del deshacer
  for(const [kind,opts] of [['react_warlords',[{k:'play',label:'jugar'},{k:'pass',label:'pasar'}]],['react_identity',[{k:'play',label:'jugar'},{k:'pass',label:'pasar'}]],['normative_disorder',[{k:'done',label:'hecho'},{k:'x',label:'a',item:Object.values(gg.blocks).find(b=>b.side==='I'&&ADJ_[b.loc])}]]]){
    const ag=new AIAgent('I',new Brain({}),'hard',{rng:makeRng(3),learn:false});const v=await ag.ask(gg,{side:'I',kind,options:opts,ctx:{force:1}});if(!(Number.isInteger(v)&&v>=0&&v<opts.length))bad('IA '+kind,'índice inválido '+v)}
