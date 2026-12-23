@@ -110,3 +110,32 @@
 8.2|Initiative then passes to the Insurgents,|T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa
 8.2|They commit a Fortified Lashkar (2|T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa
 8.2|The total Impact is now equal,|T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa
+# --- 8.6 y 10.0 ---
+8.6.1|Disordered blocks in the combat area|T:Orden de bajas y valores#1º desordenados
+8.6.1|Committed Fortified blocks in the combat|T:Orden de bajas y valores#2º comprometidos fortificados
+8.6.1|Other committed blocks in the combat|T:Orden de bajas y valores#3º comprometidos movilizados
+8.6.1|Uncommitted blocks in the combat area|T:Orden de bajas y valores#último no comprometidos
+8.6.1|The losing player must prioritize removing|T:Orden de bajas y valores#1º desordenados
+8.6.1|For the purposes of taking casualties,|T:Orden de bajas y valores#fortificado
+8.6.1|For the purposes of taking casualties,|T:Orden de bajas y valores#movilizado Lashkar
+8.6.2|Blocks may only retreat to areas|T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#no a área con enemigos
+8.6.2|Blocks may only retreat to areas|T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#no a combate pendiente
+8.6.2|Insurgent blocks can never retreat into|T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#insurgentes no a la URSS
+8.6.2|USSR area (even if already occupied|T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#insurgentes no a la URSS
+8.6.2|After all casualties have been taken,|T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#sin destino: eliminado
+8.6.5|If either player exhausts their deck|T:Robo con mazo vacío durante el combate provoca Ginebra#el mazo agotado en el robo provoca Ginebra del bando que roba
+8.6.5|If either player exhausts their deck|T:Mazo vacío al robar: Ginebra#mazo vacío al robar: Ginebra
+8.6.5|If both players exhaust their deck|T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (S)
+8.6.5|The combat area is controlled by|T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#el área del combate la controla el ganador durante la Ginebra
+10.0|Both players may go through the|T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (I)
+10.0|This would count as two Geneva|T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (S)
+10.0|Advance the Geneva Talks counter by|T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#Ginebra soviética: contador +1
+10.0|If it|T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#la 7.ª Ginebra termina la partida
+10.0|If Soviet Control is now at|T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#Control 9 tras Ginebra: victoria soviética inmediata
+8.1|The losing player reveals all their|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados
+8.1|combat area and takes casualties equal|T:Orden de bajas y valores#1º desordenados
+8.6|The player with the highest Impact|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#soviéticos en el área
+8.3.1|If the combat is taking place|T:Warlord y DRAF en Ciudad se comprometen sin carta#DRAF gratis en Ciudad
+8.3.1|The defender can commit blocks set|T:Warlord y DRAF en Ciudad se comprometen sin carta#solo uno por combate sin carta
+9.0|Each player will start with one|T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#el soviético empieza con 2 cartas estratégicas (9.0)
+5.2|Do not reveal it to your|T:Preparación soviética#mano 8

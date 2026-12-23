@@ -29,5 +29,5 @@ T([20,25,26,27,24],'PNR: retira Blindados, −1 Fatiga, turno restringido; elimi
   eq(a.loc,'elim','Blindado retirado');eq(g.fatigue,2);
 });
 T([106,107],'Mazo vacío al robar: Ginebra',async()=>{
-  const g=scene({});g.notify=async()=>{};g.agents.S=mkAgent({});g.agents.I=mkAgent({});g.deck.S=[];let called=false;g.genevaTalks=async s=>{called=s};await g.draw(S,1);eq(called,'S');
+  const g=scene({});g.notify=async()=>{};g.agents.S=mkAgent({});g.agents.I=mkAgent({});g.deck.S=[];let called=false;g.genevaTalks=async s=>{called=s};await g.draw(S,1);eq(called,'S','mazo vacío al robar: Ginebra');
 });

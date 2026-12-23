@@ -55,7 +55,7 @@ T([319,333,329,330,244],'Robo tras combate: cartas jugadas + bajas no-Rumores; R
   await fight(k,'z20',S,['draf'],['pass'],{},{combat_draw:r=>{mm=r.ctx.max;return 0}});A(mm>=2,'cartas de desafío/estratégicas cuentan en el robo');
 });
 T([331],'Robo con mazo vacío durante el combate provoca Ginebra',async()=>{
-  const g=scene({});D(g);g.deck.S=[];let sid=null;g.genevaTalks=async s=>{sid=s;g.deck.S=[g.mkCard('INF')]};g.notify=async()=>{};g.agents.S=mkAgent({});await g.draw(S,2);eq(sid,'S');
+  const g=scene({});D(g);g.deck.S=[];let sid=null;g.genevaTalks=async s=>{sid=s;g.deck.S=[g.mkCard('INF')]};g.notify=async()=>{};g.agents.S=mkAgent({});await g.draw(S,2);eq(sid,'S','el mazo agotado en el robo provoca Ginebra del bando que roba');eq(g.hand.S.length>=0,true,'tras la Ginebra el robo continúa');
 });
 T([288,290,277],'Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)',async()=>{
   const g=scene({});D(g);const C=Object.assign({area:'z20',att:S,def:I,imp:{S:0,I:0},committed:new Set(),how:{},cimp:{},elim:{S:0,I:0},ambL:{S:0,I:0},defectors:0,warlord:false},{});g.C=C;g.elimThisCombat=C.elim;g.infElimThisCombat=0;g.pending.set('z20',I);

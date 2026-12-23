@@ -1785,6 +1785,7 @@
 "ini": "Do not reveal it to your",
 "estado": "cubierta",
 "pruebas": [
+"T:Preparación soviética#mano 8",
 "T:Preparación soviética"
 ]
 },
@@ -3309,6 +3310,7 @@
 "ini": "The losing player reveals all their",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
 "T:Orden de bajas y valores"
 ]
@@ -3321,6 +3323,7 @@
 "ini": "combat area and takes casualties equal",
 "estado": "cubierta",
 "pruebas": [
+"T:Orden de bajas y valores#1º desordenados",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
 "T:Orden de bajas y valores"
 ]
@@ -3894,6 +3897,7 @@
 "ini": "If the combat is taking place",
 "estado": "cubierta",
 "pruebas": [
+"T:Warlord y DRAF en Ciudad se comprometen sin carta#DRAF gratis en Ciudad",
 "D:war",
 "T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
 ]
@@ -3914,6 +3918,7 @@
 "ini": "The defender can commit blocks set",
 "estado": "cubierta",
 "pruebas": [
+"T:Warlord y DRAF en Ciudad se comprometen sin carta#solo uno por combate sin carta",
 "D:war",
 "T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
 ]
@@ -4502,6 +4507,7 @@
 "ini": "The player with the highest Impact",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#soviéticos en el área",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
 "M"
 ]
@@ -4539,6 +4545,7 @@
 "ini": "The losing player must prioritize removing",
 "estado": "cubierta",
 "pruebas": [
+"T:Orden de bajas y valores#1º desordenados",
 "T:Orden de bajas y valores",
 "M"
 ]
@@ -4551,6 +4558,7 @@
 "ini": "Disordered blocks in the combat area",
 "estado": "cubierta",
 "pruebas": [
+"T:Orden de bajas y valores#1º desordenados",
 "T:Orden de bajas y valores",
 "M"
 ]
@@ -4563,6 +4571,7 @@
 "ini": "Committed Fortified blocks in the combat",
 "estado": "cubierta",
 "pruebas": [
+"T:Orden de bajas y valores#2º comprometidos fortificados",
 "T:Orden de bajas y valores",
 "M"
 ]
@@ -4575,6 +4584,7 @@
 "ini": "Other committed blocks in the combat",
 "estado": "cubierta",
 "pruebas": [
+"T:Orden de bajas y valores#3º comprometidos movilizados",
 "T:Orden de bajas y valores",
 "M"
 ]
@@ -4599,6 +4609,7 @@
 "ini": "Uncommitted blocks in the combat area",
 "estado": "cubierta",
 "pruebas": [
+"T:Orden de bajas y valores#último no comprometidos",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
 "T:Orden de bajas y valores",
 "M"
@@ -4636,6 +4647,8 @@
 "ini": "For the purposes of taking casualties,",
 "estado": "cubierta",
 "pruebas": [
+"T:Orden de bajas y valores#fortificado",
+"T:Orden de bajas y valores#movilizado Lashkar",
 "T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4",
 "M"
 ]
@@ -4706,6 +4719,7 @@
 "ini": "After all casualties have been taken,",
 "estado": "cubierta",
 "pruebas": [
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#sin destino: eliminado",
 "T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan",
 "M"
 ]
@@ -4718,6 +4732,8 @@
 "ini": "Blocks may only retreat to areas",
 "estado": "cubierta",
 "pruebas": [
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#no a área con enemigos",
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#no a combate pendiente",
 "T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan",
 "M"
 ]
@@ -4778,6 +4794,7 @@
 "ini": "Insurgent blocks can never retreat into",
 "estado": "cubierta",
 "pruebas": [
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#insurgentes no a la URSS",
 "D:Retirada",
 "M"
 ]
@@ -4790,6 +4807,7 @@
 "ini": "USSR area (even if already occupied",
 "estado": "cubierta",
 "pruebas": [
+"T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan#insurgentes no a la URSS",
 "D:Retirada",
 "M"
 ]
@@ -4952,6 +4970,8 @@
 "ini": "If either player exhausts their deck",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo con mazo vacío durante el combate provoca Ginebra#el mazo agotado en el robo provoca Ginebra del bando que roba",
+"T:Mazo vacío al robar: Ginebra#mazo vacío al robar: Ginebra",
 "T:Robo con mazo vacío durante el combate provoca Ginebra"
 ]
 },
@@ -4963,6 +4983,7 @@
 "ini": "If both players exhaust their deck",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (S)",
 "T:Robo con mazo vacío durante el combate provoca Ginebra"
 ]
 },
@@ -4974,6 +4995,7 @@
 "ini": "The combat area is controlled by",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#el área del combate la controla el ganador durante la Ginebra",
 "T:Robo con mazo vacío durante el combate provoca Ginebra"
 ]
 },
@@ -5005,7 +5027,8 @@
 "estado": "cubierta",
 "pruebas": [
 "T:Preparación soviética",
-"T:Preparación insurgente"
+"T:Preparación insurgente",
+"T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#el soviético empieza con 2 cartas estratégicas (9.0)"
 ]
 },
 {
@@ -5222,6 +5245,7 @@
 "ini": "If Soviet Control is now at",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#Control 9 tras Ginebra: victoria soviética inmediata",
 "T:Ginebra: contador, 7.ª termina; mayor marcador gana"
 ]
 },
@@ -5263,6 +5287,7 @@
 "ini": "Advance the Geneva Talks counter by",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#Ginebra soviética: contador +1",
 "T:Ginebra: contador, 7.ª termina; mayor marcador gana"
 ]
 },
@@ -5274,6 +5299,7 @@
 "ini": "If it’s now on the 7",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#la 7.ª Ginebra termina la partida",
 "T:Ginebra: contador, 7.ª termina; mayor marcador gana"
 ]
 },
@@ -5399,6 +5425,7 @@
 "ini": "Both players may go through the",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (I)",
 "T:Robo con mazo vacío durante el combate provoca Ginebra"
 ]
 },
@@ -5410,6 +5437,7 @@
 "ini": "This would count as two Geneva",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (S)",
 "T:Robo con mazo vacío durante el combate provoca Ginebra"
 ]
 },
