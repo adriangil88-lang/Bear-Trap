@@ -1,0 +1,34 @@
+[
+ {
+  "id": "D1",
+  "sec": "10.0 / 4.0",
+  "tema": "Determinación rusa durante Ginebra",
+  "motor": "Se comprueba al INICIO del proceso (antes del paso 1, cuando aún cuentan los Rumores insurgentes en SSR); el oráculo admite ambas lecturas",
+  "pregunta": "¿El +1 Control de la Determinación rusa se evalúa antes o después de retirar los Rumores insurgentes de las SSR?",
+  "prueba": "T:Ginebra: la Determinación rusa en la mesa da +1 Control al inicio y se baraja con el nuevo mazo"
+ },
+ {
+  "id": "D2",
+  "sec": "2.2.2 / 8.6",
+  "tema": "La identidad afgana tras un combate abandonado",
+  "motor": "Un combate abandonado (Renunciar) no está «resuelto», así que no se ofrece la carta",
+  "pregunta": "¿Se puede jugar La identidad afgana tras renunciar al combate?",
+  "prueba": "T:Identidad afgana tras el combate: cambia orientación de bloques en y junto al área; descarte normal"
+ },
+ {
+  "id": "D3",
+  "sec": "2.3.2",
+  "tema": "Borde SSR Uzbek – área z07",
+  "motor": "Clasificado «difícil»: la medida en píxeles (0,091) queda justo bajo el umbral 0,10",
+  "pregunta": "¿Ese borde del tablero impreso es marrón grueso (difícil) o fino (local)?",
+  "prueba": "V:audit_mapa.py"
+ },
+ {
+  "id": "D4",
+  "sec": "10.0",
+  "tema": "Libro global y Ginebra",
+  "motor": "En partidas en línea el libro global usa Ginebra como punto de resincronización (no es regla del juego)",
+  "pregunta": "No afecta a las reglas; sólo revisar que no cambie el resultado",
+  "prueba": "V:remote_test.js"
+ }
+]

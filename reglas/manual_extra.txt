@@ -13,3 +13,27 @@
 8.3.1|If the Warlord Stronghold is in|C23
 7.2|However, overrunning is not|C88
 9.0|Each player will start with one|C101,C102
+5.1|Set aside the Spetsnaz|C101#Spetsnaz aparte
+5.1|Shuffle the chosen pair|C101#mazo 35
+5.1|Draw eight cards|C101#mano 8
+5.1|Place all Soviet Infantry|C101#resto al HQ
+5.1|Place two randomly drawn|C101#ssr_west,C101#ssr_tajik
+5.1|Set all these blocks|C101#SSR Movilizados
+5.1|Place 1 Disordered DRAF|C101#DRAF desordenado
+5.1|Finally, take your remaining 14|C101#par idéntico
+5.1|Find its matching card|C101#par idéntico
+5.1|They will not be available|C101#par idéntico
+5.2|Shuffle one copy|C102#mazo 32
+5.2|Draw six cards|C102#mano 6
+5.2|Place Mujahideen (Sunni|C102#muyahidín desordenado,C102#Fortín colocado,C102#Rumores colocado
+5.2|Finally, take your remaining 15|C102#3 retiradas
+5.2|Return these three|C102#3 retiradas
+5.2|They will not be available|C102#3 retiradas
+6.1.1|Discard half the cards|C105#descartó 4 (+ DRAF)
+6.1.1|Set all their Disordered|C105#desordenados -> movilizados
+6.1.1|Draw up to five|C105#5 robadas y 1 carta por DRAF
+6.1.1|Optionally, place additional|C105#DRAF colocado en Ciudades soviéticas
+6.1.1|For each DRAF block placed|C105#5 robadas y 1 carta por DRAF
+6.1.1|The Insurgent player may choose|C106#todos los Rumores,C106#≤ mitad redondeada arriba de Lashkar
+6.1.1|Control of Town areas|C106#Lashkar en Pueblo soviético: contacto
+6.1.1|be able to place blocks|C106#Lashkar en Pueblo soviético: contacto

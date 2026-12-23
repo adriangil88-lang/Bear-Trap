@@ -34,8 +34,9 @@ function verificar(data,ctx,frasesPdf){
     if(f.estado==='cubierta'&&!(f.pruebas&&f.pruebas.length))e('frase '+i+' («'+f.ini+'»): cubierta sin pruebas');
     if(f.estado==='hueco'&&!f.nota)e('frase '+i+': hueco sin nota');
     for(const p of f.pruebas||[]){
-      if(p.startsWith('T:')){const nm=p.slice(2);if(!ctx.pruebas.has(nm))e('frase '+i+': la prueba «'+nm+'» no existe');else if(!ctx.pasan.has(nm))e('frase '+i+': la prueba «'+nm+'» FALLA')}
+      if(p.startsWith('T:')){const [nm,lab]=p.slice(2).split('#');if(lab!==undefined&&ctx.pruebas.has(nm)&&!(ctx.asserts[nm]&&ctx.asserts[nm].has(lab)))e('frase '+i+': la prueba «'+nm+'» no ejecuta la aserción «'+lab+'»');if(!ctx.pruebas.has(nm))e('frase '+i+': la prueba «'+nm+'» no existe');else if(!ctx.pasan.has(nm))e('frase '+i+': la prueba «'+nm+'» FALLA')}
       else if(p.startsWith('D:')){const l=p.slice(2);if(!ctx.dirigidas.includes("bad('"+l)&&!ctx.dirigidas.includes("'"+l+"'"))e('frase '+i+': la comprobación dirigida «'+l+'» no existe')}
+      else if(p==='M'){if(!ctx.modelo)e('frase '+i+': falta audit_combate_modelo.js o no pasa')}
       else if(p==='V'){if(!ctx.victoria)e('frase '+i+': falta audit_victory.js')}
       else if(p==='L'){if(!ctx.logleak)e('frase '+i+': falta audit_logleak.js')}
       else e('frase '+i+': referencia desconocida «'+p+'»');
@@ -55,7 +56,9 @@ function verificar(data,ctx,frasesPdf){
   const r=await h.runAll();
   const fallan=new Set(r.fails.map(x=>x.split(' :: ')[0]));
   const pasan=new Set([...pruebas].filter(n=>!fallan.has(n)));
-  const ctx={pruebas,pasan,dirigidas:fs.readFileSync(path.join(D,'audit_dirigidas.js'),'utf8'),victoria:fs.existsSync(path.join(D,'audit_victory.js')),logleak:fs.existsSync(path.join(D,'audit_logleak.js'))};
+  const asserts={};for(const t of h.tests)asserts[t.name]=t.asserts||new Set();
+  const mod=fs.existsSync(path.join(D,'audit_combate_modelo.js'))&&cp.spawnSync('node',[path.join(D,'audit_combate_modelo.js'),'300','7'],{encoding:'utf8'}).status===0;
+  const ctx={pruebas,pasan,asserts,modelo:mod,dirigidas:fs.readFileSync(path.join(D,'audit_dirigidas.js'),'utf8'),victoria:fs.existsSync(path.join(D,'audit_victory.js')),logleak:fs.existsSync(path.join(D,'audit_logleak.js'))};
   const data=JSON.parse(fs.readFileSync(IDX,'utf8'));
   // extracción del PDF
   const pdf=rutaPdf();let frasesPdf=null;
@@ -82,15 +85,16 @@ function verificar(data,ctx,frasesPdf){
   const norm_=tot.cubierta+tot.hueco;
   console.log('TOTAL frases',data.frases.length,'| normativas',norm_,'→ cubiertas',tot.cubierta,'('+(100*tot.cubierta/Math.max(1,norm_)).toFixed(1)+'%) huecos',tot.hueco,'| no normativas',tot.no_normativa);
   // pruebas sin ancla a ninguna frase, y frases con una sola prueba
-  const citadas=new Set();for(const f of data.frases)for(const p of f.pruebas||[])if(p.startsWith('T:'))citadas.add(p.slice(2));
+  const citadas=new Set();for(const f of data.frases)for(const p of f.pruebas||[])if(p.startsWith('T:'))citadas.add(p.slice(2).split('#')[0]);
   const huerf=[...pruebas].filter(n=>!citadas.has(n));
   console.log('pruebas de cov/ citadas por alguna frase:',citadas.size+'/'+pruebas.size);
   if(huerf.length)for(const n of huerf)F.avisos.push('prueba sin frase asignada: «'+n+'»');
   const unaSola=data.frases.filter(f=>f.estado==='cubierta'&&f.pruebas.length===1).length;
   // frases cuyas únicas anclas son pruebas «paraguas» (citadas por más de 6 frases): vigiladas, pero sin prueba propia de esa frase
   const uso={};for(const f of data.frases)for(const p of f.pruebas||[])uso[p]=(uso[p]||0)+1;
-  const paraguas=data.frases.filter(f=>f.estado==='cubierta'&&f.pruebas.every(p=>uso[p]>6));
-  console.log('frases con prueba propia (alguna ancla específica):',tot.cubierta-paraguas.length,'| sólo con pruebas paraguas (>6 frases):',paraguas.length);
+  const amplia=p=>p.startsWith('T:')&&!p.includes('#')&&uso[p]>6;
+  const paraguas=data.frases.filter(f=>f.estado==='cubierta'&&f.pruebas.every(amplia));
+  console.log('frases con prueba propia (alguna ancla específica):',tot.cubierta-paraguas.length,'| sólo con pruebas amplias sin aserción propia (>6 frases):',paraguas.length);
   F.limites.push(paraguas.length+' frases normativas están vigiladas sólo por pruebas amplias (compartidas con más de 6 frases, p. ej. «Preparación soviética», «Orden de bajas»): se comprueban, pero no hay una prueba dedicada a esa frase sola; ids en la salida JSON (paraguas)');
   console.log('frases vigiladas por una sola comprobación:',unaSola,'de',tot.cubierta);
   console.log('re-extracción del PDF:',frasesPdf?('sí ('+frasesPdf.length+' frases, '+pdf+')'):'no');

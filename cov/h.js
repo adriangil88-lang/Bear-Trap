@@ -2,8 +2,9 @@
 const M=require('../lib.js');
 const {Game,S,I,BTYPE,AREAS,AREA,ADJ}=M;
 const results=[];let cur=null;
-const A=(c,m)=>{if(!c)throw new Error(m||'aserción')};
-const eq=(a,b,m)=>{if(a!==b)throw new Error((m||'')+' esperado '+b+' obtenido '+a)};
+let CUR=null;const rec=m=>{if(CUR&&m)CUR.asserts.add(m)};
+const A=(c,m)=>{if(!c)throw new Error(m||'aserción');rec(m)};
+const eq=(a,b,m)=>{if(a!==b)throw new Error((m||'')+' esperado '+b+' obtenido '+a);rec(m)};
 const tests=[];
 const T=(ids,name,fn)=>tests.push({ids,name,fn});
 const mkAgent=(rules={},log=null)=>({
@@ -24,6 +25,7 @@ async function runAll(filter){
   const cov=new Map();let pass=0,fail=0;const fails=[];
   for(const t of tests){
     if(filter&&!t.name.includes(filter))continue;
+    CUR=t;t.asserts=new Set();
     try{await t.fn();pass++;for(const id of t.ids)cov.set(id,(cov.get(id)||[]).concat(t.name));}
     catch(e){fail++;fails.push(t.name+' :: '+e.message.split('\n')[0]+(e.stack&&!/aserción|esperado/.test(e.message)?' @'+(e.stack.split('\n')[1]||'').trim():''))}
   }

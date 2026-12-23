@@ -102,3 +102,13 @@ T([223,224],'Artillería capturada: el insurgente elige qué Lashkar sustituir (
   g.agents.I=mkAgent({combat_commit:plan(['lash','pass']),art_swap:byK('yes'),art_lash:r=>{seen=r.options.length;return r.options.findIndex(o=>o.block===l2.id)}});g.notify=async()=>{};
   await g.combat('z20',I);eq(seen,2,'se ofrecen los dos Lashkar distintos');eq(l2.loc,'pool','el elegido sale');A(AREA[l1.loc],'el otro permanece');
 });
+T([1912],'Bajas (8.6.1): el perdedor elige también entre Muyahidín adyacentes en Emboscada de valor 2 y de valor 3 (frontera difícil)',async()=>{
+  const g=scene({});g.notify=async()=>{};const nb=Object.entries(ADJ['z20']).filter(([n,t])=>t!=='impassable'&&AREA[n].country==='AF');
+  const d=nb.find(([n,t])=>t==='difficult'),e=nb.find(([n,t])=>t!=='difficult');if(!d||!e)return;
+  const a=put(g,'sun',d[0],'amb'),b=put(g,'sun',e[0],'amb');put(g,'inf','z20');
+  const C={area:'z20',att:'S',def:'I',imp:{S:2,I:0},committed:new Set([a.id,b.id]),how:{[a.id]:{how:'card',adj:true,diff:true},[b.id]:{how:'card',adj:true,diff:false}},cimp:{},warlord:false,drafCity:false,elim:{S:0,I:0},ambL:{S:0,I:0},defectors:0,conceded:false,init:'S',adjSrc:{}};
+  g.C=C;g.pending.set('z20','I');let opts=null;
+  g.agents.I=mkAgent({casualty:r=>{opts=r.options.map(o=>o.block);return 0}});g.agents.S=mkAgent({});
+  try{await g.resolveCombat(C)}catch(x){if(!/GameEnd/.test(x.constructor.name))throw x}
+  A(opts&&opts.includes(a.id)&&opts.includes(b.id),'se ofrecen los dos Muyahidín (valor 3 y 2): '+JSON.stringify(opts));
+});

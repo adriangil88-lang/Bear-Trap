@@ -260,7 +260,8 @@ Game.prototype.resolveCombat=async function(C){
       let pick;
       if(tot<=rem){pick=pool[0]}
       else{
-        const g=this.dedupe(pool);
+        const gm=new Map();for(const b of pool){const k=b.type+'|'+b.orient+'|'+this.casValue(C,b);if(!gm.has(k))gm.set(k,{blocks:[]});gm.get(k).blocks.push(b)} // 8.6.1: el perdedor elige también entre Muyahidín en Emboscada de valor 2 y 3
+        const g=[...gm.values()];
         const o=g.map(x=>({k:x.blocks[0].id,block:x.blocks[0].id,label:BTYPE[x.blocks[0].type].name+' ('+ORI_NAME[x.blocks[0].orient]+') valor '+this.casValue(C,x.blocks[0])}));
         const j=await this.ask(loser,'casualty',o,{C:this.cview(C),rem,force:1});pick=this.blocks[o[j].block];
       }

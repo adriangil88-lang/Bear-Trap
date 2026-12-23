@@ -4,9 +4,9 @@ T([94,98,99,101,102,103,104,105,16],'Preparación soviética',async()=>{
   const g=new Game({seed:11,agents:{S:mkAgent(),I:mkAgent()}});g.gcount={S:0,I:0};await g.setup();
   eq(g.find('spz').filter(b=>b.loc==='aside').length,1,'Spetsnaz aparte');
   eq(g.deck.S.length+g.hand.S.length,35,'mazo 35');eq(g.hand.S.length,8,'mano 8');
-  for(const a of ['ssr_west','ssr_east','ssr_uzbek','ssr_tajik']){eq(g.blocksIn(a,S).length,2,a);A(g.blocksIn(a,S).every(b=>b.orient==='mob'))}
+  for(const a of ['ssr_west','ssr_east','ssr_uzbek','ssr_tajik']){eq(g.blocksIn(a,S).length,2,a);A(g.blocksIn(a,S).every(b=>b.orient==='mob'),'SSR Movilizados')}
   eq(g.blocksIn('hq',S).length,15-8,'resto al HQ');
-  for(const c of ['herat','kandahar','kabul']){const d=g.blocksIn(c,S);eq(d.length,1);eq(d[0].type,'draf');eq(d[0].orient,'dis')}
+  for(const c of ['herat','kandahar','kabul']){const d=g.blocksIn(c,S);eq(d.length,1,'1 DRAF en '+c);eq(d[0].type,'draf','tipo DRAF');eq(d[0].orient,'dis','DRAF desordenado')}
   eq(g.box.S.length,2);eq(g.box.S[0],g.box.S[1],'par idéntico');eq(g.spool.S.length,12,'12 disponibles');
 });
 T([99,105,16],'Preparación insurgente',async()=>{
@@ -15,7 +15,7 @@ T([99,105,16],'Preparación insurgente',async()=>{
   const ins=g.onMap(I);eq(ins.length,3);
   const locs=new Set(ins.map(b=>b.loc));eq(locs.size,3,'3 áreas distintas');
   for(const l of locs){A(isAF(l),'afgana');A(!M.AREA[l].highway,'no autopista')}
-  eq(ins.filter(b=>b.type==='war').length,1);eq(ins.filter(b=>b.type==='irum').length,1);
+  eq(ins.filter(b=>b.type==='war').length,1,'Fortín colocado');eq(ins.filter(b=>b.type==='irum').length,1,'Rumores colocado');
   const mj=ins.find(b=>BTYPE[b.type].muj);A(mj&&mj.orient==='dis','muyahidín desordenado');
 });
 T([10,94],'Spetsnaz fuera hasta la carta',async()=>{

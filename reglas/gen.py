@@ -25,9 +25,11 @@ def refs(code):
     out=[]
     for c in code.split(','):
         c=c.strip()
-        if re.fullmatch(r'C\d+',c): out.append('T:'+cat[int(c[1:])-1])
+        if re.fullmatch(r'C\d+(#.+)?',c):
+            n,_,lab=c[1:].partition('#'); out.append('T:'+cat[int(n)-1]+('#'+lab if lab else ''))
         elif c=='V1' or c=='V': out.append('V')
         elif c=='L': out.append('L')
+        elif c=='M': out.append('M')
         elif c.startswith('D:'): out.append(c)
         else: raise SystemExit('código desconocido '+c)
     return out
@@ -42,6 +44,7 @@ for j,(sec,pg,t) in enumerate(new):
             if c=='N': N=True
             elif c.startswith('GAP:'): G.append(c[4:])
             else: R+=refs(c)
+    if R and sec in ('8.5','8.6','8.6.1','8.6.2','8.6.3'): R.append('M')   # modelo independiente del combate (oráculo 23)
     R=list(dict.fromkeys(R))
     if R: est='cubierta'
     elif G: est='hueco'
@@ -50,4 +53,4 @@ for j,(sec,pg,t) in enumerate(new):
     if R: e['pruebas']=R
     if G: e['nota']='; '.join(G)
     res.append(e)
-json.dump({'version':1,'fuente':'BearTrap_Rulebook_WEB1.pdf págs. 1-16','frases':res},sys.stdout,ensure_ascii=False,indent=0)
+json.dump({'version':1,'dudas':json.load(open(here+'/dudas.json')),'fuente':'BearTrap_Rulebook_WEB1.pdf págs. 1-16','frases':res},sys.stdout,ensure_ascii=False,indent=0)
