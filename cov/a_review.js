@@ -1,11 +1,11 @@
 const {M,Game,S,I,BTYPE,AREA,ADJ,A,eq,T,mkAgent,byK,scene,put,cards,deckN}=require('./h.js');
 T([17,18,19,241,51,49],'Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques',async()=>{
   const o=t=>JSON.stringify(BTYPE[t].or);
-  eq(o('draf'),JSON.stringify({mob:2,fort:3,dis:1}));
-  eq(o('arm'),JSON.stringify({mob:3,fort:5,fire:3,dis:1}));
-  eq(o('sun'),JSON.stringify({mob:2,fort:4,amb:2,dis:1}));
-  eq(o('lash'),JSON.stringify({mob:1,fort:2,amb:1,dis:1}));
-  eq(BTYPE.draf.n,14);eq(BTYPE.arm.n,5);eq(BTYPE.sun.n,7);eq(BTYPE.lash.n,11);
+  eq(o('draf'),JSON.stringify({mob:2,fort:3,dis:1}),'tabla DRAF 2/3/1');
+  eq(o('arm'),JSON.stringify({mob:3,fort:5,fire:3,dis:1}),'tabla Blindados 3/5/Fire 3/1');
+  eq(o('sun'),JSON.stringify({mob:2,fort:4,amb:2,dis:1}),'tabla Suníes 2/4/Amb 2/1');
+  eq(o('lash'),JSON.stringify({mob:1,fort:2,amb:1,dis:1}),'tabla Lashkar 1/2/Amb 1/1');
+  eq(BTYPE.draf.n,14,'14 DRAF');eq(BTYPE.arm.n,5,'5 Blindados');eq(BTYPE.sun.n,7,'7 Suníes');eq(BTYPE.lash.n,11,'11 Lashkar');
   eq(BTYPE.irum.n,3,'Rumores insurgentes 3');eq(BTYPE.srum.n,1,'Rumores soviéticos 1');eq(BTYPE.war.n,1,'una Fortaleza');
 });
 T([17,20,54,12],'Mazos estándar: S 33 (15 DRAF, 7 ARM, 10 INF, 1 KhAD); I 31 (12/8/8/3)',async()=>{

@@ -27,7 +27,7 @@ T([211,212,210],'Renuncia del atacante: bloques eliminados, sin robar',async()=>
 T([227,228,229,230,231,232],'Ejemplo 8.2: empate, los insurgentes conservan la iniciativa',async()=>{
   const g=scene({});D(g,'S');D(g,'I');put(g,'draf','z20');put(g,'lash','z20','fort');cards(g,'S',['DRAF']);cards(g,'I',['LASH']);
   const seq=await fight(g,'z20',S,['draf'],['lash','pass']);
-  eq(seq.join(''),'SIIS'.slice(0,3),'S compromete, I compromete, I conserva iniciativa (S,I,I)');
+  eq(seq.join(''),'SIIS'.slice(0,3),'ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa');
 });
 T([239,240,298],'Pasar con empate: pierde pero sin bajas',async()=>{
   const g=scene({});D(g,'S');D(g,'I');put(g,'draf','z20');const l=put(g,'lash','z20','fort');cards(g,'S',['DRAF']);cards(g,'I',['LASH']);

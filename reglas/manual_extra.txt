@@ -37,3 +37,76 @@
 6.1.1|The Insurgent player may choose|C106#todos los Rumores,C106#≤ mitad redondeada arriba de Lashkar
 6.1.1|Control of Town areas|C106#Lashkar en Pueblo soviético: contacto
 6.1.1|be able to place blocks|C106#Lashkar en Pueblo soviético: contacto
+# --- Pruebas dedicadas (cov/a_frases2.js) ---
+4.0|In Bear Trap the Geneva Talks|T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#Ginebra soviética: contador +1
+4.0|If the Geneva Talks counter reaches|T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#la 7.ª Ginebra termina la partida
+5.0|Then complete the following steps for|T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#contadores de Fatiga y Ginebra
+5.1|From your set of 16 strategy|T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#el soviético elige entre 4 pares START
+5.2|From your set of 16 strategy|T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#el insurgente elige entre 4 cartas START
+6.1.1|Soviets only may then discard up|T:F: Reabastecimiento soviético: segundo descarte hasta la mitad (redondeo arriba) y robo igual; el insurgente no lo tiene#segundo descarte: hasta la mitad de 8 cartas
+6.1.1|Soviets only may then discard up|T:F: Reabastecimiento soviético: segundo descarte hasta la mitad (redondeo arriba) y robo igual; el insurgente no lo tiene#roba tantas como descartó
+2.1|Both players also have Rumors blocks,|T:F: Bloques de Rumores: 1 soviético y 3 insurgentes; bloques eliminados vuelven a la reserva#1 Rumores soviético
+2.1|Both players also have Rumors blocks,|T:F: Bloques de Rumores: 1 soviético y 3 insurgentes; bloques eliminados vuelven a la reserva#3 Rumores insurgentes
+2.1|All blocks, whenever removed or eliminated|T:F: Bloques de Rumores: 1 soviético y 3 insurgentes; bloques eliminados vuelven a la reserva#Lashkar eliminado vuelve a la reserva
+8.1|The attacker|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero
+8.1|At the beginning of combat the|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero
+8.1|At the beginning of combat the|T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#Impacto inicial 0 para ambos
+8.1|has initiative (8.2) and must commit|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero
+8.1|Initiative is then reassessed|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#la iniciativa pasa al que pierde (insurgente)
+8.1|If they pass, move straight to|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir
+8.1|The player now with initiative must|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#la iniciativa pasa al que pierde (insurgente)
+8.1|Repeat steps 2.b and 2.c until|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir
+8.2|At the start of combat, the|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero
+8.2|The side with the lowest total|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#la iniciativa pasa al que pierde (insurgente)
+8.2|The player with the initiative must|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#empate 2-2: los insurgentes conservan la iniciativa
+8.2|If they pass, the combat ends|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir
+8.3|Adjust the owning player|T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#DRAF Movilizado suma su valor
+8.3|Adjust the owning player|T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#se acumula con el siguiente bloque
+6.0|When a player|T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (S)
+6.0|When a player|T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (I)
+# --- anclas a pruebas existentes con aserción propia ---
+8.3.1|Block orientation Block location Card Required|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta
+8.3.1|A block in the combat area|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#en el área, sin carta
+8.3.1|This will only be possible when|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente sin carta: no
+8.3.1|A defending player with the initiative|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta
+8.3.1|The attacking player can never commit|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#atacante nunca desde adyacente
+8.3.1|• Mujahideen (both Sunni and Shia)|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#muyahidín emboscada 2
+8.3.1|• Mujahideen (both Sunni and Shia)|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#3 sobre frontera difícil
+8.3.1|The attacker can commit blocks set|T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#adyacente local sin carta
+8.3.1|The attacker can commit blocks set|T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#no sobre frontera difícil
+8.3.1|Defending blocks set to Fire Support|T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#defensor no desde adyacente
+8.3.1|An attacking player with the initiative|T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#adyacente local sin carta
+8.3.1|The defending player can never commit|T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#defensor no desde adyacente
+8.4|Immediately after a player commits a|T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado
+8.4|In either case, if the challenged|T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#desafío falla
+8.4|The revealed card|T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#la carta revelada vuelve a la mano
+8.4|The Soviet strategy card Russian Determination|T:Determinación rusa responde a Desertores#ambas cartas al descarte temporal
+8.1|The player with the highest Impact|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#soviéticos en el área
+8.1|the Soviets unless the Warlord Stronghold|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#soviéticos en el área
+8.1|The losing player then sets all|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados
+8.1|combat area to Disordered and retreats|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados
+8.1|The combat is then complete, leaving|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#sin combate pendiente
+8.1|Both players discard all cards played|T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#soviético: 1 carta jugada
+8.1|may replenish their hands by drawing|T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#insurgente: 1 baja (Lashkar)
+8.1|block of theirs that was eliminated|T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#Rumores eliminados no dan robo
+8.3|When a block is committed to|T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#DRAF Movilizado suma su valor
+8.5|After a player commits a block,|T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#se acumula con el siguiente bloque
+8.3|There are no dedicated Captured Artillery|T:Artillería capturada: tiene orientación de Apoyo de fuego con 2 de Impacto (pegatina impresa)#Fire 2
+8.3|These units are taken to be|T:Artillería capturada: tiene orientación de Apoyo de fuego con 2 de Impacto (pegatina impresa)#Fire 2
+3.1.1|Each player has one (Soviet) or|T:F: Bloques de Rumores: 1 soviético y 3 insurgentes; bloques eliminados vuelven a la reserva#1 Rumores soviético
+3.1|Fire Support may be used in|T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#adyacente local sin carta
+3.1|Ambush may be used in an|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta
+# --- tablas y ejemplo 8.2 ---
+2.2.1|Each card contains a summary of|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla DRAF 2/3/1
+2.2.1|IF only Armor in group: +1|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Blindados 3/5/Fire 3/1
+2.2.1|Cannot be targeted by|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla DRAF 2/3/1
+2.2.1|*: Every pair of Ambushing Lashkar|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Lashkar 1/2/Amb 1/1
+2.2.1|IF Ambushing over a Difficult border,|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Suníes 2/4/Amb 2/1
+2.2.1|Examples of some Soviet standard cards|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla DRAF 2/3/1
+2.2.1|Examples of some Insurgent standard cards|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Lashkar 1/2/Amb 1/1
+8.3|IF only Armor in group: +1|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Blindados 3/5/Fire 3/1
+8.3|Cannot be targeted by|T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla DRAF 2/3/1
+8.2|Example: The Soviets commit the first|T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa
+8.2|Initiative then passes to the Insurgents,|T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa
+8.2|They commit a Fortified Lashkar (2|T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa
+8.2|The total Impact is now equal,|T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa

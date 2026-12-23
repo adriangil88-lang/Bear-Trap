@@ -300,7 +300,9 @@
 "ini": "Both players also have Rumors blocks,",
 "estado": "cubierta",
 "pruebas": [
-"T:Rumores: soviético se mueve como Blindado y vuelve a la sede si se retira"
+"T:Rumores: soviético se mueve como Blindado y vuelve a la sede si se retira",
+"T:F: Bloques de Rumores: 1 soviético y 3 insurgentes; bloques eliminados vuelven a la reserva#1 Rumores soviético",
+"T:F: Bloques de Rumores: 1 soviético y 3 insurgentes; bloques eliminados vuelven a la reserva#3 Rumores insurgentes"
 ]
 },
 {
@@ -358,7 +360,8 @@
 "ini": "All blocks, whenever removed or eliminated",
 "estado": "cubierta",
 "pruebas": [
-"T:Orden de bajas y valores"
+"T:Orden de bajas y valores",
+"T:F: Bloques de Rumores: 1 soviético y 3 insurgentes; bloques eliminados vuelven a la reserva#Lashkar eliminado vuelve a la reserva"
 ]
 },
 {
@@ -495,6 +498,7 @@
 "ini": "Each card contains a summary of",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla DRAF 2/3/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -514,6 +518,7 @@
 "ini": "IF only Armor in group: +1",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Blindados 3/5/Fire 3/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -536,6 +541,7 @@
 "ini": "Cannot be targeted by ‘Defectors’ Each",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla DRAF 2/3/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -547,6 +553,7 @@
 "ini": "Examples of some Soviet standard cards",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla DRAF 2/3/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -574,6 +581,7 @@
 "ini": "*: Every pair of Ambushing Lashkar",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Lashkar 1/2/Amb 1/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -585,6 +593,7 @@
 "ini": "IF Ambushing over a Difficult border,",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Suníes 2/4/Amb 2/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -596,6 +605,7 @@
 "ini": "Examples of some Insurgent standard cards",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Lashkar 1/2/Amb 1/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -1103,6 +1113,7 @@
 "ini": "Fire Support may be used in",
 "estado": "cubierta",
 "pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#adyacente local sin carta",
 "T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
@@ -1115,6 +1126,7 @@
 "ini": "Ambush may be used in an",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -1159,6 +1171,7 @@
 "ini": "Each player has one (Soviet) or",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Bloques de Rumores: 1 soviético y 3 insurgentes; bloques eliminados vuelven a la reserva#1 Rumores soviético",
 "T:Preparación soviética",
 "T:Preparación insurgente"
 ]
@@ -1359,6 +1372,7 @@
 "ini": "In Bear Trap the Geneva Talks",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#Ginebra soviética: contador +1",
 "T:Ginebra: contador, 7.ª termina; mayor marcador gana",
 "T:Robo con mazo vacío durante el combate provoca Ginebra"
 ]
@@ -1436,6 +1450,7 @@
 "ini": "If the Geneva Talks counter reaches",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Ginebra 10.0: contador +1 por proceso (cada bando), Control 9 y Fatiga 9 terminan, la 7.ª termina de inmediato#la 7.ª Ginebra termina la partida",
 "T:Ginebra: contador, 7.ª termina; mayor marcador gana"
 ]
 },
@@ -1542,6 +1557,7 @@
 "ini": "Then complete the following steps for",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#contadores de Fatiga y Ginebra",
 "T:Preparación soviética"
 ]
 },
@@ -1584,6 +1600,7 @@
 "ini": "From your set of 16 strategy",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#el soviético elige entre 4 pares START",
 "T:Preparación soviética"
 ]
 },
@@ -1756,6 +1773,7 @@
 "ini": "From your set of 16 strategy",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#el insurgente elige entre 4 cartas START",
 "T:Preparación insurgente"
 ]
 },
@@ -1907,6 +1925,8 @@
 "ini": "When a player’s deck is empty",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (S)",
+"T:F: Dos mazos agotados en un combate: dos Ginebras seguidas (atacante primero); el área de combate la controla el ganador y los combates sin resolver el defensor#dos Ginebras consecutivas empezando por el atacante (I)",
 "T:Mazo vacío al robar: Ginebra",
 "T:Robo con mazo vacío durante el combate provoca Ginebra"
 ]
@@ -2035,6 +2055,8 @@
 "ini": "Soviets only may then discard up",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Reabastecimiento soviético: segundo descarte hasta la mitad (redondeo arriba) y robo igual; el insurgente no lo tiene#segundo descarte: hasta la mitad de 8 cartas",
+"T:F: Reabastecimiento soviético: segundo descarte hasta la mitad (redondeo arriba) y robo igual; el insurgente no lo tiene#roba tantas como descartó",
 "T:Resupply soviético"
 ]
 },
@@ -3053,6 +3075,8 @@
 "ini": "At the beginning of combat the",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero",
+"T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#Impacto inicial 0 para ambos",
 "T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
 "T:Renuncia del atacante: bloques eliminados, sin robar"
 ]
@@ -3065,6 +3089,7 @@
 "ini": "has initiative (8.2) and must commit",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero",
 "T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
 "T:Renuncia del atacante: bloques eliminados, sin robar"
 ]
@@ -3156,6 +3181,7 @@
 "ini": "Initiative is then reassessed, going to",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#la iniciativa pasa al que pierde (insurgente)",
 "T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
 ]
 },
@@ -3178,6 +3204,7 @@
 "ini": "The player now with initiative must",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#la iniciativa pasa al que pierde (insurgente)",
 "T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
 ]
 },
@@ -3189,6 +3216,7 @@
 "ini": "If they pass, move straight to",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir",
 "T:Pasar con empate: pierde pero sin bajas"
 ]
 },
@@ -3243,6 +3271,7 @@
 "ini": "Repeat steps 2.b and 2.c until",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir",
 "T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
 ]
 },
@@ -3254,6 +3283,7 @@
 "ini": "The player with the highest Impact",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#soviéticos en el área",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
 "T:Empates: soviéticos; insurgentes si Warlord comprometido"
 ]
@@ -3266,6 +3296,7 @@
 "ini": "the Soviets unless the Warlord Stronghold",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#soviéticos en el área",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
 "T:Empates: soviéticos; insurgentes si Warlord comprometido"
 ]
@@ -3302,6 +3333,7 @@
 "ini": "The losing player then sets all",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
 "T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
 ]
@@ -3314,6 +3346,7 @@
 "ini": "combat area to Disordered and retreats",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control",
 "T:Retirada: no a enemigos ni combates pendientes; insurgentes no a la URSS; sin destino se eliminan"
 ]
@@ -3386,6 +3419,7 @@
 "ini": "Both players discard all cards played",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#soviético: 1 carta jugada",
 "T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
 ]
 },
@@ -3397,6 +3431,7 @@
 "ini": "may replenish their hands by drawing",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#insurgente: 1 baja (Lashkar)",
 "T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
 ]
 },
@@ -3416,6 +3451,7 @@
 "ini": "block of theirs that was eliminated",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#Rumores eliminados no dan robo",
 "T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
 ]
 },
@@ -3439,6 +3475,7 @@
 "ini": "The combat is then complete, leaving",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#sin combate pendiente",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
 ]
 },
@@ -3461,6 +3498,7 @@
 "ini": "At the start of combat, the",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero",
 "T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina",
 "T:Renuncia del atacante: bloques eliminados, sin robar"
 ]
@@ -3484,6 +3522,7 @@
 "ini": "The side with the lowest total",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#la iniciativa pasa al que pierde (insurgente)",
 "T:Iniciativa: al que pierde; empate → insurgente salvo Warlord",
 "T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
 ]
@@ -3496,6 +3535,7 @@
 "ini": "Example: The Soviets commit the first",
 "estado": "cubierta",
 "pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa",
 "T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
 ]
 },
@@ -3507,6 +3547,7 @@
 "ini": "Initiative then passes to the Insurgents,",
 "estado": "cubierta",
 "pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa",
 "T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
 ]
 },
@@ -3518,6 +3559,7 @@
 "ini": "They commit a Fortified Lashkar (2",
 "estado": "cubierta",
 "pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa",
 "T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
 ]
 },
@@ -3529,6 +3571,7 @@
 "ini": "The total Impact is now equal,",
 "estado": "cubierta",
 "pruebas": [
+"T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa#ejemplo 8.2 SII: empate y el insurgente conserva la iniciativa",
 "T:Ejemplo 8.2: empate, los insurgentes conservan la iniciativa"
 ]
 },
@@ -3540,6 +3583,7 @@
 "ini": "The player with the initiative must",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#empate 2-2: los insurgentes conservan la iniciativa",
 "T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
 ]
 },
@@ -3551,6 +3595,7 @@
 "ini": "If they pass, the combat ends",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir",
 "T:Pasar con empate: pierde pero sin bajas"
 ]
 },
@@ -3647,6 +3692,7 @@
 "ini": "There are no dedicated Captured Artillery",
 "estado": "cubierta",
 "pruebas": [
+"T:Artillería capturada: tiene orientación de Apoyo de fuego con 2 de Impacto (pegatina impresa)#Fire 2",
 "D:Compromiso"
 ]
 },
@@ -3658,6 +3704,7 @@
 "ini": "These units are taken to be",
 "estado": "cubierta",
 "pruebas": [
+"T:Artillería capturada: tiene orientación de Apoyo de fuego con 2 de Impacto (pegatina impresa)#Fire 2",
 "D:Compromiso"
 ]
 },
@@ -3699,6 +3746,7 @@
 "ini": "When a block is committed to",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#DRAF Movilizado suma su valor",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -3710,6 +3758,8 @@
 "ini": "Adjust the owning player’s Impact counter",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#DRAF Movilizado suma su valor",
+"T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#se acumula con el siguiente bloque",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -3737,6 +3787,7 @@
 "ini": "IF only Armor in group: +1",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla Blindados 3/5/Fire 3/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -3748,6 +3799,7 @@
 "ini": "Cannot be targeted by ‘Defectors’ Each",
 "estado": "cubierta",
 "pruebas": [
+"T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques#tabla DRAF 2/3/1",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques"
 ]
 },
@@ -3874,6 +3926,7 @@
 "ini": "Block orientation Block location Card Required",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -3896,6 +3949,7 @@
 "ini": "A block in the combat area",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#en el área, sin carta",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -3907,6 +3961,7 @@
 "ini": "This will only be possible when",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente sin carta: no",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -3918,6 +3973,7 @@
 "ini": "A defending player with the initiative",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -3941,6 +3997,7 @@
 "ini": "The attacking player can never commit",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#atacante nunca desde adyacente",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -4030,6 +4087,8 @@
 "ini": "• Mujahideen (both Sunni and Shia)",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#muyahidín emboscada 2",
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#3 sobre frontera difícil",
 "T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
 ]
 },
@@ -4071,6 +4130,8 @@
 "ini": "The attacker can commit blocks set",
 "estado": "cubierta",
 "pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#adyacente local sin carta",
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#no sobre frontera difícil",
 "T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
 ]
 },
@@ -4082,6 +4143,7 @@
 "ini": "Defending blocks set to Fire Support",
 "estado": "cubierta",
 "pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#defensor no desde adyacente",
 "T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
 ]
 },
@@ -4101,6 +4163,7 @@
 "ini": "Block orientation Block location Card Required",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -4120,6 +4183,7 @@
 "ini": "An attacking player with the initiative",
 "estado": "cubierta",
 "pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#adyacente local sin carta",
 "T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
 ]
 },
@@ -4143,6 +4207,7 @@
 "ini": "The defending player can never commit",
 "estado": "cubierta",
 "pruebas": [
+"T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente#defensor no desde adyacente",
 "T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
 ]
 },
@@ -4154,6 +4219,7 @@
 "ini": "Immediately after a player commits a",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF"
 ]
 },
@@ -4187,6 +4253,7 @@
 "ini": "In either case, if the challenged",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#desafío falla",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
 "T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
 ]
@@ -4199,6 +4266,7 @@
 "ini": "The revealed card isn’t considered played",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#la carta revelada vuelve a la mano",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
 "T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
 ]
@@ -4219,6 +4287,7 @@
 "ini": "The Soviet strategy card Russian Determination",
 "estado": "cubierta",
 "pruebas": [
+"T:Determinación rusa responde a Desertores#ambas cartas al descarte temporal",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
 "T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
 ]
@@ -4354,6 +4423,7 @@
 "ini": "After a player commits a block,",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Impacto 8.3/8.1: el Impacto empieza en 0 y se suma por la orientación vigente del bloque comprometido#se acumula con el siguiente bloque",
 "T:Tabla de Impacto de las cartas impresas (DRAF, Blindados, Suníes, Lashkar) y composición de bloques",
 "M"
 ]

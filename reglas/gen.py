@@ -23,10 +23,11 @@ nold=[norm(x[2]) for x in old]
 PIE=re.compile(r'BEAR TRAP — RULES OF PLAY|^© 2026')
 def refs(code):
     out=[]
-    for c in code.split(','):
+    for c in re.split(r',\s*(?=C\d+|T:|V1?\b|L\b|M\b|D:)',code):
         c=c.strip()
         if re.fullmatch(r'C\d+(#.+)?',c):
             n,_,lab=c[1:].partition('#'); out.append('T:'+cat[int(n)-1]+('#'+lab if lab else ''))
+        elif c.startswith('T:'): out.append(c)
         elif c=='V1' or c=='V': out.append('V')
         elif c=='L': out.append('L')
         elif c=='M': out.append('M')
