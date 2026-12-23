@@ -139,3 +139,27 @@
 8.3.1|The defender can commit blocks set|T:Warlord y DRAF en Ciudad se comprometen sin carta#solo uno por combate sin carta
 9.0|Each player will start with one|T:F: Preparación 5.0–5.2: contadores a 0, pares y cartas START elegibles#el soviético empieza con 2 cartas estratégicas (9.0)
 5.2|Do not reveal it to your|T:Preparación soviética#mano 8
+# --- ronda final ---
+8.1|If they commit a block, their|T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado
+8.1|Challenge card from their hand (8.4).|T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#desafío falla
+8.1|currently losing the combat: the side|T:Iniciativa: al que pierde; empate → insurgente salvo Warlord#solo comprometer o pasar
+8.2|At all other times the player|T:Iniciativa: al que pierde; empate → insurgente salvo Warlord#solo comprometer o pasar
+8.4|After resolving the Loyalty Challenge, play|T:Iniciativa: al que pierde; empate → insurgente salvo Warlord#solo comprometer o pasar
+8.4|This oppor|T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado
+8.4|The way Loyalty Challenges are initiated|T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado
+8.4|If the player with the initiative|T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#éxito
+8.3.1|Ambush Adjacent to Combat Area Yes|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta
+8.3.1|The block is then committed in|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta
+8.3.1|Blocks committed to combat from adjacent|T:F: Bloque comprometido desde un área adyacente (Emboscada o Fuego) permanece en su área y su carta va al descarte#el bloque comprometido desde adyacente permanece en su área
+8.3.1|Design Note: The Mujahideen here represent|T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4#Muyahidín desde frontera difícil
+8.3.1|This variable ambushing impact value simulates|T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#3 sobre frontera difícil
+8.6.5|Hand replenishment occurs as the final|T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#soviético: 1 carta jugada
+8.6.5|Both players count all cards they|T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#insurgente: 1 baja (Lashkar)
+8.6.5|This includes all cards used to|T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#cartas de desafío/estratégicas cuentan en el robo
+8.6.5|Each player then moves the cards|T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#soviético: 1 carta jugada
+8.6.5|A player cannot draw a card|T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#Rumores eliminados no dan robo
+8.1|Note the following general rules governing|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir
+8.1|Each combat follows the following steps,|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero
+8.2|This means that combat ends as|T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir
+8.0|At the end of combat, casualties|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados
+3.1|Blocks typically become Disordered after being|T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados

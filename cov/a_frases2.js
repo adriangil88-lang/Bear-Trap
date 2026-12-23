@@ -73,3 +73,10 @@ T([],'F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al 
   eq(seq[2],'I','empate 2-2: los insurgentes conservan la iniciativa');eq(seq[3],'S','tras superar el insurgente, el soviético que pierde decide');
   eq(seq.join(''),'SIISS','SIISS el combate termina al pasar y el otro bando no vuelve a decidir');
 });
+T([],'F: Bloque comprometido desde un área adyacente (Emboscada o Fuego) permanece en su área y su carta va al descarte',async()=>{
+  const g=scene({});g.notify=async()=>{};const C=mkC(g,'z20','S');put(g,'draf','z20');const adj=put(g,'sun','tarinkot','amb');cards(g,'I',['SUN']);
+  const o=g.commitOptions(C,I).find(x=>x.block===adj.id);A(o&&o.how==='card','Emboscada adyacente ofrecida con carta');
+  const nd=g.disc.I.length+(g.cdisc?g.cdisc.I.length:0);const h0=g.hand.I.length;await g.commitBlock(C,I,o);
+  eq(adj.loc,'tarinkot','el bloque comprometido desde adyacente permanece en su área');
+  eq(C.imp.I,2,'su Impacto de Emboscada se suma');eq(g.hand.I.length,h0-1,'la carta de compromiso sale de la mano');
+});

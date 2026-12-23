@@ -1151,6 +1151,7 @@
 "ini": "Blocks typically become Disordered after being",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados",
 "T:Resupply soviético",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
 ]
@@ -2975,6 +2976,7 @@
 "ini": "At the end of combat, casualties",
 "estado": "cubierta",
 "pruebas": [
+"T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control#retirados desordenados",
 "T:Ganador por Impacto; perdedor desordenado y retirado; ganador Movilizado y con el control"
 ]
 },
@@ -3002,6 +3004,7 @@
 "ini": "Note the following general rules governing",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir",
 "T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
 ]
 },
@@ -3021,6 +3024,7 @@
 "ini": "Each combat follows the following steps,",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#el atacante compromete primero",
 "T:Empates: soviéticos; insurgentes si Warlord comprometido"
 ]
 },
@@ -3139,6 +3143,7 @@
 "ini": "If they commit a block, their",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
 "T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
 ]
@@ -3151,6 +3156,7 @@
 "ini": "Challenge card from their hand (8.4).",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#desafío falla",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
 "T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
 ]
@@ -3194,6 +3200,7 @@
 "ini": "currently losing the combat: the side",
 "estado": "cubierta",
 "pruebas": [
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord#solo comprometer o pasar",
 "T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
 ]
 },
@@ -3229,6 +3236,7 @@
 "ini": "If they commit a block, their",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
 "T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
 ]
@@ -3241,6 +3249,7 @@
 "ini": "Challenge card from their hand (8.4).",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#desafío falla",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF",
 "T:Desafío de lealtad: la carta de compromiso queda en el descarte temporal; sólo KhAD (S) y Desertores (I)"
 ]
@@ -3514,6 +3523,7 @@
 "ini": "At all other times the player",
 "estado": "cubierta",
 "pruebas": [
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord#solo comprometer o pasar",
 "T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
 ]
 },
@@ -3610,6 +3620,7 @@
 "ini": "This means that combat ends as",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Combate 8.1/8.2: el atacante compromete primero, la iniciativa pasa al que pierde, empate → insurgente (sin Warlord), pasar termina sin más opciones#SIISS el combate termina al pasar y el otro bando no vuelve a decidir",
 "T:Flujo: atacante compromete, iniciativa al que pierde, pasa y termina"
 ]
 },
@@ -3943,6 +3954,7 @@
 "ini": "Ambush Adjacent to Combat Area Yes",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -3990,6 +4002,7 @@
 "ini": "The block is then committed in",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera",
 "T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
 ]
@@ -4014,6 +4027,7 @@
 "ini": "Blocks committed to combat from adjacent",
 "estado": "cubierta",
 "pruebas": [
+"T:F: Bloque comprometido desde un área adyacente (Emboscada o Fuego) permanece en su área y su carta va al descarte#el bloque comprometido desde adyacente permanece en su área",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera"
 ]
 },
@@ -4113,6 +4127,7 @@
 "ini": "Design Note: The Mujahideen here represent",
 "estado": "cubierta",
 "pruebas": [
+"T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4#Muyahidín desde frontera difícil",
 "T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
 ]
 },
@@ -4124,6 +4139,7 @@
 "ini": "This variable ambushing impact value simulates",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#3 sobre frontera difícil",
 "T:Valor de bajas de bloques en Emboscada: Muyahidín 2 (3 desde frontera difícil), Lashkar 1, Spetsnaz 4"
 ]
 },
@@ -4200,6 +4216,7 @@
 "ini": "The block is then committed in",
 "estado": "cubierta",
 "pruebas": [
+"T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera#adyacente con carta",
 "T:Emboscada: sin carta en el área; con carta adyacente (Afganistán); nunca atacante ni desde fuera",
 "T:Apoyo de fuego: atacante adyacente sin carta sin frontera difícil; defensor nunca desde adyacente"
 ]
@@ -4236,6 +4253,7 @@
 "ini": "This oppor- tunity arises after the",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF"
 ]
 },
@@ -4247,6 +4265,7 @@
 "ini": "The way Loyalty Challenges are initiated",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#KhAD jugado",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF"
 ]
 },
@@ -4305,6 +4324,7 @@
 "ini": "If the player with the initiative",
 "estado": "cubierta",
 "pruebas": [
+"T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF#éxito",
 "T:KhAD: éxito, fallo por carta revelada, SSR sin DRAF"
 ]
 },
@@ -4353,6 +4373,7 @@
 "ini": "After resolving the Loyalty Challenge, play",
 "estado": "cubierta",
 "pruebas": [
+"T:Iniciativa: al que pierde; empate → insurgente salvo Warlord#solo comprometer o pasar",
 "T:Iniciativa: al que pierde; empate → insurgente salvo Warlord"
 ]
 },
@@ -4926,6 +4947,7 @@
 "ini": "Hand replenishment occurs as the final",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#soviético: 1 carta jugada",
 "T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
 ]
 },
@@ -4937,6 +4959,7 @@
 "ini": "Both players count all cards they",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#insurgente: 1 baja (Lashkar)",
 "T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
 ]
 },
@@ -4948,6 +4971,7 @@
 "ini": "This includes all cards used to",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#cartas de desafío/estratégicas cuentan en el robo",
 "T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
 ]
 },
@@ -4959,6 +4983,7 @@
 "ini": "Each player then moves the cards",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#soviético: 1 carta jugada",
 "T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
 ]
 },
@@ -5007,6 +5032,7 @@
 "ini": "A player cannot draw a card",
 "estado": "cubierta",
 "pruebas": [
+"T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan#Rumores eliminados no dan robo",
 "T:Robo tras combate: cartas jugadas + bajas no-Rumores; Rumores no cuentan"
 ]
 },
