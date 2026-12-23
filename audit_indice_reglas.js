@@ -62,6 +62,14 @@ function verificar(data,ctx,frasesPdf){
   if(pdf){frasesPdf=extraer(pdf);if(!frasesPdf)F.limites.push('no se pudo ejecutar la extracción del PDF (¿falta python3 con PyMuPDF?): no se re-verificó que el reglamento siga igual')}
   else F.limites.push('el PDF del reglamento no está disponible aquí (BT_RULEBOOK, pdf_src/rulebook.pdf): se verifican las pruebas citadas pero no que el reglamento siga igual');
   for(const m of verificar(data,ctx,frasesPdf))err(m);
+  // dudas del reglamento resueltas por la filosofía de diseño: cada una nombra su prueba y se lista para revisión humana
+  for(const q of data.dudas||[]){
+    const pr=q.prueba||'';
+    if(pr.startsWith('T:')){if(!ctx.pruebas.has(pr.slice(2)))err('duda '+q.id+': la prueba «'+pr.slice(2)+'» no existe');else if(!ctx.pasan.has(pr.slice(2)))err('duda '+q.id+': la prueba FALLA')}
+    else if(pr.startsWith('V:')){if(!fs.existsSync(path.join(D,pr.slice(2))))err('duda '+q.id+': falta '+pr.slice(2))}
+    else err('duda '+q.id+': sin prueba');
+    F.limites.push('DUDA '+q.id+' (§'+q.sec+', '+q.tema+'): el motor hace «'+q.motor+'». Pregunta para una persona: '+q.pregunta);
+  }
   // límites declarados
   F.limites.push('la asignación frase→prueba se hizo leyendo el reglamento frase a frase (juicio humano/IA, no semántico automático): el oráculo garantiza que existe, pasa y no se pierde, no que sea la prueba más estricta posible (para eso está la mutación, oráculo 21)');
   F.limites.push('las frases «no_normativa» (ejemplos, notas de diseño, componentes, pegatinas, referencias de página) se clasificaron a mano; se listan por sección en el informe para poder revisarlas');
@@ -79,6 +87,11 @@ function verificar(data,ctx,frasesPdf){
   console.log('pruebas de cov/ citadas por alguna frase:',citadas.size+'/'+pruebas.size);
   if(huerf.length)for(const n of huerf)F.avisos.push('prueba sin frase asignada: «'+n+'»');
   const unaSola=data.frases.filter(f=>f.estado==='cubierta'&&f.pruebas.length===1).length;
+  // frases cuyas únicas anclas son pruebas «paraguas» (citadas por más de 6 frases): vigiladas, pero sin prueba propia de esa frase
+  const uso={};for(const f of data.frases)for(const p of f.pruebas||[])uso[p]=(uso[p]||0)+1;
+  const paraguas=data.frases.filter(f=>f.estado==='cubierta'&&f.pruebas.every(p=>uso[p]>6));
+  console.log('frases con prueba propia (alguna ancla específica):',tot.cubierta-paraguas.length,'| sólo con pruebas paraguas (>6 frases):',paraguas.length);
+  F.limites.push(paraguas.length+' frases normativas están vigiladas sólo por pruebas amplias (compartidas con más de 6 frases, p. ej. «Preparación soviética», «Orden de bajas»): se comprueban, pero no hay una prueba dedicada a esa frase sola; ids en la salida JSON (paraguas)');
   console.log('frases vigiladas por una sola comprobación:',unaSola,'de',tot.cubierta);
   console.log('re-extracción del PDF:',frasesPdf?('sí ('+frasesPdf.length+' frases, '+pdf+')'):'no');
   // autoprueba del índice: cada corrupción debe ser detectada
@@ -102,7 +115,7 @@ function verificar(data,ctx,frasesPdf){
   console.log('autoprueba del índice: '+mut.length+' corrupciones'+(frasesPdf?'':' (2 requieren el PDF)'));
   F.avisos.forEach(a=>console.log('AVISO',a));F.limites.forEach(l=>console.log('LÍMITE',l));
   F.errores.forEach(x=>console.log('ERROR',x));
-  if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({totales:tot,porSeccion:sec,errores:F.errores,limites:F.limites,avisos:F.avisos},null,1));
+  if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({paraguas:paraguas.map(f=>f.n),totales:tot,porSeccion:sec,errores:F.errores,limites:F.limites,avisos:F.avisos},null,1));
   console.log(F.errores.length?'FALLA: '+F.errores.length+' errores':'OK: índice íntegro');
   process.exit(F.errores.length?1:0);
 })();
